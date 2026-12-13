@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四级核心词 · 14天冲刺记忆卡</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:#FFEAF2;
+    color:#5A3A45;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:760px;margin:0 auto;padding:22px 16px 56px;}
+
+  /* 顶栏 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.5px;color:#8C3F56;}
+  .sub{margin:5px 0 0;font-size:12.5px;color:rgba(140,63,86,.6);}
+
+  /* Day 选择条 */
+  .day-bar{
+    display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;
+    margin-bottom:16px;scrollbar-width:thin;
+  }
+  .day-bar::-webkit-scrollbar{height:5px;}
+  .day-bar::-webkit-scrollbar-thumb{background:rgba(140,63,86,.2);border-radius:6px;}
+  .day-btn{
+    flex:0 0 auto;min-width:74px;padding:9px 10px;border-radius:13px;
+    border:1px solid rgba(140,63,86,.18);
+    background:#fff;color:#8C3F56;
+    font-family:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;transition:all .18s ease;
+    box-shadow:0 3px 10px rgba(140,63,86,.07);
+    display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;
+  }
+  .day-btn small{font-size:10.5px;font-weight:600;opacity:.6;}
+  .day-btn:hover{background:#FFF4F8;transform:translateY(-1px);}
+  .day-btn.active{
+    background:linear-gradient(135deg,#E06C86,#C4506C);
+    color:#fff;border-color:transparent;
+    box-shadow:0 8px 20px rgba(196,80,108,.35);
+  }
+  .day-btn.active small{opacity:.85;}
+
+  /* 通用按钮 */
+  .btn{
+    border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+    border-radius:13px;padding:11px 17px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px;justify-content:center;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn-primary{
+    background:linear-gradient(135deg,#7c5cff,#3aa8ff);color:#fff;
+    box-shadow:0 8px 20px rgba(90,90,255,.3);
+  }
+  .btn-primary:hover{box-shadow:0 12px 26px rgba(90,90,255,.45);}
+  .btn-ghost{
+    background:#fff;color:#8C3F56;
+    border:1px solid rgba(140,63,86,.2);
+    box-shadow:0 3px 10px rgba(140,63,86,.07);
+  }
+  .btn-ghost:hover{background:#FAFAFA;}
+  .btn-outline{
+    background:rgba(140,63,86,.08);border:1px solid rgba(140,63,86,.25);
+    color:#8C3F56;padding:9px 14px;font-size:13px;
+  }
+  .btn-outline:hover{background:rgba(140,63,86,.15);}
+  .badge{
+    background:#8C3F56;color:#fff;border-radius:999px;font-size:11.5px;
+    padding:1px 7px;min-width:20px;text-align:center;line-height:17px;
+  }
+  .key{
+    display:inline-block;font-size:10.5px;font-weight:800;line-height:1;
+    padding:3px 5px;border-radius:5px;
+    background:rgba(140,63,86,.08);color:#8C3F56;
+    border:1px solid rgba(140,63,86,.15);
+  }
+
+  /* 3D 卡片 */
+  .card-wrap{
+    perspective:1500px;width:100%;
+    height:clamp(340px,62vw,410px);
+    margin-bottom:20px;position:relative;
+  }
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    transition:transform .62s cubic-bezier(.4,.15,.2,1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg);}
+  .card.no-anim{transition:none !important;}
+
+  .face{
+    position:absolute;inset:0;border-radius:26px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;
+    background:#F7C4D4;
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:0 22px 54px rgba(140,63,86,.16), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .face.front{padding:48px 26px;}
+  .face.back{transform:rotateY(180deg);padding:0;}
+
+  .word{
+    font-size:clamp(32px,8.6vw,50px);font-weight:800;letter-spacing:.5px;
+    line-height:1.12;word-break:break-word;color:#7C3A4F;
+  }
+  .phonetic{margin-top:11px;font-size:15.5px;color:rgba(124,58,79,.7);letter-spacing:.3px;}
+  .face-tip{
+    position:absolute;bottom:13px;left:0;right:0;text-align:center;
+    font-size:11.5px;color:rgba(124,58,79,.58);letter-spacing:.5px;
+  }
+  .face-tip kbd{
+    font-family:inherit;font-size:10.5px;font-weight:800;
+    background:rgba(124,58,79,.1);border-radius:5px;
+    padding:1px 5px;margin:0 1px;color:#7C3A4F;
+  }
+
+  .speak-btn{
+    margin-top:20px;position:relative;
+    width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(124,58,79,.2);
+    background:rgba(255,255,255,.5);
+    cursor:pointer;display:grid;place-items:center;
+    transition:all .2s ease;padding:0;
+  }
+  .speak-btn svg{width:22px;height:22px;fill:#7C3A4F;}
+  .speak-btn:hover{background:#fff;border-color:rgba(124,58,79,.4);transform:scale(1.08);}
+  .speak-btn:active{transform:scale(.94);}
+  .speak-btn.playing{animation:pulse .7s ease;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(124,58,79,.4);}
+    100%{box-shadow:0 0 0 22px rgba(124,58,79,0);}
+  }
+  .key-badge{
+    position:absolute;right:-5px;bottom:-5px;
+    width:20px;height:20px;border-radius:50%;
+    background:linear-gradient(135deg,#7c5cff,#3aa8ff);color:#fff;
+    font-size:9.5px;font-weight:800;display:grid;place-items:center;
+    border:2px solid #F7C4D4;letter-spacing:0;
+  }
+
+  /* 卡片内按钮组 */
+  .card-actions{
+    position:absolute;top:13px;right:13px;
+    display:flex;gap:8px;z-index:6;
+  }
+  .icon-btn{
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(124,58,79,.2);
+    background:rgba(255,255,255,.45);
+    display:grid;place-items:center;cursor:pointer;
+    transition:all .2s ease;padding:0;
+  }
+  .icon-btn svg{width:20px;height:20px;}
+  .icon-btn:hover{background:rgba(255,255,255,.9);border-color:rgba(124,58,79,.4);transform:scale(1.06);}
+  .fav-btn svg{fill:none;stroke:#7C3A4F;stroke-width:2;transition:all .2s ease;}
+  .fav-btn.active{background:#fff;border-color:#fff;box-shadow:0 0 16px rgba(124,58,79,.2);}
+  .fav-btn.active svg{fill:#E06C86;stroke:#E06C86;}
+  .add-btn svg{fill:none;stroke:#2E9E7B;stroke-width:2.4;stroke-linecap:round;}
+  .add-btn:hover{border-color:rgba(46,158,123,.55);background:rgba(46,158,123,.12);}
+
+  /* 背面 */
+  .back-content{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:0 24px;text-align:center;pointer-events:none;
+  }
+  .meaning{
+    font-size:clamp(26px,6.8vw,36px);font-weight:800;line-height:1.45;
+    color:#7C3A4F;word-break:break-word;
+    text-shadow:0 1px 2px rgba(255,255,255,.5);max-width:100%;
+    max-height:40%;overflow-y:auto;
+  }
+  .colloc-wrap{
+    position:absolute;left:16px;right:16px;bottom:42px;
+    display:none;max-height:44%;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .colloc-wrap::-webkit-scrollbar{width:5px;}
+  .colloc-wrap::-webkit-scrollbar-thumb{background:rgba(124,58,79,.2);border-radius:6px;}
+  .colloc-box{
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:15px;padding:3px 15px;
+  }
+  .colloc-item{
+    display:flex;flex-direction:row;align-items:baseline;justify-content:center;
+    gap:40px;flex-wrap:wrap;padding:11px 0;width:100%;
+    border-bottom:1px dashed rgba(124,58,79,.15);
+  }
+  .colloc-item:last-child{border-bottom:none;}
+  .c-en{font-size:19px;font-weight:800;color:#7C3A4F;line-height:1.5;word-break:break-word;}
+  .c-zh{font-size:17px;color:rgba(124,58,79,.9);line-height:1.5;word-break:break-word;font-weight:500;}
+
+  /* 控制区 */
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+  .controls .btn{flex:0 1 auto;min-width:132px;}
+
+  .meta-row{
+    display:flex;justify-content:center;gap:7px 13px;flex-wrap:wrap;
+    font-size:12.5px;color:rgba(140,63,86,.7);
+  }
+  .meta-row b{color:#8C3F56;font-weight:700;}
+
+  .hotkey-bar{
+    margin-top:14px;text-align:center;
+    font-size:11.5px;color:rgba(140,63,86,.58);
+    line-height:1.9;letter-spacing:.3px;
+  }
+  .hotkey-bar kbd{
+    font-family:inherit;font-size:10.5px;font-weight:800;
+    background:rgba(140,63,86,.08);border:1px solid rgba(140,63,86,.15);
+    color:#8C3F56;border-radius:5px;padding:2px 6px;margin:0 2px;
+  }
+  .hotkey-bar .rule{display:inline-block;margin-top:5px;color:rgba(140,63,86,.48);}
+
+  /* 模态框 */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(60,20,35,.42);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:100;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    width:100%;max-width:520px;max-height:84vh;
+    background:#FFF7FA;
+    border:1px solid rgba(140,63,86,.15);border-radius:22px;
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 28px 70px rgba(140,63,86,.28);
+    transform:translateY(16px) scale(.96);
+    transition:transform .28s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .modal-overlay.open .modal{transform:none;}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 18px;border-bottom:1px solid rgba(140,63,86,.12);
+  }
+  .modal-head h3{margin:0;font-size:16px;font-weight:800;color:#8C3F56;}
+  .modal-head h3 span{color:#E06C86;font-size:13px;margin-left:5px;}
+  .close-btn{
+    width:32px;height:32px;border-radius:9px;border:1px solid rgba(140,63,86,.16);
+    background:rgba(140,63,86,.06);color:#8C3F56;cursor:pointer;font-size:15px;
+    display:grid;place-items:center;transition:all .2s;padding:0;
+  }
+  .close-btn:hover{background:rgba(140,63,86,.14);}
+  .modal-body{padding:12px 14px;overflow-y:auto;flex:1;}
+  .modal-body::-webkit-scrollbar{width:7px;}
+  .modal-body::-webkit-scrollbar-thumb{background:rgba(140,63,86,.2);border-radius:8px;}
+
+  .fav-item{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:11px 13px;border-radius:13px;
+    background:#fff;border:1px solid rgba(140,63,86,.1);
+    margin-bottom:9px;transition:box-shadow .2s;
+  }
+  .fav-item:hover{box-shadow:0 4px 14px rgba(140,63,86,.1);}
+  .fav-info{flex:1;min-width:0;}
+  .fav-word{font-size:15.5px;font-weight:800;color:#7C3A4F;}
+  .fav-phon{font-size:11.5px;font-weight:500;color:rgba(124,58,79,.55);margin-left:5px;}
+  .fav-mean{font-size:12.5px;color:rgba(124,58,79,.8);margin-top:3px;line-height:1.5;}
+  .fav-colloc{font-size:11.5px;color:rgba(124,58,79,.55);margin-top:4px;line-height:1.6;}
+  .fav-remove{
+    flex:0 0 auto;width:32px;height:32px;border-radius:9px;
+    border:1px solid rgba(224,108,134,.35);background:rgba(224,108,134,.1);
+    color:#C4506C;cursor:pointer;font-size:13px;transition:all .2s;padding:0;
+  }
+  .fav-remove:hover{background:rgba(224,108,134,.28);color:#fff;}
+  .empty{
+    text-align:center;padding:40px 16px;color:rgba(140,63,86,.5);font-size:13.5px;line-height:1.8;
+  }
+  .modal-foot{
+    padding:12px 18px;border-top:1px solid rgba(140,63,86,.12);
+    display:flex;justify-content:flex-end;gap:9px;
+  }
+  .btn-danger{
+    background:rgba(224,108,134,.12);border:1px solid rgba(224,108,134,.4);
+    color:#C4506C;padding:8px 14px;font-size:12.5px;border-radius:11px;
+    cursor:pointer;font-family:inherit;font-weight:600;
+  }
+  .btn-danger:hover{background:rgba(224,108,134,.24);}
+
+  /* 词库总览列表项 */
+  .overview-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:11px;
+    background:#fff;border:1px solid rgba(140,63,86,.08);
+    margin-bottom:7px;transition:all .2s;cursor:pointer;
+  }
+  .overview-item:hover{background:#FFF4F8;border-color:rgba(224,108,134,.3);transform:translateX(3px);}
+  .ov-left{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;flex-wrap:wrap;}
+  .ov-index{font-size:13px;font-weight:800;color:rgba(140,63,86,.4);min-width:20px;}
+  .ov-word{font-size:15.5px;font-weight:800;color:#7C3A4F;}
+  .ov-phon{font-size:12px;font-weight:500;color:rgba(124,58,79,.55);}
+  .ov-mean{font-size:13px;color:rgba(124,58,79,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;}
+  
+  .ov-right{display:flex;gap:6px;flex-shrink:0;}
+  .ov-btn{
+    width:32px;height:32px;border-radius:8px;border:1px solid rgba(140,63,86,.15);
+    background:#fff;color:#7C3A4F;display:grid;place-items:center;cursor:pointer;
+    transition:all .2s;padding:0;
+  }
+  .ov-btn:hover{background:#FFEAF2;border-color:#E06C86;color:#E06C86;}
+  .ov-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+  .ov-btn.ov-speak svg{fill:currentColor;stroke:none;}
+  .ov-btn.ov-fav.active svg{fill:#E06C86;stroke:#E06C86;}
+
+  /* 新增单词表单 */
+  .field{margin-bottom:11px;}
+  .field label{
+    display:block;font-size:12px;font-weight:700;color:#8C3F56;
+    margin-bottom:5px;letter-spacing:.3px;
+  }
+  .field input, .field textarea{
+    width:100%;padding:10px 12px;border-radius:11px;
+    border:1px solid rgba(140,63,86,.2);
+    background:#fff;color:#5A3A45;
+    font-family:inherit;font-size:14px;outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field textarea:focus{
+    border-color:#E06C86;box-shadow:0 0 0 3px rgba(224,108,134,.15);
+  }
+  .field textarea{resize:vertical;min-height:62px;line-height:1.55;}
+  .field-hint{font-size:11px;color:rgba(140,63,86,.5);margin-top:4px;}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,18px);
+    background:rgba(140,63,86,.95);color:#fff;
+    padding:11px 20px;border-radius:13px;
+    font-size:13.5px;font-weight:600;white-space:nowrap;
+    opacity:0;pointer-events:none;
+    transition:all .3s cubic-bezier(.2,.9,.3,1.2);
+    box-shadow:0 12px 30px rgba(140,63,86,.35);
+    z-index:200;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:440px){
+    .app{padding:18px 12px 46px;}
+    .controls .btn{flex:1 1 46%;min-width:0;padding:10px 8px;font-size:13px;}
+    .face{padding:44px 18px;}
+    .face.back{padding:0;}
+    .meaning{font-size:clamp(22px,6.2vw,28px);}
+    .colloc-wrap{left:12px;right:12px;bottom:40px;}
+    .colloc-box{padding:2px 11px;}
+    .colloc-item{gap:20px;}
+    .c-en{font-size:17px;}
+    .c-zh{font-size:15.5px;}
+    .day-btn{min-width:66px;font-size:12px;padding:8px 8px;}
+    .card-actions{top:11px;right:11px;gap:6px;}
+    .icon-btn{width:38px;height:38px;}
+    .icon-btn svg{width:18px;height:18px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <button class="btn btn-outline" id="openOverviewBtn" style="color:#2E9E7B;border-color:rgba(46,158,123,.4);background:rgba(46,158,123,.08);">
+    📖 词库总览
+  </button>
+  <button class="btn btn-outline" id="openFavBtn">
+    <span style="font-size:14px;">♥</span> 生词本
+    <span class="badge" id="favBadge">0</span>
+  </button>
+</div>
+
+  <!-- Day 切换条 -->
+  <div class="day-bar" id="dayBar"></div>
+
+  <div class="card-wrap">
+    <div class="card" id="card">
+
+      <div class="face front">
+        <div class="card-actions">
+          <button class="icon-btn add-btn" id="addBtn" aria-label="增加单词" title="为当前这一天增加单词">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="icon-btn fav-btn" data-fav aria-label="收藏单词" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+        <div class="word" id="cardWord">peril</div>
+        <div class="phonetic" id="cardPhonetic">[ˈperəl]</div>
+        <button class="speak-btn" id="speakBtn" aria-label="播放美式发音" title="播放美式发音（快捷键 W / ↑）">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <span class="key-badge">W / ↑</span>
+        </button>
+        <div class="face-tip">按 <kbd>A</kbd> / <kbd>←</kbd> 或点击翻转</div>
+      </div>
+
+      <div class="face back">
+        <div class="card-actions">
+          <button class="icon-btn add-btn" data-add-back aria-label="增加单词" title="为当前这一天增加单词">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="icon-btn fav-btn" data-fav aria-label="收藏单词" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+        <div class="back-content">
+          <div class="meaning" id="cardMeaning">n. 严重危险</div>
+        </div>
+        <div class="colloc-wrap" id="collocWrap">
+          <div class="colloc-box" id="cardColloc"></div>
+        </div>
+        <div class="face-tip">按 <kbd>A</kbd> / <kbd>←</kbd> 或点击翻回</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-ghost" id="flipBtn">翻转 <span class="key">A / ←</span></button>
+    <button class="btn btn-primary" id="nextBtn">🎲 下一张 <span class="key">D / →</span></button>
+  </div>
+
+  <div class="meta-row">
+    <span>当前：<b id="statDay">Day1</b></span>
+    <span>·</span>
+    <span>已浏览 <b id="statSeen">0</b>/<b id="statTotal">108</b></span>
+    <span>·</span>
+    <span>已掌握 <b id="statMastered">0</b></span>
+    <span>·</span>
+    <span>收藏 <b id="statFav">0</b></span>
+  </div>
+
+  <div class="hotkey-bar">
+    快捷键：<kbd>A</kbd>或<kbd>←</kbd> 翻转　<kbd>D</kbd>或<kbd>→</kbd> 下一张　<kbd>W</kbd>或<kbd>↑</kbd> 发音　<kbd>F</kbd> 收藏<br>
+    <span class="rule">规则：不翻转直接下一张 = 已掌握（本轮不再出现）；翻转查看后下一张 = 未掌握（本轮继续出现）</span>
+  </div>
+
+</div>
+
+<!-- 生词本 -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>我的生词本 <span id="modalCount">(0)</span></h3>
+      <button class="close-btn" id="closeModalBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="favList"></div>
+    <div class="modal-foot">
+      <button class="btn-danger" id="clearAllBtn">清空生词本</button>
+    </div>
+  </div>
+</div>
+
+<!-- 词库总览 -->
+<div class="modal-overlay" id="overviewModal">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-head">
+      <h3 id="overviewTitle">词库总览</h3>
+      <button class="close-btn" id="closeOverviewBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="overviewList">
+      <!-- 动态插入 -->
+    </div>
+  </div>
+</div>
+
+<!-- 新增单词 -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>增加单词 <span id="addModalDay">(Day1)</span></h3>
+      <button class="close-btn" id="closeAddBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="addWord">单词 *</label>
+        <input type="text" id="addWord" placeholder="例如：abandon" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="addPhonetic">音标</label>
+        <input type="text" id="addPhonetic" placeholder="例如：[əˈbændən]" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="addMeaning">释义 *</label>
+        <textarea id="addMeaning" placeholder="例如：v. 放弃；抛弃"></textarea>
+      </div>
+      <div class="field">
+        <label for="addColloc">固定搭配</label>
+        <textarea id="addColloc" placeholder="例如：abandon oneself to：沉溺于；abandon ship：弃船"></textarea>
+        <div class="field-hint">多条搭配用中文分号“；”分隔</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-danger" id="cancelAddBtn">取消</button>
+      <button class="btn btn-primary" id="saveAddBtn">保存单词</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   工具
+   ===================================================== */
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[s]));
+}
+let toastTimer = null;
+function toast(msg) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  requestAnimationFrame(() => el.classList.add("show"));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+/* =====================================================
+   数据：14 天词库
+   ===================================================== */
+const DEFAULT_WORDS = {
+  Day1: [
+    {w:"peril",p:"[ˈperəl]",m:"n. 严重危险",c:""},
+    {w:"experienced",p:"[ɪkˈspɪəriənst]",m:"a. 有经验的；熟练的",c:""},
+    {w:"confess",p:"[kənˈfes]",m:"v. 承认；坦白",c:""},
+    {w:"murder",p:"[ˈmɜ:də(r)]",m:"n.&v. 谋杀",c:"mass murder：大屠杀；attempted murder：谋杀未遂"},
+    {w:"mortgage",p:"[ˈmɔ:gɪdʒ]",m:"n. 按揭贷款",c:""},
+    {w:"cite",p:"[saɪt]",m:"v. 引用；列举",c:"cite an example：举例"},
+    {w:"account",p:"[əˈkaʊnt]",m:"n. 账户；描述",c:"account for：对…负有责任；说明……的原因"},
+    {w:"charge",p:"[tʃɑ:dʒ]",m:"n. 收费；控告；掌管；电荷 v. 收费；控诉；充电",c:"in charge：负责，主管；in charge of：负责；主管"},
+    {w:"organism",p:"[ˈɔ:gənɪzəm]",m:"n. 有机体；生物体",c:"living organism：生物体；marine organism：海洋生物"},
+    {w:"journalism",p:"[ˈdʒɜ:nəlɪzəm]",m:"n. 新闻业",c:""},
+    {w:"capital",p:"[ˈkæpɪtl]",m:"n. 资本；首都；大写字母",c:"capital market：资本市场；foreign capital：外国资本，外资"},
+    {w:"credit",p:"[ˈkredɪt]",m:"n. 信用；信用贷款",c:"credit card：信用卡；letter of credit：信用证"},
+    {w:"civil",p:"[ˈsɪvl]",m:"a. 公民的；民事的",c:"civil law：民法；civil aviation：民用航空"},
+    {w:"campaign",p:"[kæmˈpeɪn]",m:"n. 活动；战役",c:"campaign for：为…助选；campaign against：开展反对…的活动"},
+    {w:"campus",p:"[ˈkæmpəs]",m:"n. 校园",c:"on campus：在校内；campus culture：校园文化"},
+    {w:"barrier",p:"[ˈbæriə(r)]",m:"n. 屏障；障碍",c:"trade barrier：贸易壁垒；language barrier：语言障碍"},
+    {w:"squeeze",p:"[skwi:z]",m:"v. 挤；压",c:"squeeze out：挤出；榨出"},
+    {w:"aptitude",p:"[ˈæptɪtju:d]",m:"n. 能力；天赋",c:""},
+    {w:"adapt",p:"[əˈdæpt]",m:"v. 改编；适应",c:"adapt to something：适应；adapt for：为…改编"},
+    {w:"phase",p:"[feɪz]",m:"n. 阶段；时期",c:"liquid phase：液相；first phase：第一期"},
+    {w:"cabinet",p:"[ˈkæbɪnət]",m:"n. 橱柜；内阁",c:"control cabinet：控制柜；kitchen cabinet：厨房的餐具柜"},
+    {w:"blanket",p:"[ˈblæŋkɪt]",m:"n. 毛毯 a. 总括的",c:"wet blanket：扫兴的人；rubber blanket：橡胶垫"},
+    {w:"bundle",p:"[ˈbʌndl]",m:"n. 捆；一批",c:""},
+    {w:"sparkle",p:"[ˈspɑ:kl]",m:"n. 光；活力 vi. 闪耀",c:""},
+    {w:"startle",p:"[ˈstɑ:tl]",m:"vt. 使惊吓",c:""},
+    {w:"packet",p:"[ˈpækɪt]",m:"n. 小包",c:"data packet：数据包；packet switching：包交换技术"},
+    {w:"scenery",p:"[ˈsi:nəri]",m:"n. 风景；舞台布景",c:"natural scenery：自然风光；picturesque scenery：景色如画"},
+    {w:"anchor",p:"[ˈæŋkə(r)]",m:"n. 锚 v. 抛锚",c:"at anchor：停泊着；anchor rod：锚杆"},
+    {w:"custom",p:"[ˈkʌstəm]",m:"n. 风俗；习惯",c:"folk custom：民间习俗；custom duty：关税"},
+    {w:"counter",p:"[ˈkaʊntə(r)]",m:"n. 柜台；对立面 a. 相反的 v. 反对",c:"counter measure：对策；particle counter：粒子计数器"},
+    {w:"shelter",p:"[ˈʃeltə(r)]",m:"n. 隐蔽处 v. 遮挡；保护",c:"shelter from：保护某人不受打击"},
+    {w:"hinder",p:"[ˈhɪndə(r)]",m:"vt. 妨碍；阻碍",c:""},
+    {w:"contend",p:"[kənˈtend]",m:"v. 声称；主张；竞争",c:""},
+    {w:"content",p:"['kɒntent]",m:"n. 内容；目录 a. 满意的 v. 使满意",c:"main content：主要内容；water content：含水量"},
+    {w:"imply",p:"[ɪmˈplaɪ]",m:"v. 暗示；说明",c:""},
+    {w:"flexible",p:"[ˈfleksəbl]",m:"a. 灵活的",c:"flexible packaging：软包装；flexible manufacturing：柔性制造"},
+    {w:"debate",p:"[dɪˈbeɪt]",m:"n.&v. 讨论；辩论",c:"debate on：关于…进行辩论；public debate：公开辩论"},
+    {w:"declare",p:"[dɪˈkleə(r)]",m:"v. 声明；宣告",c:"declare oneself：发表意见；declare for：表明赞成"},
+    {w:"detail",p:"[ˈdi:teɪl]",m:"n. 细节；详情",c:"in detail：详细地；in more detail：更详细地"},
+    {w:"determine",p:"[dɪˈtɜ:mɪn]",m:"v. 决定；决心",c:""},
+    {w:"devote",p:"[dɪˈvəʊt]",m:"vt. 奉献；专用于",c:""},
+    {w:"devotion",p:"[dɪˈvəʊʃn]",m:"n. 奉献；忠诚",c:"devotion to duty：忠于职守"},
+    {w:"decline",p:"[dɪˈklaɪn]",m:"v.&n. 减少；下落",c:"on the decline：在衰退中；decline and fall：衰亡，衰败"},
+    {w:"medium",p:"[ˈmi:diəm]",m:"n. 媒介 a. 中等的",c:"medium sized：中等大小的；culture medium：培养基"},
+    {w:"command",p:"[kəˈmɑ:nd]",m:"vt. 要求；命令",c:"command line：命令行；command system：命令系统"},
+    {w:"recommend",p:"[ˌrekəˈmend]",m:"vt. 推荐；劝告",c:"recommend for：推荐"},
+    {w:"minister",p:"[ˈmɪnɪstə(r)]",m:"n. 部长；大臣",c:"prime minister：首相；foreign minister：外交部长"},
+    {w:"minor",p:"[ˈmaɪnə(r)]",m:"a. 较小的；次要的",c:"minor in：辅修；asia minor：小亚细亚"},
+    {w:"complex",p:"[ˈkɒmpleks]",m:"a. 复杂的",c:"complex system：复杂系统；complex structure：复合结构"},
+    {w:"prominent",p:"[ˈprɒmɪnənt]",m:"a. 突出的；杰出的",c:"prominent feature：突出特征；prominent character：主要特性"},
+    {w:"edition",p:"[ɪˈdɪʃn]",m:"n. 版本",c:"new edition：新版；first edition：初版"},
+    {w:"radical",p:"[ˈrædɪkl]",m:"a. 激进的；根本的 n. 激进分子",c:"free radical：自由基；radical polymerization：游离基聚合"},
+    {w:"ample",p:"[ˈæmpl]",m:"a. 充足的；足够的",c:""},
+    {w:"voyage",p:"[ˈvɔɪɪdʒ]",m:"vi.&n. 航行；航海",c:"maiden voyage：首航；sea voyage：远航"},
+    {w:"bonus",p:"[ˈbəʊnəs]",m:"n. 奖金；红利",c:""},
+    {w:"migrate",p:"[maɪˈgreɪt]",m:"v. 迁徙；移居",c:""},
+    {w:"obese",p:"[əʊˈbi:s]",m:"a. 肥胖的；病态肥胖的",c:""},
+    {w:"bid",p:"[bɪd]",m:"v.&n. 出价；投标；努力争取",c:"bid for：投标；in a bid to：为了…"},
+    {w:"glory",p:"[ˈglɔ:ri]",m:"n. 荣誉；光荣；荣耀",c:"in one's glory：得意；glory in：自豪"},
+    {w:"judgement",p:"[ˈdʒʌdʒmənt]",m:"n. 判断；审判；意见",c:"value judgement：价值判断；subjective judgement：主观判断"},
+    {w:"liquid",p:"[ˈlɪkwɪd]",m:"n. 液体 a. 液体的",c:"liquid crystal：液晶；liquid chromatography：液相色谱法"},
+    {w:"diminish",p:"[dɪˈmɪnɪʃ]",m:"v. 减少；降低",c:""},
+    {w:"delete",p:"[dɪˈli:t]",m:"vt. 删除",c:"delete all：全部删除；delete from：删除"},
+    {w:"delighted",p:"[dɪˈlaɪtɪd]",m:"a. 高兴的；快乐的",c:""},
+    {w:"deny",p:"[dɪˈnaɪ]",m:"vt. 否定；否认；拒绝",c:"deny oneself：节制；deny something to someone：拒绝给予"},
+    {w:"department",p:"[dɪˈpɑ:tmənt]",m:"n. 部门；部；司",c:"department store：百货公司；state department：国务院"},
+    {w:"deposit",p:"[dɪˈpɒzɪt]",m:"v. 储存；放置 n. 订金；存款",c:"ore deposit：矿床；deposit insurance：存款保险"},
+    {w:"despite",p:"[dɪˈspaɪt]",m:"prep. 尽管；不管",c:"despite of：不管；in despite of：尽管"},
+    {w:"domestic",p:"[dəˈmestɪk]",m:"a. 国内的；家庭的；驯养的",c:"domestic market：国内市场；domestic demand：国内需求"},
+    {w:"partial",p:"[ˈpɑ:ʃl]",m:"a. 部分的；偏袒的",c:"partial differential：偏微分；partial discharge：局部放电"},
+    {w:"depart",p:"[dɪˈpɑ:t]",m:"v. 离开；出发；启程；离职",c:"depart from：离开；depart for：开往…"},
+    {w:"derive",p:"[diˈraiv]",m:"vi. 起源；获得",c:"derive from：源出，来自，得自"},
+    {w:"deprive",p:"[dɪˈpraɪv]",m:"v. 剥夺；使丧失",c:"deprive of：剥夺；失去"},
+    {w:"particle",p:"[ˈpɑ:tɪkl]",m:"n. 粒子；微粒",c:"particle size：粒度；particle size distribution：粒度分布"},
+    {w:"particularly",p:"[pəˈtɪkjələli]",m:"ad. 特别地；尤其；格外",c:""},
+    {w:"circuit",p:"[ˈsɜ:kɪt]",m:"n. 环行；巡回；电路",c:"control circuit：控制电路；integrated circuit：集成电路"},
+    {w:"circular",p:"[ˈsɜ:kɪla(r)]",m:"a. 圆的；环形的；循环的",c:"circular arc：圆弧；circular saw：圆锯"},
+    {w:"circulate",p:"[ˈsɜ:kjəleɪt]",m:"v. (使)循环 vi. 流传",c:""},
+    {w:"extend",p:"[ɪkˈstend]",m:"v. 延长；扩大",c:"extend one's business：扩大其营业"},
+    {w:"comparative",p:"[kəmˈpærətɪv]",m:"a. 比较的；相对的",c:"comparative study：比较研究；comparative advantage：比较利益"},
+    {w:"appear",p:"[əˈpɪə(r)]",m:"v. 出现",c:"appear in：出现在…；appear on：在…上出现"},
+    {w:"parade",p:"[pəˈreɪd]",m:"n. 游行；检阅 vi. 游行",c:"on parade：受检阅；military parade：阅兵"},
+    {w:"separate",p:"[ˈsepəreɪt]",m:"a. 单独的；分开的 v. (使)分离",c:"separate from：分离；separate out：析出"},
+    {w:"parallel",p:"[ˈpærəlel]",m:"a. 平行的；类似的",c:"in parallel：并行的；parallel processing：并行处理"},
+    {w:"rhythm",p:"[ˈrɪðəm]",m:"n. 节奏；韵律",c:"circadian rhythm：生理节律；sense of rhythm：节奏感"},
+    {w:"drawback",p:"[ˈdrɔ:bæk]",m:"n. 缺点；缺陷；不利条件",c:""},
+    {w:"graceful",p:"[ˈgreɪsfl]",m:"a. 优美的；优雅的；得体的",c:"graceful bearing：风采"},
+    {w:"gratitude",p:"[ˈgrætɪtju:d]",m:"n. 感谢；感激",c:"gratitude to sb：感激某人；express gratitude：表达感谢"},
+    {w:"peculiar",p:"[pɪˈkju:liə(r)]",m:"a. 奇怪的；特殊的",c:"peculiar institution：旧时美国南部的黑奴制度"},
+    {w:"guidance",p:"[ˈgaɪdns]",m:"n. 指导；引导",c:"under the guidance of：在…的指引下；guidance system：制导系统"},
+    {w:"significance",p:"[sɪgˈnɪfɪkəns]",m:"n. 意义；重要性",c:"economic significance：经济重要性；statistical significance：统计显著性"},
+    {w:"tolerate",p:"[ˈtɒləreɪt]",m:"vt. 忍受；容忍；宽恕",c:""},
+    {w:"assistance",p:"[əˈsɪstəns]",m:"n. 协助；援助",c:"technical assistance：技术援助；financial assistance：财政资助"},
+    {w:"prohibit",p:"[prəˈhɪbɪt]",m:"vt. 禁止；阻止",c:"strictly prohibit：严禁"},
+    {w:"prompt",p:"[prɒmpt]",m:"a. 迅速的；立刻的 v. 敦促；激起",c:"prompt delivery：限时专送；command prompt：命令提示符"},
+    {w:"propose",p:"[prəˈpəʊz]",m:"vt. 提议 v. 求婚",c:"propose to someone：向某人求婚；propose a toast：敬酒"},
+    {w:"protest",p:"[ˈprəʊtest]",m:"v.&n. 抗议",c:"protest against：反对；without protest：心甘情愿地"},
+    {w:"provided",p:"[prəˈvaɪdɪd]",m:"conj. 以……为条件；假如",c:"provided by：由…提供；provided with：拥有，装备有…"},
+    {w:"provision",p:"[prəˈvɪʒn]",m:"n. 预备；供应；规定；条款",c:"make provision for：为…作好准备；special provision：特别规定"},
+    {w:"proclaim",p:"[prəˈkleɪm]",m:"vt. 宣布；表明",c:""},
+    {w:"provoke",p:"[prəˈvəʊk]",m:"vt. 激怒；引起",c:""},
+    {w:"purchase",p:"[ˈpɜ:tʃəs]",m:"vt.&n. 购买",c:"purchase price：买价；purchase order：采购订单"},
+    {w:"pursue",p:"[pəˈsju:]",m:"vt. 追求；追赶",c:"pursue after：追赶"},
+    {w:"defeat",p:"[dɪˈfi:t]",m:"vt. 战胜；击败 n. 失败",c:"suffer defeat：遭受失败"},
+    {w:"deceive",p:"[dɪˈsi:v]",m:"vt. 欺骗；辜负",c:"deceive oneself：自欺"},
+    {w:"defy",p:"[dɪˈfaɪ]",m:"vt. 反抗；使不能",c:""},
+    {w:"anxious",p:"[ˈæŋkʃəs]",m:"a. 焦虑的；渴望的",c:"anxious about：为……担心；anxious for：为…而焦虑"},
+    {w:"harmony",p:"[ˈhɑ:məni]",m:"n. 融洽；和谐",c:"in harmony：和谐无间；social harmony：社会和谐"}
+  ],
+  Day2: [
+    {w:"infect",p:"[ɪnˈfekt]",m:"v. 传染",c:""},
+    {w:"spacious",p:"[ˈspeɪʃəs]",m:"a. 宽敞的；广阔的",c:""},
+    {w:"conscientious",p:"[ˌkɒnʃiˈenʃəs]",m:"a. 勤勉认真的；一丝不苟的",c:""},
+    {w:"prosperous",p:"[ˈprɒspərəs]",m:"a. 繁荣的",c:"thriving and prosperous：繁荣昌盛"},
+    {w:"ambitious",p:"[æmˈbɪʃəs]",m:"a. 有雄心壮志的",c:""},
+    {w:"obvious",p:"[ˈɒbviəs]",m:"a. 明显的；显而易见的",c:""},
+    {w:"tedious",p:"[ˈtiːdiəs]",m:"a. 冗长乏味的；沉闷的",c:""},
+    {w:"conscious",p:"[ˈkɒnʃəs]",m:"a. 意识到的；有意的；刻意的",c:"conscious of：意识到；become conscious of：观察到"},
+    {w:"despair",p:"[dɪˈspeə(r)]",m:"n.&v. 绝望",c:"in despair：绝望地，失望地；despair of：失望，丧失信心；对…绝望"},
+    {w:"detective",p:"[dɪˈtektɪv]",m:"n. 侦探 a. 侦探",c:"detective story：侦探小说；private detective：私家侦探"},
+    {w:"decay",p:"[dɪˈkeɪ]",m:"n.&v. 衰退；腐烂；腐朽",c:"tooth decay：蛀牙；龋齿；decay rate：衰减率；衰变速度"},
+    {w:"tremendous",p:"[trəˈmendəs]",m:"a. 巨大的；极大的",c:""},
+    {w:"marvelous",p:"[ˈmɑːvələs]",m:"a. 让人惊讶的；极好的",c:""},
+    {w:"jealous",p:"[ˈdʒeləs]",m:"a. 妒忌的",c:"jealous of：妒忌"},
+    {w:"numerous",p:"[ˈnjuːmərəs]",m:"a. 为数众多的；许多的",c:""},
+    {w:"poison",p:"[ˈpɔɪzn]",m:"n. 毒药",c:"deadly poison：致命毒药；poison gas：毒气"},
+    {w:"demonstrate",p:"[ˈdemənstreɪt]",m:"v. 证明；证实",c:""},
+    {w:"deputy",p:"[ˈdepjuti]",m:"n. 副手；代理",c:"deputy director：副局长；副厅长；副院长；deputy secretary：副秘书"},
+    {w:"continuous",p:"[kənˈtɪnjuəs]",m:"a. 连续不断的；持续的",c:"continuous casting：全连铸；连续浇铸；continuous improvement：持续改进"},
+    {w:"enormous",p:"[ɪˈnɔːməs]",m:"a. 巨大的；庞大的",c:""},
+    {w:"authority",p:"[ɔ:ˈθɒrəti]",m:"n. 权力；权威",c:"competent authority：主管当局，主管部门；authority on：有关…的权威"},
+    {w:"aware",p:"[əˈweə(r)]",m:"a. 意识到的；知道的",c:"aware of：意识到，知道；become aware of：知道；发觉"},
+    {w:"ashamed",p:"[əˈʃeɪmd]",m:"a. 羞愧的；惭愧的",c:"ashamed of：难为情，害臊；feel ashamed：感到羞愧"},
+    {w:"amuse",p:"[əˈmju:z]",m:"vt. 逗乐；娱乐",c:"amuse oneself：自娱自乐，消遣"},
+    {w:"deliberate",p:"[dɪˈlɪbərət]",m:"a. 故意的；不慌不忙的 v. 仔细考虑",c:"take time to deliberate：做事要深思熟虑；deliberate on：审议；仔细研究，考虑"},
+    {w:"award",p:"[əˈwɔ:d]",m:"n. 奖品；奖金",c:"academy award：奥斯卡金像奖；award ceremony：颁奖仪式，颁奖典礼"},
+    {w:"deteriorate",p:"[dɪˈtɪəriəreɪt]",m:"v. 恶化",c:""},
+    {w:"arise",p:"[əˈraɪz]",m:"vi. 出现；由……引起；起来",c:"arise from：由…引起，起因于；arise out of：起于……"},
+    {w:"arouse",p:"[əˈraʊz]",m:"vt. 唤醒；引起；激起",c:"arouse the enthusiasm of：调动积极性；arouse from：从…中唤醒"},
+    {w:"concept",p:"[ˈkɒnsept]",m:"n. 概念；观念；理念",c:"new concept：新概念；basic concept：基本概念"},
+    {w:"avenue",p:"[ˈævinju:]",m:"n. 大街；林荫道；途径",c:"fifth avenue：第五大道；park avenue：公园大道"},
+    {w:"capable",p:"[ˈkeɪpəbl]",m:"a. 有能力的；有才能的",c:"capable of：有…能力的；可…的；capable person：有行为能力人"},
+    {w:"occupy",p:"[ˈɒkjupaɪ]",m:"vt. 占领；占用",c:"occupy in：从事"},
+    {w:"perceive",p:"[pəˈsi:v]",m:"vt. 理解；察觉；感觉",c:"perceive as：视为；当作"},
+    {w:"reception",p:"[rɪˈsepʃn]",m:"n. 接待(处)；招待会；接收",c:"warm reception：热情接待；reception desk：接待处"},
+    {w:"defense",p:"[dɪ'fens]",m:"n. 防卫；保护；辩护",c:""},
+    {w:"occasion",p:"[əˈkeɪʒn]",m:"n. 时机；场合",c:"on the occasion：在那时；值此…之际；special occasion：特别的时刻"},
+    {w:"cable",p:"[ˈkeɪbl]",m:"n. 缆；索；电缆",c:"cable tv：有线电视；cable television：电缆电视，有线电视"},
+    {w:"region",p:"[ˈri:dʒən]",m:"n. 地区；地带；领域",c:"autonomous region：自治区；administrative region：行政区域"},
+    {w:"regulate",p:"[ˈregjuleɪt]",m:"vt. 管理；控制；调整；调节",c:""},
+    {w:"royal",p:"[ˈrɔɪəl]",m:"a. 王室的；皇家的；盛大的",c:"royal family：王室；皇族；royal jelly：蜂王浆，王浆"},
+    {w:"bankrupt",p:"[ˈbæŋkrʌpt]",m:"a.&n.&v. 倒闭",c:"go bankrupt：破产；bankrupt of：完全缺乏"},
+    {w:"corrupt",p:"[kəˈrʌpt]",m:"a. 贪污的 vt. 使腐化；使堕落",c:""},
+    {w:"disrupt",p:"[dis'rʌpt]",m:"vt. 扰乱；使中断",c:""},
+    {w:"interrupt",p:"[ˌɪntəˈrʌpt]",m:"v. 打断；打扰",c:"interrupt handling：中断处置；external interrupt：外部中断"},
+    {w:"moral",p:"[ˈmɒrəl]",m:"a. 道德的；合乎道德的 n. 道德；寓意",c:"moral education：道德教育；moral character：品德"},
+    {w:"orbit",p:"[ˈɔ:bɪt]",m:"vt. 环绕……运行 n. 轨道",c:"in orbit：在轨道上；earth orbit：地球轨道"},
+    {w:"optimism",p:"[ˈɒptɪmɪzəm]",m:"n. 乐观(主义)",c:""},
+    {w:"antique",p:"[ænˈti:k]",m:"n. 文物 a. 陈旧的",c:"antique furniture：古董家具；antique shop：古董店"},
+    {w:"nourish",p:"[ˈnʌrɪʃ]",m:"vt. 滋养；养育",c:""},
+    {w:"inferior",p:"[ɪnˈfɪəriə(r)]",m:"a. 下等的；级别低的",c:"inferior quality：低质量；inferior in：在…方面低劣"},
+    {w:"optional",p:"[ˈɒpʃənl]",m:"a. 可选择的",c:"optional course：选修课；optional parameter：任选参数，可选参数"},
+    {w:"adoption",p:"[əˈdɒpʃn]",m:"n. 采用；收养",c:""},
+    {w:"geology",p:"[ˌdʒi:ə'lɒdʒɪ]",m:"n. 地质学；地质",c:""},
+    {w:"sensible",p:"[ˈsensəbl]",m:"a. 明智的；意识到的",c:"sensible heat：显热；sensible of：察觉；了解"},
+    {w:"sensitive",p:"[ˈsensətɪv]",m:"a. 敏感的；灵敏的",c:"sensitive skin：敏感性皮肤；highly sensitive：高灵敏度的"},
+    {w:"consent",p:"[kənˈsent]",m:"n.&v. 同意；赞成",c:"informed consent：知情同意；written consent：书面同意"},
+    {w:"resent",p:"[reˈsent]",m:"vt. 愤恨；怨恨",c:""},
+    {w:"represent",p:"[reprɪ'zent]",m:"vt. 代表；陈述",c:"represent something to oneself：想像出某事物；represent for：代表；象征"},
+    {w:"fraction",p:"[ˈfrækʃn]",m:"n. 小部分；分数",c:"volume fraction：体积分率，体积分数；a fraction of：一小部分"},
+    {w:"principal",p:"[p'rɪnsəpl]",m:"a. 主要的 n. 校长",c:"principal component：主成分；principal component analysis：主成分分析"},
+    {w:"principle",p:"[ˈprɪnsəpl]",m:"n. 原则",c:"working principle：工作原理；basic principle：基本原理"},
+    {w:"premier",p:"[ˈpremiə(r)]",m:"n. 首相 a. 首要的",c:""},
+    {w:"preferable",p:"[ˈprefrəbl]",m:"a. 更可取的；更好的",c:""},
+    {w:"preliminary",p:"[prɪˈlɪmɪnəri]",m:"a. 预备的；初步的",c:"preliminary study：初步研究；preliminary analysis：初步分析"},
+    {w:"prejudice",p:"[ˈpredʒudɪs]",m:"n. 偏见；成见",c:"without prejudice：无偏见；pride and prejudice：《傲慢与偏见》"},
+    {w:"pretend",p:"[prɪ'tend]",m:"v. 假装；装作",c:""},
+    {w:"prevent",p:"[prɪ'vent]",m:"vt. 预防；防止",c:"prevent from：阻止，制止；prevent and control pollution：防治污染"},
+    {w:"prevail",p:"[prɪˈveɪl]",m:"vi. 优胜；流行",c:"prevail over：胜过；占优势；prevail on：说服，劝说"},
+    {w:"precise",p:"[prɪˈsaɪs]",m:"a. 精确的；清晰的",c:"to be precise：确切地讲；to be more precise：更确切地说"},
+    {w:"invade",p:"[ɪnˈveɪd]",m:"v. 入侵 vt. 干扰",c:""},
+    {w:"index",p:"[ɪnˈdeks]",m:"n. 索引；指标",c:"index system：索引系统；refractive index：折射率"},
+    {w:"indicate",p:"[ˈɪndɪkeɪt]",m:"vt. 表明；暗示",c:""},
+    {w:"thoughtful",p:"[ˈθɔ:tfl]",m:"a. 沉思的；体贴的",c:""},
+    {w:"considerate",p:"[kənˈsɪdərət]",m:"a. 体贴的；体谅的",c:"be considerate of：体谅；considerate towards：体谅；体贴"},
+    {w:"faithful",p:"[ˈfeɪθfl]",m:"a. 忠诚的；如实的",c:"old faithful：追随者；忠实的支持者"},
+    {w:"fruitful",p:"[fru:tfl]",m:"a. 成果丰硕的",c:""},
+    {w:"calendar",p:"[ˈkælɪndə(r)]",m:"n. 日历",c:"lunar calendar：阴历；calendar year：历年"},
+    {w:"scholar",p:"[ˈskɒlə(r)]",m:"n. 学者",c:"visiting scholar：访问学者；research scholar：研究学者"},
+    {w:"lunar",p:"[ˈlu:nə(r)]",m:"a. 月亮的；阴历的",c:""},
+    {w:"plentiful",p:"['plentɪfl]",m:"a. 丰富的；富裕的",c:""},
+    {w:"skillful",p:"['skɪlfl]",m:"a. 灵巧的；熟练的",c:"be skillful in：精于"},
+    {w:"dynamic",p:"[daɪˈnæmɪk]",m:"a.&n. 动力的；有活力的",c:"dynamic model：动态模型；dynamic response：动态响应"},
+    {w:"dramatic",p:"[drəˈmætɪk]",m:"a. 戏剧的",c:""},
+    {w:"magnetic",p:"[mægˈnetɪk]",m:"a. 有磁性的；有吸引力的",c:"magnetic field：磁场；magnetic resonance：磁共振"},
+    {w:"alcohol",p:"[ˌælkəˈhɒl]",m:"n. 酒精",c:"polyvinyl alcohol：聚乙烯醇；ethyl alcohol：乙醇；酒精"},
+    {w:"diplomatic",p:"[ˌdɪpləˈmætɪk]",m:"a. 外交上的；灵活变通的",c:"diplomatic relations：外交关系；diplomatic ties：外交关系；邦交"},
+    {w:"idealistic",p:"[ˌaɪdiəˈlɪstɪk]",m:"a. 理想主义的；空想的",c:""},
+    {w:"strategic",p:"[strəˈti:dʒɪk]",m:"a. 战略性的；关键的",c:"strategic management：战略管理；strategic alliance：战略联盟"},
+    {w:"ethic",p:"[ˈeθɪk]",m:"n. 道德规范；伦理学",c:""},
+    {w:"pessimistic",p:"[ˌpesɪˈmɪstɪk]",m:"a. 悲观的；悲观主义的",c:""},
+    {w:"romantic",p:"[rəʊˈmæntɪk]",m:"a. 浪漫的",c:"romantic love：浪漫爱情；romantic movement：浪漫主义运动"},
+    {w:"academic",p:"[ˌækəˈdemɪk]",m:"a. 学术的；学院的",c:"academic research：学术研究；academic circles：学术界"},
+    {w:"characteristic",p:"[ˌkærəktəˈrɪstɪk]",m:"n. 特征 a. 典型的",c:"characteristic of：特有的；dynamic characteristic：动态特性"},
+    {w:"cubic",p:"[ˈkju:bɪk]",m:"a. 立方形的",c:"cubic spline：三次样条；cubic boron nitride：立方氮化硼"},
+    {w:"brochure",p:"[ˈbrəʊʃə(r)]",m:"n. 手册；小册子",c:""},
+    {w:"assure",p:"[əˈʃʊə(r)]",m:"vt. 使确信",c:"assure oneself：弄清楚，查明；assure of：向...保证"},
+    {w:"ensure",p:"[ɪn'ʃʊə(r)]",m:"vt. 保证",c:"ensure public security：保安；ensure from：保护"},
+    {w:"insure",p:"[ɪnˈʃʊə(r)]",m:"v. 投保；承保",c:"insure against：给……保险以防"},
+    {w:"panel",p:"[ˈpænl]",m:"n. 嵌板；镶板；专家资讯组",c:"control panel：控制面板；on the panel：已登记为替参加国民健康保险者治病的医生"},
+    {w:"punctual",p:"[ˈpʌŋktʃuəl]",m:"a. 按时的；准时的",c:""},
+    {w:"input",p:"[ˈɪnpʊt]",m:"n.&v. 输入;投入资源",c:"input data：输入数据；input signal：输入信号"},
+    {w:"install",p:"[ɪnˈstɔ:l]",m:"vt. 安装；任命",c:""},
+    {w:"inclusive",p:"[ɪnˈklu:sɪv]",m:"a. 包含广阔的",c:""},
+    {w:"instant",p:"[ˈɪnstənt]",m:"a. 立即的 n. 瞬间",c:"in an instant：瞬间；马上；instant messaging：即时通讯"},
+    {w:"instinct",p:"[ˈɪnstɪŋkt]",m:"n. 天性",c:"by instinct：出于本能；instinct for：有…的天分"},
+    {w:"institute",p:"[ˈɪnstɪtju:t]",m:"n. 机构；研究院",c:"research institute：研究机构，研究所；institute of technology：理工学院"},
+    {w:"insult",p:"[ɪnˈsʌlt]",m:"vt. 侮辱；冒犯",c:"add insult to injury：雪上加霜"}
+  ],
+  Day3: [
+    {w:"investigate",p:"[ɪnˈvɛstɪˌɡet]",m:"v. 调查",c:"investigate into：对……进行调查"},
+    {w:"insane",p:"[ɪnˈseɪn]",m:"a. 精神失常的；疯狂的",c:""},
+    {w:"implement",p:"[ˈimplimənt]",m:"v. 实行 n. 工具",c:"implement plan：执行计划；stone implement：石器"},
+    {w:"impulse",p:"[ˈɪmpʌls]",m:"n. 冲动；推动力",c:""},
+    {w:"inflate",p:"[ɪnˈfleɪt]",m:"v. 充气；膨胀",c:""},
+    {w:"insight",p:"[ˈɪnsaɪt]",m:"n. 洞察力；领悟",c:"insight into：深刻理解，洞察…；gain an insight into：看透，识破"},
+    {w:"intact",p:"[ɪnˈtækt]",m:"a. 完整的",c:""},
+    {w:"intake",p:"[ˈɪnteɪk]",m:"n. 吸收；摄取(量)",c:"water intake：进水口，取水口；food intake：食物摄取，进食"},
+    {w:"intrude",p:"[ɪnˈtru:d]",m:"vi. 闯入；侵入",c:""},
+    {w:"irregular",p:"[ɪˈregjələ(r)]",m:"a. 不规则的；非正规的",c:"irregular menstruation：月经不调；irregular wave：不规则波"},
+    {w:"irrigate",p:"[ˈɪrɪgeɪt]",m:"vt. 灌溉；冲洗",c:""},
+    {w:"object",p:"[ˈɒbdʒɪkt]",m:"n. 物体；目标",c:"object oriented：面向对象的；object of study：研究对象"},
+    {w:"oblige",p:"[əˈblaɪdʒ]",m:"vt. 迫使；帮忙",c:""},
+    {w:"obstacle",p:"[ˈɒbstəkl]",m:"n. 障碍；障碍物",c:"obstacle course：超越障碍训练场"},
+    {w:"vague",p:"[veɪg]",m:"a. 含糊的；不明确的",c:""},
+    {w:"error",p:"[ˈerə(r)]",m:"n. 错误；差错",c:"in error：错误地；error analysis：误差分析；错误分析"},
+    {w:"miserable",p:"[ˈmizərəbl]",m:"a. 痛苦的；悲惨的",c:""},
+    {w:"construct",p:"[kənˈstrʌkt]",m:"vt. 建造；建设",c:"construct validity：结构效度；建构效度"},
+    {w:"structure",p:"[ˈstrʌktʃə(r)]",m:"n. 结构；构造；建筑物",c:"industrial structure：产业结构；simple structure：简单结构"},
+    {w:"destruction",p:"[dɪˈstrʌkʃn]",m:"n. 破坏；毁灭",c:"destruction of：摧毁；weapons of mass destruction：大规模杀伤性武器"},
+    {w:"instruction",p:"[ɪnˈstrʌkʃn]",m:"n. 教授；指导；命令",c:"classroom instruction：课堂教学；instruction set：指令组（表），指令系统"},
+    {w:"navy",p:"[ˈneɪvi]",m:"n. 海军",c:"navy blue：深蓝色；藏青色；royal navy：皇家海军"},
+    {w:"pump",p:"[pʌmp]",m:"n. 泵 vt. (用泵)抽送",c:"heat pump：热泵，蒸汽泵；water pump：抽水机，水泵"},
+    {w:"prescribe",p:"[prɪˈskraɪb]",m:"vt. 开(处方)",c:"prescribe for：开处方，开药方"},
+    {w:"artificial",p:"[ˌɑ:tɪˈfɪʃl]",m:"a. 人造的；虚伪的",c:"artificial intelligence：人工智能；artificial leather：人造革"},
+    {w:"privilege",p:"[ˈprɪvəlɪdʒ]",m:"n. 特权；优惠",c:"special privilege：特权；特别优惠；特殊许可"},
+    {w:"infer",p:"[ɪnˈfɜ:(r)]",m:"v. 推断；推论",c:""},
+    {w:"vital",p:"[ˈvaɪtl]",m:"a. 至关重要的；生命的；充满生机的",c:"vital part：要害部位；vital energy：生命力"},
+    {w:"vigor",p:"['vɪgə]",m:"n. 活力；精力；热情",c:""},
+    {w:"vivid",p:"[ˈvɪvɪd]",m:"a. 生动的；清晰的",c:"vivid description：生动的描述；vivid picture：逼真模式"},
+    {w:"enclose",p:"[ɪnˈkləʊz]",m:"vt. 围住",c:""},
+    {w:"exclusively",p:"[ɪk'sklu:sɪvlɪ]",m:"ad. 排外地；专门地",c:""},
+    {w:"mutual",p:"[ˈmju:tʃuəl]",m:"a. 相互的；共同的",c:"mutual benefit：互惠互利；mutual understanding：互相谅解，相互理解"},
+    {w:"moisture",p:"[ˈmɔɪstʃə(r)]",m:"n. 潮气；湿气；湿度",c:"moisture content：水分含量；含湿量；soil moisture：土壤水分"},
+    {w:"feature",p:"[ˈfi:tʃə(r)]",m:"n. 特征；特色",c:"distinguishing feature：特点；特征；main feature：主要特征"},
+    {w:"procedure",p:"[prəˈsi:dʒə(r)]",m:"n. 程序；步骤",c:"working procedure：运行程序；办理手续；criminal procedure：刑事诉讼程序"},
+    {w:"manufacture",p:"[ˌmænjuˈfæktʃə]",m:"vt. (大规模)制造 n. 产品",c:"manufacture process：制造工艺；manufacture management：制造管理"},
+    {w:"restrict",p:"[rɪˈstrɪkt]",m:"vt. 限制；限定；约束",c:""},
+    {w:"stimulate",p:"['stɪmjəˌlet]",m:"vt. 刺激；激励；激发",c:"stimulate economic growth：拉动经济增长；stimulate domestic demand：刺激国内需求"},
+    {w:"venture",p:"[ˈventʃə(r)]",m:"n. (风险的)企业；商业 v. 敢于去",c:"joint venture：合资企业；联合经营；venture capital：风险资本"},
+    {w:"innovate",p:"[ˈɪnəveɪt]",m:"v. 创新；革新",c:"innovate in：对…革新"},
+    {w:"violate",p:"[ˈvaɪəleɪt]",m:"v. 侵犯；违反；玷污",c:""},
+    {w:"delicate",p:"[ˈdelɪkət]",m:"a. 精致的；易损的；微妙的",c:"delicate balance：微妙的平衡"},
+    {w:"estimate",p:"[ˈestɪmət]",m:"vt. 估计；估价",c:"estimate for：对…估价、估计；cost estimate：成本估算，成本估计"},
+    {w:"evaluate",p:"[ɪˈvæljueɪt]",m:"vt. 评估；估价",c:""},
+    {w:"imitate",p:"[ˈɪmɪteɪt]",m:"vt. 模仿；仿效",c:""},
+    {w:"penetrate",p:"[ˌpenɪˈtreɪt]",m:"v. 穿过；渗透",c:"penetrate into：刺入；透入；penetrate through：穿透"},
+    {w:"adequate",p:"[ˈædɪkwət]",m:"a. 足够的；充分的",c:"adequate for：胜任……的；对……是足够的；adequate consideration：充分考虑"},
+    {w:"anticipate",p:"[ænˈtɪsɪpeɪt]",m:"vt. 预料；预期；期望",c:""},
+    {w:"candidate",p:"[ˈkændɪdət]",m:"n. 候选人；应试者",c:"candidate for：候选人；人选；presidential candidate：总统候选人"},
+    {w:"furnish",p:"[ˈfɜ:nɪʃ]",m:"vt. 布置家具",c:"furnish with：供给，提供；用…装饰"},
+    {w:"pirate",p:"[ˈpaɪrət]",m:"n. 海盗；盗版 vt. 盗用",c:""},
+    {w:"vibrate",p:"[vaɪˈbreɪt]",m:"v. (使)颤动",c:""},
+    {w:"coordinate",p:"[kəʊ'ɔ:dɪneɪt]",m:"vt. (使)协调；调节 n. 坐标",c:"coordinate system：坐标系；coordinate with：使协调；配合"},
+    {w:"isolate",p:"[ˈaɪsəleɪt]",m:"vt. 使隔离；使孤立",c:"protein isolate：分离蛋白；soy protein isolate：分离大豆蛋白"},
+    {w:"accelerate",p:"[əkˈseləreɪt]",m:"v. (使)加速",c:""},
+    {w:"justice",p:"[ˈdʒʌstɪs]",m:"n. 公正；正义；司法",c:"social justice：社会主义；justice department：司法部门"},
+    {w:"adjust",p:"[əˈdʒʌst]",m:"vt. 调整；调节 v. 适应",c:"adjust and control：调控；adjust price：调整价格"},
+    {w:"portion",p:"[ˈpɔ:ʃn]",m:"n. 部分；一份",c:"central portion：中心部位；main portion：主要部分"},
+    {w:"petrol",p:"[ˈpetrəl]",m:"n. 汽油",c:"petrol engine：汽油发动机；petrol station：加油站"},
+    {w:"velocity",p:"[vəˈlɒsəti]",m:"n. 速度",c:"flow velocity：流速；velocity field：速度场；流速场"},
+    {w:"integrity",p:"[ɪnˈtegrəti]",m:"n. 完整；诚实；正直",c:"territorial integrity：领土的完整；moral integrity：节操；气节"},
+    {w:"density",p:"[ˈdensəti]",m:"n. 密度",c:"high density：高密度；current density：电流密度"},
+    {w:"elastic",p:"[ɪˈlæstɪk]",m:"a. 有弹性的；灵活的 n. 松紧带",c:"elastic modulus：弹性系数；弹性模数；elastic deformation：弹性形变"},
+    {w:"dignity",p:"[ˈdɪgnəti]",m:"n. 尊严；尊贵；高尚",c:""},
+    {w:"forbid",p:"[fəˈbɪd]",m:"v. 禁止；不许；阻止",c:""},
+    {w:"minority",p:"[maɪˈnɒrəti]",m:"n. 少数；少数民族",c:"ethnic minority：少数民族；minority nationality：少数民族"},
+    {w:"nationality",p:"[ˌnæʃəˈnæləti]",m:"n. 国籍；民族",c:"minority nationality：少数民族；the han nationality：汉族"},
+    {w:"arrange",p:"[əˈreɪndʒ]",m:"vt. 整理；排列 v. 安排",c:"arrange for：安排；为…做准备"},
+    {w:"register",p:"[ˈredʒɪstə(r)]",m:"v. 登记；注册 n. 登记簿",c:"register for：注册；选课；register with：向…登记"},
+    {w:"joint",p:"[dʒɔɪnt]",m:"a. 联合的；共同的",c:"joint venture：合资企业；联合经营；knee joint：膝关节"},
+    {w:"incline",p:"[ɪnˈklaɪn]",m:"v. 倾向于 n. 斜坡",c:"steep incline：陡坡"},
+    {w:"facility",p:"[fəˈsɪləti]",m:"n. 设备；设施",c:"manufacturing facility：制造设施，生产设备；production facility：生产设备"},
+    {w:"penalty",p:"[ˈpenəlti]",m:"n. 惩罚；处罚；刑罚",c:"death penalty：死刑；penalty function：罚函数"},
+    {w:"collaborate",p:"[kəˈlæbəreɪt]",m:"vi. 合作",c:""},
+    {w:"elaborate",p:"[ɪˈlæbərət]",m:"a. 精心制作的；复杂的；详尽的 v. 详尽说明",c:"elaborate on：详细说明"},
+    {w:"multiply",p:"[ˈmʌltɪplaɪ]",m:"v. 乘；迅速增加",c:"multiply by：乘以；乘上"},
+    {w:"forecast",p:"[ˈfɔ:kɑ:st]",m:"n.&vt. 预测；预报",c:"weather forecast：天气预报；demand forecast：需求预测"},
+    {w:"foremost",p:"[ˈfɔ:məʊst]",m:"a. 最重要的；最前的",c:"first and foremost：首先；首要的是"},
+    {w:"legislate",p:"[ˈledʒɪsleɪt]",m:"vi. 立法；制定法律",c:""},
+    {w:"refrigerator",p:"[rɪˈfrɪdʒəreɪtə(r)]",m:"n. 冰箱；冷藏库",c:"absorption refrigerator：吸收式冷冻机；electric refrigerator：电冰箱"},
+    {w:"ballot",p:"[ˈbælət]",m:"n. 无记名投票；投票选举 v. 投票",c:""},
+    {w:"gravity",p:"[ˈgrævəti]",m:"n. 重力；引力；严重性",c:"specific gravity：比重；center of gravity：重心"},
+    {w:"discard",p:"[dɪsˈkɑ:d]",m:"vt. 丢弃；抛弃",c:"into the discard：废弃不用；被遗弃"},
+    {w:"distribute",p:"[dɪˈstrɪbju:t]",m:"vt. 分配",c:""},
+    {w:"discharge",p:"[dɪsˈtʃɑ:dʒ]",m:"vt. 释放；解雇；排放 n. 排出(物)",c:"discharge of：卸下；discharge standard：排放标准"},
+    {w:"discriminate",p:"[dɪˈskrɪmɪneɪt]",m:"v. 辨别；歧视",c:""},
+    {w:"disguise",p:"[dɪsˈgaɪz]",m:"vt.&n. 伪装；假扮",c:"in disguise：伪装；乔装；a blessing in disguise：塞翁失马"},
+    {w:"disgust",p:"[dɪsˈgʌst]",m:"n. 厌恶 vt. 使反感",c:"in disgust：厌恶的；讨厌"},
+    {w:"integrate",p:"[ˈɪntɪgreɪt]",m:"v. (使)成为整体",c:"integrate with：使与…结合；integrate into：成为一体，融入"},
+    {w:"distress",p:"[dɪˈstres]",m:"n. 悲痛；不幸；贫困 vt. 使悲痛",c:"in distress：遇难；在困境中；financial distress：财务困境，财务危机"},
+    {w:"dispute",p:"[dɪˈspju:t]",m:"n.&v. 争辩；辩论",c:"dispute resolution：调解纠纷；in dispute：在争论中"},
+    {w:"dilemma",p:"[dɪˈlemə]",m:"n. (进退两难的)窘境；困境",c:"in a dilemma：进退两难，左右为难；prisoner's dilemma：囚徒困境"},
+    {w:"dioxide",p:"[daɪˈɒksaɪd]",m:"n. 二氧化物",c:""},
+    {w:"disobey",p:"[ˌdɪsəˈbeɪ]",m:"vt. 不服从",c:""},
+    {w:"distinct",p:"[dɪˈstɪŋkt]",m:"a. 明显的；清楚的",c:"distinct from：与……不同"},
+    {w:"distinction",p:"[dɪˈstɪŋkʃn]",m:"n. 差别；优秀；荣誉",c:"without distinction：无差别；with distinction：以优异成绩"},
+    {w:"genius",p:"[ˈdʒi:niəs]",m:"n. 天才；天赋；天资",c:"universal genius：宇宙级天才；stroke of genius：神来一笔；天才之举"},
+    {w:"genuine",p:"[ˈdʒenjuin]",m:"a. 真的；真诚的",c:"genuine leather：真皮；genuine gold：纯金，赤金"},
+    {w:"gene",p:"[dʒi:n]",m:"n. 基因",c:"gene expression：基因表达；gene therapy：基因治疗"},
+    {w:"abolish",p:"[əˈbɒlɪʃ]",m:"v. 废除；废止",c:""},
+    {w:"dispatch",p:"[dɪˈspætʃ]",m:"v.&n. 派遣",c:""},
+    {w:"absent",p:"[ˈæbsənt]",m:"a. 缺少的；缺席的；心不在焉的",c:"absent from：缺席；absent minded：健忘的"},
+    {w:"cease",p:"[si:s]",m:"v. 停止；停息",c:"cease to be：不再是；停任；without cease：不停地，不断地"},
+    {w:"proceed",p:"[prəˈsi:d]",m:"vi. 继续进行；前往 vt. 接着做",c:"proceed with：继续进行；proceed from：从...出发"},
+    {w:"exceed",p:"[ɪkˈsi:d]",m:"vt. 超出；超过；超越",c:"exceed in：在…方面超过"},
+    {w:"abuse",p:"[əˈbju:z]",m:"vt./n. 滥用；虐待",c:"drug abuse：药物滥用；毒品滥用；child abuse：虐待儿童"}
+  ],
+  Day4: [
+    {w:"absorb",p:"[əbˈsɔ:b]",m:"vt. 吸收；吸引；使专心",c:"absorb in：集中精力做某事；全神贯注于"},
+    {w:"abstract",p:"[ˈæbstrækt]",m:"n. 摘要 a. 抽象的 vt. 提取",c:"in the abstract：抽象地；理论上；abstract art：抽象派"},
+    {w:"solemn",p:"[ˈsɒləm]",m:"a. 庄严的；严肃的",c:"solemn promise：庄严承诺；solemn ceremony：隆重的典礼"},
+    {w:"practically",p:"[ˈpræktɪkli]",m:"ad. 实际地；几乎",c:""},
+    {w:"pioneer",p:"[ˌpaɪəˈnɪə(r)]",m:"n. 先驱者",c:"young pioneer：少先队员；pioneer park：创业园"},
+    {w:"routine",p:"[ru:ˈti:n]",m:"n. 常规 a. 日常的",c:"routine maintenance：日常维修；routine work：日常工作"},
+    {w:"marine",p:"[məˈri:n]",m:"a. 海的；海上的",c:"marine environment：海洋环境；marine engineering：轮机工程"},
+    {w:"ideal",p:"[aɪˈdi:əl]",m:"a. 理想的；最佳的 n. 理想；典范",c:"ideal gas：理想气体；ideal solution：理想溶液"},
+    {w:"vehicle",p:"[ˈvi:əkl]",m:"n. 车辆；工具；手段",c:"motor vehicle：汽车；机动车辆；electric vehicle：电动车辆"},
+    {w:"intimate",p:"[ˈɪntɪmət]",m:"a. 亲密的 n. 密友",c:"intimate relationship：亲密的关系；intimate friend：知交，知己"},
+    {w:"realistic",p:"[ˌri:əˈlɪstɪk]",m:"a. 现实的；切实可行的",c:"realistic painting：写实绘画"},
+    {w:"surge",p:"[sɜ:dʒ]",m:"vi.&n. 激增；涌动",c:"storm surge：风暴潮；surge tank：缓冲槽；平衡水箱"},
+    {w:"reckon",p:"[ˈrekən]",m:"vt. 认为；预计；估计",c:"reckon with：处理；对付；和…算帐；reckon on：指望；依赖"},
+    {w:"ozone",p:"[ˈəʊzəʊn]",m:"n. 臭氧",c:""},
+    {w:"display",p:"[dɪˈspleɪ]",m:"n./v. 陈列；展览",c:"on display：展览，公开展出；digital display：数字显示"},
+    {w:"habitat",p:"[ˈhæbɪtæt]",m:"n. 栖息地",c:""},
+    {w:"vertical",p:"[ˈvɜ:tɪkl]",m:"a. 垂直的；直立的；纵向的",c:"vertical direction：垂直方向；vertical shaft：立井；立轴"},
+    {w:"convert",p:"[kənˈvɜ:t]",m:"v. (使)转变；(使)皈依",c:"convert into：使转变；把…转化成；折合"},
+    {w:"converse",p:"[kənˈvɜ:s]",m:"vi. 交谈；谈话 n. 相反的事",c:""},
+    {w:"version",p:"[ˈvɜ:ʃn]",m:"n. 版本；译文；说法",c:"english version：英文版本；英译本；latest version：最新版本"},
+    {w:"confine",p:"[kənˈfaɪn]",m:"vt. 限制；禁闭",c:""},
+    {w:"finite",p:"[ˈfaɪnaɪt]",m:"a. 有限的",c:""},
+    {w:"define",p:"[dɪˈfaɪn]",m:"vt. 使明确；给……下定义；界定",c:"define as：解释为"},
+    {w:"reverse",p:"[rɪˈvɜ:s]",m:"v. 颠倒；反转 a. 相反的",c:"in reverse：相反，向相反方向；reverse engineering：逆向工程"},
+    {w:"diverse",p:"[daɪˈvɜ:s]",m:"a. 不同的；多种多样的",c:""},
+    {w:"successive",p:"[səkˈsesɪv]",m:"a. 连续的；相继的",c:"successive approximation：连续的近似值；successive elimination：逐次消元"},
+    {w:"refine",p:"[rɪˈfaɪn]",m:"vt. 精炼；提纯；改善",c:"refine on：精于；改进"},
+    {w:"municipal",p:"[mju:ˈnɪsɪpl]",m:"a. 市政的；市的",c:""},
+    {w:"unique",p:"[ju'nɪ:k]",m:"a. 唯一的；独一无二的",c:"unique style：独特的风格；unique feature：特色；特性"},
+    {w:"community",p:"[kəˈmju:nəti]",m:"n. 社区；社会；社团",c:"international community：国际社会；community health：社区卫生"},
+    {w:"interval",p:"[ˈɪntəvl]",m:"n. 间隔；休息时间",c:"time interval：时间间隔；at intervals：时时，不时"},
+    {w:"universal",p:"[ˌju:nɪˈvɜ:sl]",m:"a. 普遍的；通用的；全体的；共同的",c:"universal joint：万向节；universal law：普遍规律"},
+    {w:"nuclear",p:"[ˈnju:kliə(r)]",m:"a. 原子核的；核能的",c:"nuclear power：核能；核动力；nuclear power plant：核电站"},
+    {w:"superficial",p:"[ˌsu:pəˈfɪʃl]",m:"a. 表面的；肤浅的",c:"superficial velocity：空塔速度；表面速度；superficial layer：浅层"},
+    {w:"supreme",p:"[su:'prɪm]",m:"a. 最高的；至高的；最重要的",c:"supreme court：最高法院；supreme commander：最高指挥官"},
+    {w:"superior",p:"[su:ˈpɪəriə(r)]",m:"a. 较高的；更好的；卓越的",c:"superior quality：优质，上等品；superior performance：性能优越"},
+    {w:"explode",p:"[ɪkˈspləʊd]",m:"v. (使)爆炸 vi. 爆发",c:"explode into：爆发出…"},
+    {w:"intelligent",p:"[ɪnˈtelɪdʒənt]",m:"a. 聪明的；有才智的；智能的",c:"intelligent control：智能控制；intelligent building：智能型大楼"},
+    {w:"interfere",p:"[ˌɪntəˈfɪə(r)]",m:"vi. 干涉；干扰；妨碍",c:"interfere with：干扰，干涉；interfere in：干涉，干预"},
+    {w:"interior",p:"[ɪnˈtɪəriə(r)]",m:"a. 内部的 n. 内部；内地",c:"interior design：室内设计；interior decoration：室内装饰"},
+    {w:"interpret",p:"[ɪnˈtɜ:prɪt]",m:"vt. 解释；说明",c:"right to interpret：解释权"},
+    {w:"enterprise",p:"[ˈentəpraɪz]",m:"n. 企业；事业心",c:""},
+    {w:"exhaust",p:"[ɪgˈzɔ:st]",m:"v. 筋疲力尽；用光；花完",c:"exhaust gas：废气；exhaust system：排气系统"},
+    {w:"exaggerate",p:"[ɪgˈzædʒəreɪt]",m:"v. 夸大；夸张",c:""},
+    {w:"exclaim",p:"[ɪkˈskleɪm]",m:"vi. 呼喊；惊叫",c:""},
+    {w:"execute",p:"[ɪgˈzekjət]",m:"vt. 实施；执行；处死",c:"execute plan：执行计划"},
+    {w:"explicit",p:"[ɪkˈsplɪsɪt]",m:"a. 明确的；清楚的",c:""},
+    {w:"extinguish",p:"[ɪkˈstɪŋgwɪʃ]",m:"vt. 扑灭；熄灭；消灭；消除",c:""},
+    {w:"exploit",p:"[ɪkˈsplɔɪt]",m:"vt. 利用；开采；剥削",c:""},
+    {w:"exert",p:"[ɪgˈzɜ:t]",m:"vt. 运用；发挥；尽力；施加",c:"exert oneself：努力；尽力；exert an influence on：对……产生影响"},
+    {w:"exhibit",p:"[ɪgˈzɪbɪt]",m:"v. 展览；展出；表现；显出",c:"on exhibit：展出"},
+    {w:"reliability",p:"[rɪˌlaɪə'bɪlətɪ]",m:"n. 可靠性",c:"high reliability：高可靠性；reliability analysis：可靠性分析"},
+    {w:"stability",p:"[stəˈbɪləti]",m:"n. 稳定(性);稳固(性)",c:"thermal stability：热稳定性；stability analysis：稳定性分析"},
+    {w:"fertile",p:"[ˈfɜ:taɪl]",m:"a. 肥沃的；多产的；丰富的；能生育的",c:"fertile soil：沃土，肥沃的土壤；fertile land：肥沃的土地"},
+    {w:"hostile",p:"[ˈhɒstaɪl]",m:"a. 敌对的；有敌意的；不友善的",c:"hostile takeover：恶性接收；敌意接管"},
+    {w:"restrain",p:"[rɪˈstreɪn]",m:"v. 约束；管制；限制",c:"restrain oneself：自制，约束自己；restrain from：抑制；制止"},
+    {w:"expert",p:"[ˈekspɜ:t]",m:"n. 专家；行家",c:"expert system：专家系统；expert in：熟于；在…方面是行家"},
+    {w:"prior",p:"[ˈpraɪə(r)]",m:"a. 先前的；优先的",c:"prior notice：事先通知；prior art：先前技术"},
+    {w:"retail",p:"[ˈri:teɪl]",m:"n.&v. 零售",c:"retail business：零售业务；retail price：零售价"},
+    {w:"recruit",p:"[rɪˈkru:t]",m:"v. 招募；招聘",c:""},
+    {w:"refrain",p:"[rɪˈfreɪn]",m:"vi. 克制",c:""},
+    {w:"renovate",p:"[ˈrenəveɪt]",m:"vt. 翻新；修复",c:""},
+    {w:"revenue",p:"[ˈrevənju:]",m:"n. 财政收入；税收",c:"tax revenue：税收；赋税收入；sales revenue：产品销售收入"},
+    {w:"remedy",p:"[ˈremədi]",m:"n. 治疗方法；补救措施 vt. 改正",c:"remedy for：补救，解决；对…治疗法；sovereign remedy：灵药；特效药"},
+    {w:"rescue",p:"[ˈreskju:]",m:"vt.&n. 援救；营救",c:"rescue work：救济事业；rescue workers：救援人员"},
+    {w:"resort",p:"[rɪˈzɔ:t]",m:"vi. 求助；诉诸于 n. 度假胜地",c:"last resort：最后手段；tourist resort：观光胜地"},
+    {w:"reveal",p:"[rɪˈvi:l]",m:"vt. 暴露；显示",c:"reveal itself：呈现，出现；被认知；reveal all：显示全部"},
+    {w:"precaution",p:"[prɪˈkɔ:ʃn]",m:"n. 预防措施",c:"take precautions against：采取措施预防；precaution against：提防，防范"},
+    {w:"reinforce",p:"[ˌri:ɪnˈfɔ:s]",m:"vt. 增援；加强；加固",c:"reinforce the management：加强管理"},
+    {w:"refresh",p:"[rɪˈfreʃ]",m:"v. 使恢复；更新；使想起",c:"refresh oneself：提神；清醒头脑；refresh rate：刷新率"},
+    {w:"restore",p:"[rɪˈstɔ:(r)]",m:"vt. 恢复；归还；修复",c:"backup and restore：备份与还原"},
+    {w:"retreat",p:"[rɪˈtri:t]",m:"vi.&n. 后退；撤退；躲避",c:"retreat into oneself：退隐；离群索居；retreat from：退出；放弃"},
+    {w:"revolt",p:"[rɪˈvəʊlt]",m:"v.&n. 反抗；反叛",c:"in revolt：反抗；造反；revolt against：反感；厌恶"},
+    {w:"speculate",p:"[ˈspekjuleɪt]",m:"v. 推测；推断；猜测 vi. 投机",c:"speculate on：推测；考虑"},
+    {w:"respective",p:"[rɪˈspektɪv]",m:"a. 各自的；各个的",c:""},
+    {w:"rebel",p:"[rɪˈbel]",m:"vi. 反抗；造反；反叛 n. 反叛者",c:"rebel against：反抗"},
+    {w:"corporation",p:"[ˌkɔ:pəˈreɪʃn]",m:"n. 公司；企业；法人",c:"transnational corporation：跨国公司；multinational corporation：跨国公司"},
+    {w:"inspect",p:"[ɪnˈspekt]",m:"vt. 检查；视察；检阅",c:""},
+    {w:"perspective",p:"[pəˈspektɪv]",m:"n. 观点；看法；透视；视角",c:"in perspective：正确地；符合透视法地；new perspective：新观点"},
+    {w:"prospect",p:"[ˈprɒspekt]",m:"n. 展望；前景；景色",c:"prospect for：勘探；market prospect：市场前景"},
+    {w:"specific",p:"[spəˈsɪfɪk]",m:"a. 明确的；具体的",c:"specific surface：比表面；比表面积；specific surface area：比表面积"},
+    {w:"specialize",p:"[ˈspeʃəlaiz]",m:"vi. 专攻；专门从事",c:"specialize in：专门研究……"},
+    {w:"recreation",p:"[ˌri:kriˈeɪʃn]",m:"n. 娱乐；娱乐活动",c:"recreation center：娱乐中心；recreation area：儿童游戏场；康乐用地"},
+    {w:"increasingly",p:"[ɪn'kri:sɪŋly]",m:"ad. 日益增长地；越来越多地",c:""},
+    {w:"vacant",p:"[ˈveɪkənt]",m:"a. 空的；空缺的；呆滞的",c:"vacant space：空舱位；未用空间；vacant room：空房"},
+    {w:"vacuum",p:"[ˈvækjuəm]",m:"n. 真空；真空吸尘器",c:"vacuum pump：真空泵；in a vacuum：似在真空中"},
+    {w:"vanish",p:"[ˈvænɪʃ]",m:"vi. 突然不见；消失",c:"vanish from：从…失去；从…消失；vanish away：消失"},
+    {w:"literal",p:"[ˈlɪtərəl]",m:"a. 字面意义的；文字的；完全按原文的",c:""},
+    {w:"decent",p:"[ˈdi:snt]",m:"a. 体面的；得体的；像样的；高雅的",c:""},
+    {w:"inherit",p:"[ɪnˈherɪt]",m:"v. 继承(遗产)；遗传",c:""},
+    {w:"dimension",p:"[daɪˈmenʃn]",m:"n. 维度；方面",c:"fractal dimension：分形维数；one dimension：一维，单面向"},
+    {w:"immense",p:"[ɪ'mens]",m:"a. 巨大的",c:""},
+    {w:"utilize",p:"[ˈju:təlaɪz]",m:"vt. 利用；使用",c:""},
+    {w:"species",p:"[ˈspi:ʃi:z]",m:"n. 物种",c:"species diversity：物种多样性；species composition：物种组成"},
+    {w:"decorate",p:"[ˈdekəreɪt]",m:"v. 装饰；装潢",c:"decorate with：以…来装饰；decorate the house：装饰房间"},
+    {w:"humble",p:"[ˈhʌmbl]",m:"a. 谦逊的",c:""},
+    {w:"equality",p:"[iˈkwɒləti]",m:"n. 相等；等同；平等",c:"equality and mutual benefit：平等互利；racial equality：种族平等"},
+    {w:"sequence",p:"[ˈsi:kwəns]",m:"n. 顺序；次序",c:"in sequence：依次，逐一；time sequence：时间顺序"},
+    {w:"consequence",p:"[ˈkɒnsɪkwəns]",m:"n. 结果；后果",c:"as a consequence：因此，结果；in consequence：因此；结果"},
+    {w:"subsequent",p:"[ˈsʌbsɪkwənt]",m:"a. 随后的；后来的",c:"subsequent events：财务报表编制后发生的事项；subsequent handling：后续工序"},
+    {w:"sympathize",p:"[ˈsɪmpəθaɪz]",m:"vi. 同情；支持",c:"sympathize with：同情…；与…产生共鸣"},
+    {w:"passion",p:"[ˈpæʃn]",m:"n. 激情；热情；爱好",c:"passion for：对…的强烈爱好；have a passion for：对…有强烈的爱好"},
+    {w:"passive",p:"[ˈpæsɪv]",m:"a. 被动的；消极的",c:"passive voice：被动态，被动式；passive smoking：被动吸烟；吸二手烟"},
+    {w:"format",p:"[ˈfɔ:mæt]",m:"n. 形式；版式；格式",c:"file format：文件格式；data format：数据格式"},
+    {w:"inform",p:"[ɪnˈfɔ:m]",m:"v. 通知；了解",c:"inform against：检举；告发；inform of：通知；报告"},
+    {w:"reform",p:"[rɪˈfɔ:m]",m:"vt.&n. 改良；改革",c:"curriculum reform：课程改革；educational reform：教育改革"},
+    {w:"formulate",p:"[ˈfɔ:mjuleɪt]",m:"vt. 规划；制定；确切表达",c:""}
+  ],
+  Day5: [
+    {w:"federal",p:"[ˈfedərəl]",m:"a. 联邦的；联盟的",c:"federal reserve：联邦储备系统；federal government：联邦政府"},
+    {w:"extraordinary",p:"[ɪkˈstrɔ:dnri]",m:"a. 非同寻常的",c:"extraordinary general meeting：特别会员大会；非常股东大会"},
+    {w:"margin",p:"[ˈmɑ:dʒɪn]",m:"n. 边缘；页边的空白",c:"profit margin：利润率；continental margin：大陆边缘"},
+    {w:"fluctuate",p:"[ˈflʌktʃueɪt]",m:"vi. 波动；起伏",c:""},
+    {w:"fluid",p:"[ˈflu:ɪd]",m:"n. 液体 a. 流动的",c:"drilling fluid：钻井液；fluid flow：流体流动"},
+    {w:"suspend",p:"[səˈspend]",m:"vt. 推迟；使暂停；吊；悬",c:"suspend production：停产；suspend payment：宣告破产"},
+    {w:"suspect",p:"[səˈspekt]",m:"vt. 怀疑 n. 嫌疑犯",c:"prime suspect：嫌疑重犯；suspect of：怀疑"},
+    {w:"temporary",p:"[ˈtemprəri]",m:"a. 暂时的；临时的",c:"temporary storage：暂时存储器；temporary work：临时工作"},
+    {w:"contemporary",p:"[kənˈtemprəri]",m:"a. 当代的；同时代的",c:"contemporary art：当代艺术；contemporary literature：现代文学"},
+    {w:"tremble",p:"[ˈtrembl]",m:"vi. 发抖；战栗；焦虑 n. 颤抖",c:""},
+    {w:"terminal",p:"[ˈtɜ:mɪnl]",m:"a. 末端的；终点的；晚期的 n. 末端",c:"terminal market：农产品集散市场；container terminal：集装箱码头"},
+    {w:"majority",p:"[məˈdʒɒrəti]",m:"n. 多数；大多数",c:"majority of：大多数；overwhelming majority：压倒性多数"},
+    {w:"collapse",p:"[kəˈlæps]",m:"vi.&n. 倒塌；崩溃",c:"collapse mechanism：破坏机构；collapse strength：抗挤强度"},
+    {w:"colleague",p:"[ˈkɒli:g]",m:"n. 同事；同僚",c:""},
+    {w:"collision",p:"[kəˈlɪʒn]",m:"n. 碰撞；冲突；抵触",c:"collision detection：碰撞检测；collision avoidance：碰撞避免"},
+    {w:"comprise",p:"[kəmˈpraɪz]",m:"vt. 包含；包括；构成",c:"be comprised of：由…组成"},
+    {w:"compromise",p:"[ˈkɒmprəmaɪz]",m:"n.&v. 妥协；和解",c:"reach a compromise：达成妥协；make a compromise：妥协；折衷"},
+    {w:"compact",p:"[kəm'pækt]",m:"a. 紧凑的；体积小的",c:""},
+    {w:"commence",p:"[kəˈmens]",m:"v. 开始；着手",c:""},
+    {w:"comply",p:"[kəmˈplaɪ]",m:"vi. 服从；顺从；遵从；遵守",c:"comply with：照做，遵守"},
+    {w:"concrete",p:"[ˈkɒŋkri:t]",m:"a. 实在的；具体的 n. 混凝土",c:"reinforced concrete：钢筋混凝土；in the concrete：实际上，具体的"},
+    {w:"condemn",p:"[kənˈdem]",m:"vt. 谴责；指责；判刑",c:""},
+    {w:"contest",p:"[ˈkɒntest]",m:"n. 竞赛 vt. 争取赢得",c:"speech contest：演讲比赛；contest for：和...对抗"},
+    {w:"contract",p:"['kontraekt]",m:"n. 合同；契约 v. 缩小；感染",c:"contract with：承包；与…订有合约；contract in：保证承担义务"},
+    {w:"context",p:"[ˈkɒntekst]",m:"n. 上下文；背景；环境",c:"in the context of：在…情况下；在…背景下；in this context：关于这点"},
+    {w:"conceal",p:"[kənˈsi:l]",m:"vt. 隐藏；隐瞒",c:""},
+    {w:"condense",p:"[kənˈdens]",m:"vt. 使浓缩；简缩",c:"condense into：把…缩短；把…压缩"},
+    {w:"confirm",p:"[kənˈfɜ:m]",m:"vt. 确认；确定；批准",c:"confirm in：使更坚定"},
+    {w:"constitute",p:"[ˈkɒnstɪtju:t]",m:"vt. 组成；构成；建立；制定",c:"constitute a crime：构成犯罪；进行犯罪"},
+    {w:"contact",p:"[ˈkɒntækt]",m:"n.&v. 接触；联系",c:"contact us：联系我们；contact with：与…联系"},
+    {w:"convey",p:"[kənˈveɪ]",m:"vt. 表达；传送",c:""},
+    {w:"convince",p:"[kənˈvɪns]",m:"vt. 使确信；使信服",c:""},
+    {w:"conflict",p:"[ˈkɒnflɪkt]",m:"n.&v. 冲突；斗争",c:"in conflict with：和…冲突；conflict with：冲突；与…抵触"},
+    {w:"consolidate",p:"[kənˈsɒlɪdeɪt]",m:"v. (使)巩固；(使)强化；(使)合并",c:""},
+    {w:"contaminate",p:"[kənˈtæmɪneɪt]",m:"vt. 污染；弄脏；腐蚀",c:""},
+    {w:"council",p:"['kaʊnsɪl]",m:"n. 理事会；委员会",c:"state council：国务院；security council：安全理事会"},
+    {w:"coherence",p:"[kəʊˈhɪərəns]",m:"n. 一致；连贯性",c:""},
+    {w:"conference",p:"[ˈkɒnfərəns]",m:"n. 会议；讨论会",c:"press conference：记者招待会，新闻发布会；news conference：记者招待会"},
+    {w:"conscience",p:"[ˈkɒnʃəns]",m:"n. 良心；道德心",c:"a clear conscience：问心无愧；guilty conscience：内疚"},
+    {w:"existence",p:"[ɪgˈzɪstəns]",m:"n. 存在；生活(方式)",c:"in existence：现有的；现存的；existence theorem：存在性定理"},
+    {w:"compel",p:"[kəmˈpel]",m:"vt. 强迫；引起",c:""},
+    {w:"expel",p:"[ɪkˈspel]",m:"v. 开除；驱逐出境",c:""},
+    {w:"appeal",p:"[əˈpi:l]",m:"vi.&n. 呼吁；上诉；吸引力",c:"appeal for：恳求，请求；sex appeal：性感；吸引力"},
+    {w:"counsel",p:"[ˈkaʊnsl]",m:"n. 建议；劝告；法律顾问 vt. 劝告；建议",c:"legal counsel：法律顾问；take counsel：商量；征求意见"},
+    {w:"consult",p:"[kənˈsʌlt]",m:"v. 咨询；请教；协商 vt. 查阅",c:"consult with：商量，协商"},
+    {w:"category",p:"[ˈkætəgəri]",m:"n. 种类；类别；范畴",c:"product category：产品类别；first category：第一纲"},
+    {w:"combat",p:"[ˈkɒmbæt]",m:"n.&v. 搏斗；战斗",c:"combat with：与…战斗；combat aircraft：战斗机"},
+    {w:"compress",p:"[kəmˈpres]",m:"v. 压缩 vt. 精简",c:"hot compress：热敷法；cold compress：冷敷法"},
+    {w:"depress",p:"[dɪˈpres]",m:"v. 使沮丧；使萧条",c:""},
+    {w:"annual",p:"[ˈænjuəl]",m:"a. 每年的；年度的 n. 年刊",c:"annual meeting：年会；annual report：年报，年度报告"},
+    {w:"section",p:"[ˈsekʃn]",m:"n. 部门；部分；一段",c:"cross section：横截面；in this section：在这部分"},
+    {w:"liberate",p:"[ˈlɪbəreɪt]",m:"vt. 解放；释放",c:""},
+    {w:"deliver",p:"[dɪˈlɪvə(r)]",m:"vt. 递送；发表；分娩；接生",c:"deliver the goods：交货；履行诺言；deliver goods：交货"},
+    {w:"contradict",p:"[ˌkɒntrəˈdɪkt]",m:"vt. 反驳；与……矛盾",c:""},
+    {w:"contrary",p:"[ˈkɒntrəri]",m:"a. 相反的；对立的 n. 相反",c:"on the contrary：正相反；to the contrary：相反"},
+    {w:"contrast",p:"[kontra:st]",m:"n. 对比；对照；差异",c:"in contrast：与此相反；比较起来；by contrast：相比之下"},
+    {w:"controversy",p:"[ˈkɒntrəvɜ:si]",m:"n. 争论；辩论",c:""},
+    {w:"reproduce",p:"[ˌri:prəˈdju:s]",m:"v. 繁殖；生殖 vt. 复制；使再生",c:""},
+    {w:"transmission",p:"[trænsˈmɪʃn]",m:"n. 传递；传播",c:"data transmission：数据传输；transmission system：传输系统；输电系统"},
+    {w:"mission",p:"[ˈmɪʃn]",m:"n. 任务；使命；使团",c:"mission statement：宗旨；space mission：太空任务；航天任务"},
+    {w:"commission",p:"[kəˈmɪʃn]",m:"n. 委员会；佣金",c:"arbitration commission：仲裁委员会；on commission：抽取佣金"},
+    {w:"omit",p:"[əˈmɪt]",m:"vt. 省略；删掉；遗漏",c:""},
+    {w:"dismiss",p:"[dɪsˈmɪs]",m:"vt. 解雇；遣散；解散；驳回",c:"dismiss from：解雇；开除"},
+    {w:"commit",p:"[kəˈmɪt]",m:"v. 犯罪；承诺",c:"commit oneself：承诺，答应负责；commit suicide：自杀"},
+    {w:"committee",p:"[kəˈmɪti]",m:"n. 委员会；全体委员",c:"party committee：党委；standing committee：常务委员会"},
+    {w:"settlement",p:"[ˈsetlmənt]",m:"n. 和解；偿清；协议",c:"differential settlement：不均匀沉降；foundation settlement：地基沉降"},
+    {w:"supplement",p:"[ˈsʌplɪmənt]",m:"n. 补充；增补；补充物",c:"dietary supplement：食品强化剂；nutritional supplement：营养补充品"},
+    {w:"installment",p:"[ɪn'stɔ:lmənt]",m:"n. 分期付款",c:"installment plan：分期付款方式；installment payment：分期付款"},
+    {w:"conduct",p:"[kənˈdʌkt]",m:"v. 组织；指挥；引导 n. 行为举止",c:"conduct oneself：表现；code of conduct：行为准则；规范"},
+    {w:"shortage",p:"[ˈʃɔ:tɪdʒ]",m:"n. 不足；缺少；缺乏",c:"shortage of：缺少……；water shortage：缺水；水量不足"},
+    {w:"drain",p:"[dreɪn]",m:"v. 流光；排空 n. 下水道；排水管",c:"down the drain：浪费掉；徒劳；brain drain：人才外流"},
+    {w:"beverage",p:"[ˈbevərɪdʒ]",m:"n. 饮料",c:""},
+    {w:"arbitrary",p:"[ˈɑ:bɪtrəri]",m:"a. 随意的；专横的",c:"arbitrary function：随意函数；arbitrary value：任意值"},
+    {w:"boundary",p:"[ˈbaʊndri]",m:"n. 分界线；边界",c:"boundary condition：边界条件；boundary value：边值；边界值"},
+    {w:"elementary",p:"[ˌelɪˈmentri]",m:"a. 基本的；初级的",c:"elementary school：小学；elementary education：初等教育"},
+    {w:"monetary",p:"[ˈmʌnɪtri]",m:"a. 货币的；金融的",c:""},
+    {w:"voluntary",p:"[vɒlənt(ə)ri]",m:"a. 自愿的；志愿的",c:"voluntary contributions：自愿捐款；voluntary agreement：自愿协议"},
+    {w:"acute",p:"[əˈkju:t]",m:"a. 十分严重的；急性的；灵敏的",c:"acute myocardial infarction：急性心肌梗塞；acute pancreatitis：急性胰腺炎"},
+    {w:"hospitable",p:"[hɒˈspɪtəbl]",m:"a. 好客的；适宜的",c:""},
+    {w:"injection",p:"[ɪnˈdʒekʃn]",m:"n. 注射；注入",c:"injection molding：喷射造型法；water injection：注水；喷水"},
+    {w:"reject",p:"[rɪˈdʒekt]",m:"vt. 拒绝；丢弃",c:"reject rate：废品率；拒绝率；reject ratio：废品率；退件率"},
+    {w:"catalogue",p:"[kætəlɔ:g]",m:"n. 目录；目录册",c:"illustrated catalogue：图解目录；card catalogue：卡片目录"},
+    {w:"sponsor",p:"[ˈspɒnsə(r)]",m:"n. 赞助商 vt. 赞助",c:""},
+    {w:"correspond",p:"[ˌkɒrəˈspɒnd]",m:"vi. 相符合；一致；通信",c:"correspond with：符合，一致；与……通信"},
+    {w:"decade",p:"[ˈdekeɪd]",m:"n. 十年",c:"over the past decade：在过去的十年里"},
+    {w:"aggressive",p:"[əˈgresɪv]",m:"a. 有进取心的；挑衅的；侵略的",c:"aggressive behavior：攻击行为；aggressive action：侵蚀作用"},
+    {w:"congress",p:"[ˈkɒŋgres]",m:"n. 代表大会；国会；议会",c:"national people's congress：全国人民代表大会；library of congress：美国国会图书馆"},
+    {w:"resign",p:"[rɪˈzaɪn]",m:"v. 辞职",c:"resign from：辞职"},
+    {w:"mount",p:"[maʊnt]",m:"vt. 登上 vi. 增加",c:"mount everest：珠穆朗玛峰；surface mount：表面黏着方式"},
+    {w:"capital",p:"[ˈkæpɪtl]",m:"n. 首都；资金；大写字母 a. 资本的",c:"capital market：资本市场；foreign capital：外国资本，外资"},
+    {w:"sacrifice",p:"[ˈsækrɪfaɪs]",m:"vt. 牺牲；祭献 n. 牺牲；祭品",c:"human sacrifice：人祭；at the sacrifice of：以牺牲…为代价"},
+    {w:"accord",p:"[əˈkɔ:d]",m:"vi. 符合；配合 vt. 给予 n. 协议；条约",c:"accord with：同…相符合；与…一致；in accord with：同…相符合"},
+    {w:"enthusiasm",p:"[ɪnˈθju:ziæzəm]",m:"n. 热情",c:"enthusiasm for：热爱……；with enthusiasm：热情洋溢；狂热地"},
+    {w:"logic",p:"[ˈlɒdʒɪk]",m:"n. 逻辑",c:"fuzzy logic：模糊逻辑；programmable logic：可编程序逻辑"},
+    {w:"embrace",p:"[ɪmˈbreɪs]",m:"v. 拥抱；包括",c:"warm embrace：温暖的拥抱"},
+    {w:"emphasize",p:"[ˈemfəsaɪz]",m:"vt. 强调；着重",c:""},
+    {w:"encounter",p:"[ɪnˈkaʊntə(r)]",m:"vt.&n. 遭遇；遇到",c:"encounter with：遭遇，遇到；close encounter：近距离接触"},
+    {w:"endure",p:"[ɪnˈdjʊə(r)]",m:"v. 忍受；容忍",c:""},
+    {w:"enforce",p:"[ɪnˈfɔ:s]",m:"vt. 强制实施；强制执行；强迫",c:"enforce the law：执法；执行法律"},
+    {w:"engage",p:"[ɪnˈgeɪdʒ]",m:"vi. 从事 vt. 吸引；聘用；交战",c:"engage in：从事于；engage with：交战；与…接洽"},
+    {w:"entitle",p:"[ɪnˈtaɪtl]",m:"vt. 给……权利；有资格",c:""},
+    {w:"envy",p:"[ˈenvi]",m:"v.&n. 嫉妒；羡慕",c:"envy of：嫉妒…；羡慕…；green with envy：非常嫉妒的"},
+    {w:"entry",p:"[ˈentri]",m:"n. 入口处；登记；进入；条目",c:"entry into：进入，加入；data entry：数据输入；资料登录"},
+    {w:"enlighten",p:"[ɪnˈlaɪtn]",m:"vt. 启发；启迪；开导",c:""},
+    {w:"enroll",p:"[ɪn'rəʊl]",m:"v. 注册；登记；加入",c:"enroll in：参加；选课"},
+    {w:"property",p:"[ˈprɒpəti]",m:"n. 财产，资产；性质",c:"intellectual property：知识产权；property right：产权"},
+    {w:"feasible",p:"[ˈfi:zəbl]",m:"a. 可行的",c:"feasible solution：可行解释；feasible region：可行域"}
+  ],
+
+  Day6: [
+    {w:"tangible",p:"[ˈtændʒəbl]",m:"a. 有形的；实际的；可触摸的",c:""},
+    {w:"intangible",p:"[ɪnˈtændʒəbl]",m:"a. 无形的；难以形容的",c:""},
+    {w:"administer",p:"[ədˈmɪnɪstə(r)]",m:"vt. 管理；执行",c:""},
+    {w:"advocate",p:"[ˈædvəkeɪt]",m:"vt. 主张；提倡 n. 拥护者",c:"devil's advocate：故意持相反意见的人；故意唱反调的人"},
+    {w:"accumulate",p:"[əˈkju:mjəleɪt]",m:"vt. 积累；积攒",c:""},
+    {w:"acquaint",p:"[əˈkweɪnt]",m:"vt. 使熟悉；使了解",c:"acquaint with：熟悉；使认识，使了解"},
+    {w:"accuse",p:"[əˈkju:z]",m:"vt. 控告；指控；谴责",c:"accuse of：谴责，控告"},
+    {w:"appetite",p:"[ˈæpɪtaɪt]",m:"n. 食欲；胃口；欲望",c:"appetite for：对…的欲望；loss of appetite：食欲不振"},
+    {w:"approximate",p:"[əˈprɒksɪmət]",m:"a. 近似的",c:"approximate solution：近似解；approximate calculation：近似计算"},
+    {w:"acknowledge",p:"[əkˈnɒlɪdʒ]",m:"v. 承认；感谢",c:"acknowledge receipt：证实收到；acknowledge receipt of：收到"},
+    {w:"approach",p:"[əˈprəʊtʃ]",m:"v. 接近 n. 方法",c:"new approach：新方案；新做法；an approach to：学习...的途径"},
+    {w:"attribute",p:"[əˈtrɪbju:t]",m:"vt. 把……归因于 n. 属性",c:"attribute data：属性资料；attribute value：属性值"},
+    {w:"arrest",p:"[əˈrest]",m:"vt.&n. 逮捕",c:"cardiac arrest：心搏停止；under house arrest：在软禁中"},
+    {w:"annoy",p:"[əˈnɔɪ]",m:"v. 使恼怒；使生气",c:""},
+    {w:"asset",p:"[ˈæset]",m:"n. 资产；有用的人或物",c:"asset management：资产管理；fixed asset：固定资产"},
+    {w:"evident",p:"[ˈevɪdənt]",m:"a. 明显的；显著的",c:"self evident：不言而喻的；不证自明的"},
+    {w:"visible",p:"[ˈvɪzəbl]",m:"a. 可见的",c:"visible light：可见光；visible spectrum：可见光谱"},
+    {w:"devise",p:"[dɪˈvaɪz]",m:"vt. 发明；设计；想出",c:""},
+    {w:"revise",p:"[rɪˈvaɪz]",m:"vt. 修订；校订 vi. 复习功课",c:"revise for：复习功课"},
+    {w:"witness",p:"[ˈwɪtnəs]",m:"n. 目击者；证人 vt. 目击",c:"bear witness：证明，作证；as witness：以…为证明"},
+    {w:"summit",p:"[ˈsʌmɪt]",m:"n. 最高点；首脑会议；峰会；顶峰",c:"summit conference：高峰会议；首脑会议"},
+    {w:"assume",p:"[əˈsju:m]",m:"vt. 假定；承担；呈现",c:"assume responsibility：承担责任；assume liability：承担责任"},
+    {w:"democracy",p:"[dɪˈmɒkrəsi]",m:"n. 民主；民主政体",c:"social democracy：社会主义；社会民主主义；deliberative democracy：协商民主"},
+    {w:"ultimate",p:"[ˈʌltɪmət]",m:"a. 最后的；最终的；终极的",c:"ultimate goal：最终目标；ultimate strength：极限强度"},
+    {w:"disturb",p:"[dɪˈstɜ:b]",m:"vt. 扰乱；打扰；妨碍；使不安",c:"do not disturb：请勿打扰"},
+    {w:"frontier",p:"[frʌntɪə(r)]",m:"n. 边境；边疆；边界；前沿",c:"new frontier：新边疆；新境界；frontier trade：边境贸易"},
+    {w:"confront",p:"[kənˈfrʌnt]",m:"vt. 使面对；对抗；遭遇",c:"confront with：使面临"},
+    {w:"withdraw",p:"[wɪðˈdrɔ:]",m:"v. 撤回；退出 vt. 收回；取",c:"withdraw from：退出；离开；withdraw money：取钱"},
+    {w:"withstand",p:"[wɪðˈstænd]",m:"vt. 抵抗；承受",c:"withstand voltage：耐压；voltage withstand：耐电压"},
+    {w:"evolution",p:"[ˌi:vəˈlu:ʃn]",m:"n. 进化；演化；发展",c:"theory of evolution：进化学说，进化论；evolution theory：进化论"},
+    {w:"volume",p:"[ˈvɒlju:m]",m:"n. 卷；册；量；体积；音量",c:"sales volume：销售量；volume fraction：体积分率，体积分数"},
+    {w:"revolution",p:"[ˌrevəˈlu:ʃn]",m:"n. 革命；旋转",c:"cultural revolution：文化大革命；chinese revolution：辛亥革命"},
+    {w:"circumstance",p:"[ˈsɜ:kəmstəns]",m:"n. 条件；环境；状况",c:"in the circumstances：在这种情况下；under the circumstance：在这种情况下"},
+    {w:"opponent",p:"[əˈpəʊnənt]",m:"n. 对手；敌手；对抗者",c:""},
+    {w:"oppose",p:"[əˈpəʊz]",m:"vt. 反对；反抗",c:""},
+    {w:"synthetic",p:"[sɪnˈθetɪk]",m:"a. 综合的；合成的；人造的",c:"synthetic method：综合法；合成法；synthetic aperture：合成孔径"},
+    {w:"symptom",p:"[ˈsɪmptəm]",m:"n. 症状；征兆",c:"symptom complex：症候群"},
+    {w:"resemble",p:"[rɪˈzembl]",m:"vt. 像；类似",c:""},
+    {w:"assemble",p:"[əˈsembl]",m:"v. 集合；召集 vt. 装配",c:"assemble language：汇编语言；assemble line：作业的装配线"},
+    {w:"capacity",p:"[kəˈpæsəti]",m:"n. 容量；能力",c:"production capacity：生产能力；bearing capacity：承载量"},
+    {w:"static",p:"[ˈstætɪk]",m:"a. 静止的；静态的 n. 静电",c:"static electricity：静电；static state：静态状态"},
+    {w:"status",p:"[ˈsteɪtəs]",m:"n. 地位；身份；状况",c:"status quo：现状；current status：当前状态；目前状况"},
+    {w:"stadium",p:"[ˈsteɪdiəm]",m:"n. 体育场；运动场",c:"olympic stadium：奥林匹克体育场；emirates stadium：酋长球场"},
+    {w:"statistic",p:"[stəˈtɪstɪk]",m:"n. 统计数据；统计学",c:"statistic analysis：统计分析；statistic data：统计数据"},
+    {w:"estate",p:"[ɪˈsteɪt]",m:"n. 庄园；地产；财产；遗产",c:"real estate：不动产，房地产；real estate market：房地产市场"},
+    {w:"instance",p:"[ˈɪnstəns]",m:"n. 例子；实例；事例",c:"for instance：例如；instance of：实例；实体"},
+    {w:"insist",p:"[ɪnˈsɪst]",m:"v. 坚持；坚持要求",c:"insist on：坚持，坚决要求；insist upon：坚持…"},
+    {w:"consist",p:"[kənˈsɪst]",m:"v. 由…组成",c:"consist of：由…构成；consist in：在于；存在于"},
+    {w:"resist",p:"[rɪˈzɪst]",m:"v. 抵抗；反抗",c:"resist the temptation：抵制诱惑；hard to resist：无法抗拒"},
+    {w:"sightseeing",p:"[ˈsaɪtsi:ɪŋ]",m:"n. 观光；游览",c:"go sightseeing：去观光；sightseeing tour：观光旅游"},
+    {w:"surrounding",p:"[səˈraʊndɪŋ]",m:"a. 周围的",c:"surrounding ground：周围土地"},
+    {w:"calculating",p:"[ˈkælkjuleɪtɪŋ]",m:"a. 精明的；有心计的；精于算计的",c:""},
+    {w:"imposing",p:"[ɪmˈpəʊzɪŋ]",m:"a. 令人印象深刻的；壮观的",c:""},
+    {w:"regarding",p:"[rɪˈgɑ:dɪŋ]",m:"prep. 关于",c:"with regard to：关于；至于；in this regard：就这一点而言"},
+    {w:"concerning",p:"[kənˈsɜ:nɪŋ]",m:"prep. 关于；涉及",c:"concern oneself：从事，忙于；of concern：重要的；具有意义"},
+    {w:"sophisticated",p:"[səˈfɪstɪkeɪtɪd]",m:"a. 久经世故的；高级的；复杂的",c:"sophisticated technology：工艺精良；sophisticated equipment：尖端设备"},
+    {w:"advanced",p:"[ədˈvɑ:nst]",m:"a. 先进的；高等的；高级的；年老的",c:"advanced technology：先进技术；advanced level：一般学历证书考试优等"},
+    {w:"steady",p:"[ˈstedi]",m:"a. 稳定的；稳固的",c:"steady state：定态；恒稳态；steady growth：稳步增长"},
+    {w:"sticky",p:"[ˈstɪki]",m:"a. 黏性的；棘手的",c:"sticky rice：糯米；sticky tape：胶带"},
+    {w:"guilty",p:"[ˈgɪlti]",m:"a. 有罪的；内疚的",c:"guilty of：有……之过错；plead guilty：服罪"},
+    {w:"greedy",p:"[ˈgri:di]",m:"a. 贪婪的；贪吃的",c:""},
+    {w:"rational",p:"[ˈræʃnəl]",m:"a. 合理的；理性的",c:"rational design：合理的设计；rational choice：理性选择"},
+    {w:"faulty",p:"[ˈfɔ:lti]",m:"a. 有错误的；有缺点的",c:"faulty line：故障线路；faulty goods：次货，次品"},
+    {w:"slippery",p:"[ˈslɪpəri]",m:"a. 滑的；油滑的",c:"slippery slope：灾难性的急剧下滑；slippery road：滑路"},
+    {w:"dictate",p:"[dɪkˈteɪt]",m:"vt. 口述；命令；使听写 n. 命令；规定",c:""},
+    {w:"predict",p:"[prɪˈdɪkt]",m:"v. 预测；预言",c:""},
+    {w:"initiate",p:"[ɪˈnɪʃieɪt]",m:"v. 开始；发起",c:""},
+    {w:"ambition",p:"[æmˈbɪʃn]",m:"n. 野心；志向",c:""},
+    {w:"veteran",p:"[ˈvetərən]",m:"n. 老兵；老手",c:""},
+    {w:"fate",p:"[feɪt]",m:"n. 命运",c:"as sure as fate：千真万确"},
+    {w:"fatal",p:"[ˈfeɪtl]",m:"a. 致命的；灾难性的",c:"fatal accident：死亡事故；fatal disease：绝症；不治之症"},
+    {w:"flame",p:"[fleɪm]",m:"n. 火焰；热情 vi. 燃烧；发怒",c:"flame retardant：阻燃剂；olympic flame：奥林匹克圣火"},
+    {w:"phenomenon",p:"[fəˈnɒmɪnən]",m:"n. 现象",c:"social phenomenon：社会现象；natural phenomenon：自然现象"},
+    {w:"foundation",p:"[faʊnˈdeɪʃn]",m:"n. 基础；地基；基金会",c:"on the foundation：领取基金会提供奖学金的；theoretical foundation：理论基础"},
+    {w:"fund",p:"[fʌnd]",m:"n. 基金；资金",c:"provident fund：公积金；福利基金；investment fund：投资基金"},
+    {w:"alternative",p:"[ɔ:lˈtɜ:nətɪv]",m:"a. 供选择的；可替代的 n. 可供选择的事物",c:"alternative energy：替代能源；新能源；alternative medicine：非传统医学"},
+    {w:"underline",p:"[ˌʌndəˈlaɪn]",m:"vt. 强调；在……下划线",c:""},
+    {w:"undergo",p:"[ˌʌndəˈgəʊ]",m:"v. 经历；遭受",c:""},
+    {w:"undertake",p:"[ˌʌndəˈteɪk]",m:"v. 承担；从事；承诺",c:""},
+    {w:"jury",p:"[ˈdʒʊəri]",m:"n. 陪审团；评委会",c:"grand jury：大陪审团；jury trial：陪审团审案"},
+    {w:"injure",p:"[ˈɪndʒə(r)]",m:"vt. 伤害；损害；损伤",c:""},
+    {w:"rigid",p:"[ˈrɪdʒɪd]",m:"a. 严格的；僵硬的；刚硬的",c:"rigid body：刚体；刚性体；rigid frame：刚性构架"},
+    {w:"valid",p:"[ˈvælɪd]",m:"a. 有效的；正当的",c:"valid period：有效期限；valid certificate：有效证书；有效凭证"},
+    {w:"acid",p:"[ˈæsɪd]",m:"a. 酸的；酸性的 n. 酸",c:"amino acid：氨基酸；acetic acid：醋酸，乙酸"},
+    {w:"splendid",p:"[ˈsplendɪd]",m:"a. 辉煌的；极佳的；壮丽的；豪华的",c:""},
+    {w:"compatible",p:"[kəmˈpætəbl]",m:"a. 兼容的；和睦共处的；志趣相投的",c:""},
+    {w:"neutral",p:"[ˈnju:trəl]",m:"a. 中立的；中性的",c:"neutral point：中性点；中和点；neutral grounding：中性接地"},
+    {w:"conventional",p:"[kənˈvenʃənl]",m:"a. 传统的；依照惯例的",c:"conventional method：常规方法；conventional type：常规型式"},
+    {w:"typical",p:"[ˈtɪpɪkl]",m:"a. 典型的",c:"typical of：是……的典型特征；typical form：典型式，代表式"},
+    {w:"arrival",p:"[əˈraɪvl]",m:"n. 抵达；到来；到货",c:"on arrival：到达；抵达时；arrival time：到达时间"},
+    {w:"proof",p:"[pru:f]",m:"n. 证明 a. 防…的",c:"burden of proof：举证责任；water proof：防水的；不透水的"},
+    {w:"reputation",p:"[ˌrepjuˈteɪʃn]",m:"n. 名誉；名声",c:"good reputation：良好声誉；high reputation：盛誉"},
+    {w:"resolution",p:"[ˌrezəˈlu:ʃn]",m:"n. 决议；决心；解决",c:"high resolution：高分辨；高分辨率；spatial resolution：空间分辨率"},
+    {w:"temptation",p:"[tempˈteɪʃn]",m:"n. 诱惑；引诱",c:"resist the temptation：抵制诱惑；resist temptation：抵制诱惑；不受引诱"},
+    {w:"vocation",p:"[vəʊˈkeɪʃn]",m:"n. 职业；行业；使命感",c:""},
+    {w:"cooperation",p:"[kəʊˌɒpəˈreɪʃn]",m:"n. 合作；协助",c:""},
+    {w:"frustration",p:"[frʌˈstreɪʃn]",m:"n. 挫折；失败；沮丧",c:""},
+    {w:"pension",p:"[ˈpenʃn]",m:"n. 养老金；退休金；抚恤金 vt. 给予…养老金",c:"pension fund：养老基金；退休基金；pension insurance：养老保险"},
+    {w:"invade",p:"[ɪnˈveɪd]",m:"v. 入侵；侵略",c:""},
+    {w:"institution",p:"[ˌɪnstɪˈtju:ʃn]",m:"n. 机构；制度；习俗",c:"financial institution：金融机构；institution of higher learning：高等学校"},
+    {w:"cohesion",p:"[kəʊˈhi:ʒn]",m:"n. 结合；凝聚性；内聚力",c:""},
+    {w:"conjunction",p:"[kənˈdʒʌŋkʃn]",m:"n. 连接词；结合",c:"in conjunction with：连同，共同；与…协力；in conjunction：互相协调"},
+    {w:"convention",p:"[kənˈvenʃn]",m:"n. 习俗；惯例；大会；公约",c:"international convention：国际惯例；国际公约；convention center：会议中心"},
+    {w:"constitution",p:"[ˌkɒnstɪˈtju:ʃn]",m:"n. 宪法；章程；体质；构造",c:"chemical constitution：化学结构；physical constitution：体格"},
+    {w:"consumption",p:"[kənˈsʌmpʃn]",m:"n. 消耗；消费",c:"energy consumption：能量损耗；power consumption：能量功耗"},
+    {w:"combination",p:"[ˌkɒmbɪˈneɪʃn]",m:"n. 组合；联合；合并",c:"combination of：…的组合；in combination：结合"},
+    {w:"submit",p:"[səbˈmɪt]",m:"vt. 呈递；提交 v. 服从",c:"submit registration：提交登记表；submit applications：提交申请"}
+  ],
+
+  Day7: [
+    {w:"substantial",p:"[səbˈstænʃl]",m:"a. 大量的；坚固的",c:"substantial evidence：确实证据；substantial savings：巨额储蓄"},
+    {w:"substitute",p:"[ˈsʌbstɪtju:t]",m:"n. 代替人；替代品 v. 用……代替",c:"substitute for：代替，取代；substitute fuel：代用燃料"},
+    {w:"substance",p:"[ˈsʌbstəns]",m:"n. 物质；实质",c:"in substance：实质上；基本上；organic substance：有机物"},
+    {w:"subject",p:"[ˈsʌbdʒɪkt]",m:"n. 主题；学科；实验对象 a. 可能受…的影响 v. 使服从",c:"on the subject of：涉及…时；subject matter：主题；主旨"},
+    {w:"lessen",p:"[ˈlesn]",m:"v. 减少；减轻",c:""},
+    {w:"strengthen",p:"[ˈstreŋθn]",m:"v. 加强；增强",c:"strengthen environmental protection：加强环境保护；strengthen the awareness：提高意识"},
+    {w:"broaden",p:"[ˈbrɔ:dn]",m:"v. (使)变宽；(使)扩大",c:""},
+    {w:"maiden",p:"[ˈmeɪdn]",m:"n. 少女；姑娘",c:""},
+    {w:"submarine",p:"[ˌsʌbməˈri:n]",m:"a. 水下的；海底的 n. 潜水艇",c:"submarine pipeline：海底管道；nuclear submarine：核潜艇"},
+    {w:"submerge",p:"[səbˈmɜ:dʒ]",m:"v. 淹没；潜入水中",c:""},
+    {w:"conquer",p:"[ˈkɒŋkə(r)]",m:"v. 征服；克服",c:"divide and conquer：分而治之；各个击破"},
+    {w:"threaten",p:"[ˈθretn]",m:"vt. 威胁；恐吓",c:""},
+    {w:"fasten",p:"[ˈfɑ:sn]",m:"v. 系牢；扎牢",c:"fasten on：集中于；把...强加于；抓住，紧紧握住"},
+    {w:"enquire",p:"[ɪnˈkwaɪə(r)]",m:"v. 询问；打听；调查",c:""},
+    {w:"essence",p:"[ˈesns]",m:"n. 本质；实质；精髓",c:""},
+    {w:"permanent",p:"[ˈpɜ:mənənt]",m:"a. 永久的；长久的",c:"permanent magnet：永久磁铁；permanent residence：长期居留"},
+    {w:"persist",p:"[pəˈsɪst]",m:"vi. 坚持；执意",c:"persist in：坚持；固执于"},
+    {w:"persuade",p:"[pəˈsweɪd]",m:"vt. 劝说；说服",c:""},
+    {w:"persevere",p:"[ˌpɜ:sɪˈvɪə(r)]",m:"vi. 坚持",c:""},
+    {w:"preserve",p:"[prɪˈzɜ:v]",m:"vt. 保护；维持；保存",c:"preserve food：保藏食物"},
+    {w:"reserve",p:"[rɪˈzɜ:v]",m:"v. 预定；保留",c:"federal reserve：联邦储备系统；nature reserve：自然保护区"},
+    {w:"deserve",p:"[dɪˈzɜ:v]",m:"v. 值得；应受",c:""},
+    {w:"observe",p:"[əbˈzɜ:v]",m:"v. 观察；看到",c:"observe on：评论"},
+    {w:"conserve",p:"[kənˈsɜ:v]",m:"v. 节约；保护",c:""},
+    {w:"criticize",p:"[ˈkrɪtɪsaɪz]",m:"v. 批评；指责 vt. 评论",c:""},
+    {w:"crisis",p:"[ˈkraɪsɪs]",m:"n. 危机；危难时刻",c:"financial crisis：金融危机；财政危机；economic crisis：经济危机"},
+    {w:"criterion",p:"[kraɪˈtɪəriən]",m:"n. 标准",c:""},
+    {w:"casual",p:"[ˈkæʒuəl]",m:"a. 漫不经心的；非正式的；偶然的",c:"casual wear：便装，休闲服；casual clothing：休闲装；便服"},
+    {w:"indifferent",p:"[ɪnˈdɪfrənt]",m:"a. 漠不关心的",c:""},
+    {w:"dissolve",p:"[dɪˈzɒlv]",m:"v. 使溶解；解除；消除",c:"dissolve in：溶入"},
+    {w:"awesome",p:"[ˈɔ:səm]",m:"a. 令人惊叹的；很好的",c:""},
+    {w:"modest",p:"[ˈmɒdɪst]",m:"a. 谦虚的；适中的；朴素的",c:""},
+    {w:"moderate",p:"[ˈmɒdərət]",m:"a. 适中的；温和的 v. 缓和",c:"moderate price：公平价格；公道价格；moderate temperature：中等温度"},
+    {w:"commodity",p:"[kəˈmɒdəti]",m:"n. 商品；有用之物",c:""},
+    {w:"accommodate",p:"[əˈkɒmədeɪt]",m:"v. 提供住宿；容纳",c:"accommodate with：向…供应；提供；以…供应"},
+    {w:"miracle",p:"[ˈmɪrəkl]",m:"n. 奇迹",c:"economic miracle：经济奇迹；to a miracle：奇妙地；好得不可思议"},
+    {w:"marvel",p:"[ˈmɑ:vl]",m:"n. 奇迹 v. 感到惊叹",c:""},
+    {w:"sew",p:"[səʊ]",m:"v. 缝制；缝纫",c:"sew up：缝合，缝入；确保…的成功；sew on：缝上"},
+    {w:"pilot",p:"[ˈpaɪlət]",m:"n. 飞行员 vt. 驾驶 a. 试验性的；试点的",c:"pilot test：小规模试验；初步试验；pilot project：试点项目"},
+    {w:"label",p:"[ˈleɪbl]",m:"n. 标签；标记 vt. 贴标签于…",c:"private label：自有品牌；record label：唱片公司；记录标记"},
+    {w:"blend",p:"[blend]",m:"v. 混合；融合 n. 混合体",c:"blend in：混合，加入；调和；blend with：与…混和"},
+    {w:"pitch",p:"[pɪtʃ]",m:"n. 球场；音调 v. 投；掷",c:"pitch in：投入；作出贡献；tar pitch：焦油沥青"},
+    {w:"tame",p:"[teɪm]",m:"a. 驯服的；温顺的 vt. 驯养；驯服",c:""},
+    {w:"pray",p:"[preɪ]",m:"v. 祈求；祈祷",c:"pray for：恳求，请求"},
+    {w:"claim",p:"[kleɪm]",m:"vt.&n. 要求；索取；声称",c:"claim for：要求；索取；claim for compensation：索赔"},
+    {w:"digest",p:"[daɪˈdʒest]",m:"v. 消化 vt. 领会",c:""},
+    {w:"loan",p:"[ləʊn]",m:"n. 贷款；借出 vt. 借出",c:"on loan：借用；借贷；借调；bank loan：银行贷款"},
+    {w:"slender",p:"[ˈslendə(r)]",m:"a. 纤细的；苗条的",c:"slender body：细长体；瘦长体"},
+    {w:"grave",p:"[ɡreɪv]",m:"n. 坟墓 a. 严重的；严肃的",c:"watery grave：葬身鱼腹，溺死；grave concern：严重关切"},
+    {w:"grand",p:"[grænd]",m:"a. 宏伟的；盛大的；总括的",c:"grand prix：国际汽车大奖赛；头等奖；grand canyon：大峡谷"},
+    {w:"chief",p:"[tʃi:f]",m:"a. 主要的；首席的",c:"chief executive：行政长官；董事长；美国总统；in chief：主要地"},
+    {w:"former",p:"[ˈfɔ:mə(r)]",m:"a. 以前的；在前的",c:"former president：前任总统；former residence：故居"},
+    {w:"shift",p:"[ʃɪft]",m:"v.&n. 移动；改变",c:"phase shift：相移；frequency shift：频移"},
+    {w:"ceremony",p:"[ˈserəməni]",m:"n. 典礼；仪式",c:"opening ceremony：开幕式；wedding ceremony：结婚典礼"},
+    {w:"patch",p:"[pætʃ]",m:"n. 补丁；眼罩；小片 vt. 修补；缝补",c:"patch clamp：膜片箝；patch up：修补；平息；拼凑"},
+    {w:"steer",p:"[stɪə(r)]",m:"v. 驾驶 vt. 行驶；引导；控制",c:"steer clear of：避开；绕开"},
+    {w:"damp",p:"[dæmp]",m:"a. 潮湿的；微湿的 n. 潮湿；湿气",c:"damp down：封火；damp proof：防潮，防湿性"},
+    {w:"creep",p:"[kri:p]",m:"vi. 爬行；潜入",c:"creep deformation：蠕变；creep test：蠕变试验"},
+    {w:"scratch",p:"[skrætʃ]",m:"v.&n. 搔；抓；划伤",c:"from scratch：白手起家；从头做起；start from scratch：从头开始"},
+    {w:"seal",p:"[si:l]",m:"n. 密封；印章；海豹 vt. 密封",c:"seal of：证明；保证；mechanical seal：机械密封"},
+    {w:"rent",p:"[rent]",m:"v. 租用 n. 租金",c:"for rent：出租；供出租；rent out：租出"},
+    {w:"stir",p:"[stɜ:(r)]",m:"vt. 搅拌；搅和；激起",c:"stir oneself：振作；stir up：激起；煽动；搅拌；唤起"},
+    {w:"blank",p:"[blæŋk]",m:"a. 空白的 n. 空白",c:"in blank：预留的空白位置；blank holder：压边圈；防皱压板"},
+    {w:"whisper",p:"[ˈwɪspə(r)]",m:"n. 私语；谣传 v. 低语；私语",c:"in a whisper：低声地，悄声地"},
+    {w:"spill",p:"[spɪl]",m:"v. (使)溢出 vi. 蜂拥而出",c:"oil spill：漏油；浮油；spill over：溢出"},
+    {w:"float",p:"[fləʊt]",m:"v. 浮动；漂浮",c:"float glass：浮法玻璃；float on：浮在…上"},
+    {w:"plunge",p:"[plʌndʒ]",m:"v. 暴跌 n. 猛降",c:"plunge into：投入；跳入；take the plunge：冒险尝试"},
+    {w:"glimpse",p:"[glɪmps]",m:"v. 瞥见 n. 一瞥",c:"glimpse of：瞥见；一瞥；catch a glimpse of：瞥见"},
+    {w:"pack",p:"[pæk]",m:"v. 将……打包 n. 纸包；纸袋；纸盒",c:"a pack of：一包；一群；一盒；pack up：整理；把…打包"},
+    {w:"court",p:"[kɔ:t]",m:"n. 法庭；球场；宫廷",c:"people's court：人民法院；supreme court：最高法院"},
+    {w:"pierce",p:"[pɪəs]",m:"v. 刺穿；穿透",c:"pierce through：突破，穿刺入；pierce brosnan：皮尔斯·布鲁斯南"},
+    {w:"thorough",p:"[ˈθʌrə]",m:"a. 彻底的；全面的",c:""},
+    {w:"trial",p:"[ˈtraɪəl]",m:"n. 审讯；试验；考验",c:"on trial：在试验中；在受审；clinical trial：临床试验"},
+    {w:"trail",p:"[treɪl]",m:"n. 痕迹；小径 v. 跟踪；拖；拉",c:"on the trail：追踪，寻找；audit trail：审查跟踪"},
+    {w:"recognize",p:"[ˈrekəgnaɪz]",m:"v. 识别出；承认",c:""},
+    {w:"loyal",p:"[ˈlɔɪəl]",m:"a. 忠诚的；忠心的",c:""},
+    {w:"dizzy",p:"[ˈdɪzi]",m:"a. 头晕目眩的；眩晕的",c:""},
+    {w:"crash",p:"[kræʃ]",m:"v.&n. 碰撞；撞击",c:"car crash：车祸；汽车碰撞；air crash：飞机失事"},
+    {w:"sincere",p:"[sɪnˈsɪə(r)]",m:"a. 真诚的；诚挚的；诚实的",c:"sincere desire：诚心诚意"},
+    {w:"famine",p:"[ˈfæmɪn]",m:"n. 饥荒",c:""},
+    {w:"choke",p:"[tʃəʊk]",m:"v. 窒息；阻塞",c:"choke point：瓶颈；阻碍；choke off：使闷死；劝阻，阻止"},
+    {w:"mineral",p:"[ˈmɪnərəl]",m:"n. 矿物；矿物质",c:"mineral resources：矿藏；mineral processing：选矿"},
+    {w:"favor",p:"[feɪvə]",m:"n. 帮助；赞同 v. 较喜欢；有助于",c:"favor of：有利于；赞成；支持；in favor：有利于；被喜爱的"},
+    {w:"echo",p:"[ˈekəʊ]",m:"n. 回声；反响 vi. 发出回声",c:"radar echo：雷达回波；echo cancellation：回波消除"},
+    {w:"stretch",p:"[stretʃ]",m:"v.&n. 伸展；张开；延伸",c:"stretch oneself：伸懒腰；stretch out：伸手"},
+    {w:"glance",p:"[glɑ:ns]",m:"n. 一瞥 vi. 瞥一眼；浏览",c:"at a glance：一瞥；看一眼；glance at：看一下，浏览"},
+    {w:"grant",p:"[grɑ:nt]",m:"vt. 授予；允许；承认 n. 拨款；补助金",c:"take for granted：认为…理所当然；government grant：政府补助金"},
+    {w:"pattern",p:"[ˈpætn]",m:"n. 模式；方式；范例；图案",c:"pattern recognition：模式识别；growth pattern：生长模型"},
+    {w:"poem",p:"[ˈpəʊɪm]",m:"n. 诗",c:"love poem：爱情诗；narrative poem：叙事诗"},
+    {w:"nuisance",p:"[ˈnju:sns]",m:"n. 讨厌的人或行为；麻烦事",c:"public nuisance：妨害公众安宁；noise nuisance：噪声危害"},
+    {w:"fancy",p:"[ˈfænsi]",m:"n. 幻想；想象力；喜欢；爱好",c:"take a fancy to：喜欢；爱上；fancy yarn：花式纱"},
+    {w:"layout",p:"[ˈleɪaʊt]",m:"n. 布局；安排；设计",c:"layout design：布图设计；general layout：总体设计；总布置图"},
+    {w:"debt",p:"[det]",m:"n. 债务；欠款",c:"in debt：负债；欠情；national debt：国债"},
+    {w:"shiver",p:"[ˈʃɪvə(r)]",m:"v.&n. 颤抖；哆嗦",c:""},
+    {w:"brief",p:"[bri:f]",m:"a. 简短的；简洁的；短暂的",c:"in brief：简言之；brief introduction：简介；简短介绍"},
+    {w:"entry",p:"[ˈentri]",m:"n. 入口处；登记；进入",c:"entry into：进入，加入；data entry：数据输入；资料登录"},
+    {w:"organ",p:"[ˈɔ:gən]",m:"n. 器官；机构；管风琴",c:"administrative organ：行政机关；organ transplantation：器官移植"},
+    {w:"organic",p:"[ɔ:ˈgænɪk]",m:"a. 有机的",c:"organic matter：有机质；有机物；organic synthesis：有机合成"},
+    {w:"switch",p:"[swɪtʃ]",m:"n. 开关；转换 v. 转变；改变；转换",c:"switch on：接通，开启；switch off：关掉；切断"},
+    {w:"formula",p:"[ˈfɔ:mjələ]",m:"n. 公式；方程式；配方",c:"empirical formula：经验式；实验式；infant formula：婴儿配方"},
+    {w:"world-wide",p:"[wɜ:ldw'aɪd]",m:"a. 遍及全世界的",c:""},
+    {w:"queue",p:"[kju:]",m:"n. 队列 vi. 排队；排队等候",c:"queue up：排队等候；priority queue：优先排队"},
+    {w:"neglect",p:"[nɪˈglekt]",m:"n.&v. 忽略；忽视",c:"neglect of：疏忽；neglect of duty：玩忽职守；失职"},
+    {w:"string",p:"[strɪŋ]",m:"n. 线；绳；一串 vt. 串起；悬挂",c:"a string of：一系列，一串；drill string：钻柱"},
+    {w:"fuel",p:"[ˈfju:əl]",m:"n. 燃料 v. 加油；加剧",c:"fuel cell：燃料电池；fuel consumption：耗油量"},
+    {w:"steel",p:"[sti:l]",m:"n. 钢铁；钢",c:"stainless steel：不锈钢；iron and steel：钢铁"},
+    {w:"melt",p:"[melt]",m:"v. 使融化；使熔化",c:"melt into：溶解成；消散在…中；hot melt：热熔胶"}
+  ],
+  Day8: [
+    {w:"cope",p:"[kəʊp]",m:"vi. 应付；处理；对抗",c:"cope with：处理，应付"},
+    {w:"keen",p:"[ki:n]",m:"a. 热衷的；强烈的；敏锐的；锋利的",c:"keen on：喜爱；热衷于…；keen competition：剧烈竞争"},
+    {w:"tidy",p:"[ˈtaɪdi]",m:"a. 整洁的；整齐的 v. 整理；使整齐",c:"tidy up：收拾，整理"},
+    {w:"balance",p:"[ˈbæləns]",m:"n. 平衡；余额 v. 保持平衡",c:"balance of：平衡；in balance：总而言之"},
+    {w:"utter",p:"[ˈʌtə(r)]",m:"a. 完全的；彻底的 vt. 说出；讲",c:""},
+    {w:"vast",p:"[vɑ:st]",m:"a. 巨大的；大量的；巨额的；广阔的",c:"vast majority：绝大多数；vast scale：大规模"},
+    {w:"era",p:"[ˈɪərə]",m:"n. 时代；年代；纪元",c:"new era：新纪元；the contemporary era：当代"},
+    {w:"scatter",p:"[ˈskætə(r)]",m:"vt. 撒播；撒 v. 驱散 n. 散落",c:""},
+    {w:"tense",p:"[tens]",m:"a. 紧张的；紧绷的 v. 拉紧 n. 时态",c:"past tense：过去式；tensed up：紧张的；忧虑不安"},
+    {w:"intense",p:"[ɪnˈtens]",m:"a. 强烈的；剧烈的",c:"intense competition：激烈的竞争；intense emotion：激情"},
+    {w:"intensive",p:"[ɪnˈtensɪv]",m:"a. 加强的；密集的",c:"intensive care：重病特别护理；intensive management：集约化经营"},
+    {w:"craft",p:"[krɑ:ft]",m:"n. 工艺；手艺；飞行器",c:"craft brother：同行；art and craft：工艺品"},
+    {w:"spur",p:"[spɜ:(r)]",m:"n.&v. 刺激；鼓舞",c:"spur gear：正齿轮；spur on：驱使；鼓励；飞驰"},
+    {w:"swear",p:"[sweə(r)]",m:"v. 发誓；宣誓；咒骂；说脏话",c:"swear by：对…发誓；极其信赖；swear an oath：宣誓"},
+    {w:"dash",p:"[dæʃ]",m:"vi. 猛冲 v. 使……破灭 n. 破折号；少量",c:"dash forward：插上；向前冲；a dash of：少许；一点儿"},
+    {w:"harsh",p:"[hɑ:ʃ]",m:"a. 严厉的；恶劣的；粗糙的",c:"harsh reality：严酷的现实；harsh terms：苛刻的条件"},
+    {w:"hollow",p:"[ˈhɒləʊ]",m:"a. 空的；中空的；凹陷的；虚伪的",c:"hollow fiber：中空纤维；hollow glass：中空玻璃"},
+    {w:"raw",p:"[rɔ:]",m:"a. 生的；未加工的；原始的",c:"raw material：原料；in the raw：处于自然状态"},
+    {w:"strategy",p:"[ˈstrætədʒi]",m:"n. 战略；策略",c:"development strategy：发展战略；control strategy：控制策略"},
+    {w:"coarse",p:"[kɔ:s]",m:"a. 粗的；粗糙的；粗俗的",c:"coarse aggregate：粗集料；coarse grain：谷粒；粗晶粒"},
+    {w:"deficit",p:"[ˈdefɪsɪt]",m:"n. 赤字",c:""},
+    {w:"soak",p:"[səʊk]",m:"v. 浸泡",c:"soak in：吸收；被深刻领会；soak up：吸收"},
+    {w:"dump",p:"[dʌmp]",m:"n. 垃圾场 vt. 倾倒；倾销",c:"dump truck：自动倾卸卡车；waste dump：废石堆，废料堆"},
+    {w:"facilitate",p:"[fəˈsɪlɪteɪt]",m:"v. 促进；促使",c:""},
+    {w:"flesh",p:"[fleʃ]",m:"n. 肉；皮肤；果肉",c:"flesh and blood：血肉之躯；in the flesh：本人；亲自"},
+    {w:"bound",p:"[baʊnd]",m:"a. 可能会…的；有义务的；受约束的 n. 界限 v. 跳跃；限制",c:"upper bound：上界；最大值；bound for：开往…"},
+    {w:"elite",p:"[eɪˈli:t]",m:"n. 社会精英",c:""},
+    {w:"welfare",p:"[ˈwelfeə(r)]",m:"n. 福利；幸福",c:"social welfare：社会福利；public welfare：公共福利"},
+    {w:"sorrow",p:"[ˈsɒrəʊ]",m:"n. 悲伤；悲痛",c:""},
+    {w:"drag",p:"[dræg]",m:"v. 拖；拉",c:"drag on：拖延；drag and drop：拖放"},
+    {w:"faculty",p:"[ˈfæklti]",m:"n. 天赋；能力；系；院；全体教职人员",c:"faculty member：教职工；faculty and staff：教职员"},
+    {w:"nevertheless",p:"[ˌnevəðəˈles]",m:"ad. 然而；不过；尽管如此",c:""},
+    {w:"split",p:"[splɪt]",m:"v. 分裂；分开；分手",c:"split up：分裂，分离；split second：一刹那；极快的"},
+    {w:"cultivate",p:"[ˈkʌltɪveɪt]",m:"v. 耕种；培养",c:"cultivate talents：培养人才"},
+    {w:"foster",p:"[ˈfɒstə(r)]",m:"v. 促进；助长；抚养",c:""},
+    {w:"hazard",p:"[ˈhæzəd]",m:"n. 危险；危害",c:"moral hazard：道德危机；hazard analysis：危害分析"},
+    {w:"severe",p:"[sɪˈvɪə(r)]",m:"a. 严重的；严厉的；恶劣的；严峻的",c:"severe test：严格试验；severe acute respiratory syndrome：严重急性呼吸系统综合症"},
+    {w:"trap",p:"[træp]",m:"n. 陷阱；圈套 vt. 陷入困境；捕捉",c:"on trap：可得的；随时可用的；steam trap：疏水阀"},
+    {w:"agriculture",p:"[ˈægrɪkʌltʃə(r)]",m:"n. 农业",c:"ministry of agriculture：农业部；modern agriculture：现代农业"},
+    {w:"sway",p:"[sweɪ]",m:"vi. 摇动 vt. 影响；使动摇",c:"under the sway of：在…支配之下；hold sway：支配；统治"},
+    {w:"device",p:"[dɪˈvaɪs]",m:"n. 装置；方法；手段",c:"control device：控制装置；medical device：医疗设备"},
+    {w:"ripe",p:"[raɪp]",m:"a. 熟的；时机成熟的",c:"ripe for：时机成熟；为……做好准备"},
+    {w:"wander",p:"[ˈwɒndə(r)]",m:"v. 徘徊；漫步；迷路",c:"wander off：漫步；漫游；离群走散；wander about：徘徊；流浪"},
+    {w:"cast",p:"[kɑ:st]",m:"vt. 投；扔；抛",c:"cast iron：铸铁，生铁；cast off：摆脱；抛弃；解开"},
+    {w:"diagnose",p:"[ˈdaɪəgnəʊz]",m:"v. 诊断",c:""},
+    {w:"compose",p:"[kəmˈpəʊz]",m:"v. 组成；创作；使镇静",c:"compose oneself：镇静；compose of：由…组成"},
+    {w:"component",p:"[kəmˈpəʊnənt]",m:"n. 成分；部件",c:"component analysis：分量分析；principal component：主成分"},
+    {w:"compound",p:"[ˈkɒmpaʊnd]",m:"n. 复合物 a. 复合的 v. 使恶化",c:"compound fertilizer：复合肥料；organic compound：有机化合物"},
+    {w:"impose",p:"[ɪmˈpəʊz]",m:"v. 把…强加于；强制实行",c:"impose on：利用；欺骗；施加影响于；impose a fine：处以罚款"},
+    {w:"expose",p:"[ɪk'spəʊz]",m:"v. 使暴露；揭露",c:""},
+    {w:"dispose",p:"[dɪˈspəʊz]",m:"v. 布置；安排",c:"dispose of：处理；转让；解决；吃光；除掉；卖掉"},
+    {w:"luxury",p:"[ˈlʌkʃəri]",m:"n. 奢侈；奢华",c:"luxury hotel：豪华饭店；luxury goods：奢侈品"},
+    {w:"notion",p:"[ˈnəʊʃn]",m:"n. 观念；信念；理解",c:""},
+    {w:"discipline",p:"[ˈdɪsəplɪn]",m:"n. 纪律；训练；科目 vt. 训练；惩罚",c:"academic discipline：学术科目；engineering discipline：工程学科"},
+    {w:"filter",p:"[ˈfɪltə(r)]",m:"v. 过滤 n. 过滤器",c:"kalman filter：卡尔曼滤波器；air filter：空气过滤器"},
+    {w:"blast",p:"[blɑ:st]",m:"n. 爆炸；突如其来的强劲气流 vt. 炸毁；爆破",c:"blast furnace：鼓风炉，高炉；in blast：正在鼓风"},
+    {w:"postpone",p:"[pəˈspəʊn]",m:"v. 延迟；延期",c:""},
+    {w:"delay",p:"[dɪˈleɪ]",m:"v.&n. 延迟；延期",c:"without delay：立即；毫不迟延地；time delay：延时，延迟"},
+    {w:"guarantee",p:"[ˌgærənˈti:]",m:"n.&vt. 保证；担保",c:"quality guarantee：品质保证；credit guarantee：信用担保"},
+    {w:"launch",p:"[lɔ:ntʃ]",m:"vt. 发射；发起；发行",c:"launch vehicle：运载火箭；product launch：产品发布"},
+    {w:"identical",p:"[aɪˈdentɪkl]",m:"a. 相同的",c:"identical with：与…相同；identical twin：同卵双生，全等双生"},
+    {w:"transfer",p:"[trænsˈfɜ:(r)]",m:"v.&n. 转移；搬迁",c:"heat transfer：热传递，传热；mass transfer：质量传递"},
+    {w:"transmit",p:"[trænsˈmɪt]",m:"vt. 传输；输送；传染",c:"transmit information：传输信息"},
+    {w:"transit",p:"[trænsɪt]",m:"n. 运输；通过；交通运输体系",c:""},
+    {w:"transaction",p:"[trænˈzækʃn]",m:"n. 交易；办理",c:"transaction cost：交易成本；transaction processing：事务处理"},
+    {w:"transparent",p:"[trænsˈpærənt]",m:"a. 透明的；显而易见的",c:"transparent glass：透明玻璃；transparent plastic：透明塑胶"},
+    {w:"clarify",p:"[ˈklærəfaɪ]",m:"v. 使清楚；澄清",c:""},
+    {w:"classify",p:"[ˈklæsɪfaɪ]",m:"vt. 分类；归类",c:"classify as：把…分类为…"},
+    {w:"identify",p:"[aɪˈdentɪfaɪ]",m:"v. 确认；认出；鉴定",c:"identify oneself：证明自己；identify with：认为…等同于"},
+    {w:"modify",p:"[ˈmɒdɪfaɪ]",m:"vi. 被修饰；修改 vt. 改变；缓和",c:""},
+    {w:"specify",p:"[ˈspesɪfaɪ]",m:"vt. 具体说明；详述",c:""},
+    {w:"verify",p:"[ˈverɪfaɪ]",m:"vt. 核实；查证",c:"examine and verify：审核；审计"},
+    {w:"crucial",p:"[ˈkru:ʃl]",m:"a. 关键性的；极其重要的",c:""},
+    {w:"cruise",p:"[kru:z]",m:"vi.&n. 巡游；漫游；巡航",c:"tom cruise：汤姆·克鲁斯；cruise missile：巡航导弹"},
+    {w:"currency",p:"[ˈkʌrənsi]",m:"n. 货币；流通",c:"foreign currency：外币；reserve currency：储备货币"},
+    {w:"curriculum",p:"[kəˈrɪkjələm]",m:"n. 课程",c:"curriculum reform：课程改革；curriculum design：课程设计"},
+    {w:"amateur",p:"[ˈæmətə(r)]",m:"n. 业余爱好者 a. 业余的",c:"amateur radio：业余无线电；业余无线电爱好者"},
+    {w:"technique",p:"[tekˈni:k]",m:"n. 技巧；技能；技术",c:"new technique：新技术；processing technique：生产工艺；制造工艺"},
+    {w:"accurate",p:"[ˈækjərət]",m:"a. 精确的；准确的",c:"accurate measurement：精确测量；accurate positioning：精确定位"},
+    {w:"overcome",p:"[ˌəʊvəˈkʌm]",m:"v. 战胜；克服；压倒",c:"overcome difficulties：克服困难；战胜困难"},
+    {w:"overlook",p:"[ˌəʊvəˈlʊk]",m:"vt. 忽视；检查；俯瞰 n. 从高处看到的景色",c:""},
+    {w:"incentive",p:"[ɪnˈsentɪv]",m:"n. 动机；刺激",c:"incentive mechanism：激励机制；incentive system：奖励制度"},
+    {w:"liable",p:"[ˈlaɪəbl]",m:"a. 有责任的；有…倾向的",c:"liable for：对……有责任；liable to tax：应纳税；应课税"},
+    {w:"considerable",p:"[kənˈsɪdərəbl]",m:"a. 相当大(或多)的",c:""},
+    {w:"applicable",p:"[əˈplɪkəbl]",m:"a. 适当的；可应用的",c:"applicable scope：适用范围；if applicable：如果适用；若可以"},
+    {w:"available",p:"[əˈveɪləbl]",m:"a. 可获得的；有空的；可购得的",c:"available for：可用于…的；available on：仅在…有效"},
+    {w:"remarkable",p:"[rɪˈmɑ:kəbl]",m:"a. 卓越的；值得注意的；非凡的",c:"remarkable development：显著发展"},
+    {w:"invaluable",p:"[ɪnˈvæljuəbl]",m:"a. 非常宝贵的；无价的",c:""},
+    {w:"inevitable",p:"[ɪnˈevɪtəbl]",m:"a. 不可避免的；必然发生的",c:""},
+    {w:"indispensable",p:"[ˌɪndɪˈspensəbl]",m:"a. 不可缺少的",c:""},
+    {w:"virtually",p:"[ˈvɜ:tʃuəli]",m:"ad. 实质上；事实上；几乎",c:""},
+    {w:"emerge",p:"[iˈmɜ:dʒ]",m:"vi. 浮现；暴露；摆脱",c:"emerge from：自…出现；从…显露出来；emerge in endlessly：层出不穷"},
+    {w:"emit",p:"[iˈmɪt]",m:"vt. 发出，射出，散发(光、热、声音、气等)",c:""},
+    {w:"eliminate",p:"[ɪˈlɪmɪneɪt]",m:"vt. 排除；消除；淘汰",c:"eliminate poverty：消除贫困；eliminate noise：消除噪声"},
+    {w:"effective",p:"[ɪˈfektɪv]",m:"a. 有效的；起作用的",c:"effective management：有效管理；effective measure：有效措施"},
+    {w:"efficient",p:"[ɪˈfɪʃnt]",m:"a. 有效率的",c:"energy efficient：节能；efficient production：有效生产"},
+    {w:"evaporate",p:"[ɪˈvæpəreɪt]",m:"vi. 失踪；消失 vt. 使脱水；使蒸发",c:""},
+    {w:"erect",p:"[ɪˈrekt]",m:"v. 建立；竖立；创立 a. 直立的；垂直的",c:""},
+    {w:"evolve",p:"[iˈvɒlv]",m:"v. 发展；进化",c:"evolve into：发展成，进化成；evolve from：由…进化"},
+    {w:"ratio",p:"[ˈreɪʃiəʊ]",m:"n. 比；比率；比例",c:"utilization ratio：利用率；noise ratio：噪声比"},
+    {w:"manner",p:"[ˈmænə(r)]",m:"n. 方式；举止；礼貌",c:"in a manner：在某种意义上；in the manner：在现行中；当场"},
+    {w:"manipulate",p:"[məˈnɪpjuleɪt]",m:"vt. 操作；操纵",c:""},
+    {w:"illustrate",p:"[ˈɪləstreɪt]",m:"vt. 阐明；举例说明",c:"illustrate with：用…来说明；给…加（插图）"},
+    {w:"comprehend",p:"[ˌkɒmprɪˈhend]",m:"v. 理解",c:""},
+    {w:"urban",p:"[ɜːb(ə)n]",m:"a. 都市的",c:"urban planning：城市规划；urban construction：城市建设"},
+    {w:"rural",p:"[ˈrʊərəl]",m:"a. 乡下的；农村的",c:"rural economics：农村经济；rural area：农村地区"},
+    {w:"awkward",p:"[ˈɔ:kwəd]",m:"a. 尴尬的；笨拙的",c:""}
+  ],
+
+  Day9: [
+    {w:"commerce",p:"[ˈkɒmɜ:s]",m:"n. 商业；商务",c:"industry and commerce：工商业；electronic commerce：电子商务"},
+    {w:"merchant",p:"[ˈmɜ:tʃənt]",m:"n. 商人",c:"merchant ship：商船；merchant marine：商船队"},
+    {w:"origin",p:"[ˈɒrɪdʒɪn]",m:"n. 起源；开端",c:"country of origin：原产地；certificate of origin：原产地证书"},
+    {w:"orient",p:"[ˈɔ:rient]",m:"vt. 确定方向；使适应",c:""},
+    {w:"dominate",p:"[ˈdɒmɪneɪt]",m:"v. 支配；占有优势",c:"dominate the market：欺行霸市"},
+    {w:"defect",p:"[ˈdi:fekt]",m:"n. 瑕疵；缺点",c:"zero defect：零缺陷；surface defect：表面损坏"},
+    {w:"deficient",p:"[dɪˈfɪʃnt]",m:"a. 不足的；有缺陷的",c:""},
+    {w:"sufficient",p:"[səˈfɪʃnt]",m:"a. 足够的；充分的",c:"sufficient condition：充分条件；sufficient for oneself：不靠他人"},
+    {w:"possess",p:"[pəˈzes]",m:"v. 拥有；掌握",c:"possess oneself：自制，镇静；possess someone of something：使某人拥有某物"},
+    {w:"settle",p:"[ˈsetl]",m:"vt. 解决；安排；定居",c:"settle down：定居；安定下来；settle in：迁入"},
+    {w:"reside",p:"[rɪˈzaɪd]",m:"vi. 居住在",c:""},
+    {w:"assess",p:"[əˈses]",m:"vt. 评定；估价",c:""},
+    {w:"constant",p:"[ˈkɒnstənt]",m:"a. 不断的；恒定的",c:"constant temperature：恒温；constant pressure：恒压"},
+    {w:"consistent",p:"[kənˈsɪstənt]",m:"a. 一致的；连续的",c:"consistent with：符合；与…一致；consistent quality：始终如一的质量"},
+    {w:"violent",p:"[ˈvaɪələnt]",m:"a. 暴力的；猛烈的",c:"violent crime：暴力犯罪；violent death：暴力死亡；横死"},
+    {w:"urgent",p:"[ˈɜ:dʒənt]",m:"a. 急迫的；紧急的",c:"urgent need：迫切需要；extremely urgent：迫在眉睫"},
+    {w:"innocent",p:"[ˈɪnəsnt]",m:"a. 无辜的；无知的",c:"innocent of：无罪的，清白的；innocent blood：无辜人的血"},
+    {w:"ingredient",p:"[ɪnˈgri:diənt]",m:"n. 组成部分；原料",c:"active ingredient：有效成分；food ingredient：食品配料成分"},
+    {w:"reluctant",p:"[rɪˈlʌktənt]",m:"a. 不情愿的",c:"reluctant to help：不情愿帮忙"},
+    {w:"relevant",p:"[ˈreləvənt]",m:"a. 相关的",c:"relevant information：相关信息；relevant data：有关数据"},
+    {w:"territory",p:"[ˈterətri]",m:"n. 领土；领域",c:"northern territory：北领地；territory development department：拓展署"},
+    {w:"rotate",p:"[rəʊˈteɪt]",m:"v. 旋转；轮流",c:""},
+    {w:"automatic",p:"[ˌɔ:təˈmætɪk]",m:"a. 自动的",c:"automatic control：自动控制；automatic control system：自动控制系统"},
+    {w:"betray",p:"[bɪˈtreɪ]",m:"vt. 出卖；背叛；泄露；辜负",c:"betray oneself：原形毕露"},
+    {w:"motivate",p:"[ˈməʊtɪveɪt]",m:"vt. 使有动机；刺激；激发…的积极性",c:""},
+    {w:"merit",p:"[ˈmerɪt]",m:"n. 优势；优点；功绩",c:"on its merits：根据事物本身的优缺点；merit and demerit：优缺点"},
+    {w:"remote",p:"[rɪˈməʊt]",m:"a. 遥远的；偏僻的；远程的",c:"remote sensing：遥感；remote control：遥控；遥控装置"},
+    {w:"accustom",p:"[əˈkʌstəm]",m:"vt. 使习惯；使适应",c:""},
+    {w:"variable",p:"[ˈveəriəbl]",m:"n. 变量 a. 多变的；易变的",c:"variable speed：变速；random variable：随机变数"},
+    {w:"addition",p:"[əˈdɪʃn]",m:"n. 增加；加法",c:"in addition：另外，此外；addition to sth：增加"},
+    {w:"maintain",p:"[meɪnˈteɪn]",m:"vt. 维持；维修",c:"maintain in：维持…；保持…；maintain order：维持秩序"},
+    {w:"retain",p:"[rɪˈteɪn]",m:"vt. 保持；保留",c:""},
+    {w:"attain",p:"[əˈteɪn]",m:"v. 达到；获得",c:""},
+    {w:"contain",p:"[kənˈteɪn]",m:"vt. 包含；容纳",c:"said to contain：据称内装"},
+    {w:"entertain",p:"[ˌentəˈteɪn]",m:"vt. 热情款待；使娱乐",c:""},
+    {w:"sustain",p:"[səˈsteɪn]",m:"vt. 维持(生命、生存)",c:"sustain losses：蒙受损失"},
+    {w:"obtain",p:"[əbˈteɪn]",m:"vt. 获得；得到",c:"obtain employment：就业，找到工作；obtain information：获得信息"},
+    {w:"continent",p:"[ˈkɒntɪnənt]",m:"n. 大陆；洲",c:"antarctic continent：南极大陆；南极洲"},
+    {w:"allege",p:"[əˈledʒ]",m:"vt. 断言；宣称",c:""},
+    {w:"gradual",p:"[ˈgrædʒuəl]",m:"a. 逐渐的；逐步的",c:"gradual change：渐变；gradual transition：渐变；缓变结"},
+    {w:"manual",p:"[ˈmænjuəl]",m:"a. 手工的；手动的 n. 说明书",c:"manual operation：人工操作；手控；manual work：手工作业"},
+    {w:"enhance",p:"[ɪnˈhɑ:ns]",m:"vt. 提高；增加；加强",c:""},
+    {w:"bacteria",p:"[bækˈtɪəriə]",m:"n. 细菌",c:"lactic acid bacteria：乳酸菌；pathogenic bacteria：致病菌"},
+    {w:"virus",p:"[ˈvaɪrəs]",m:"n. 病毒",c:"influenza virus：流感病毒；b virus：B病毒"},
+    {w:"trigger",p:"[ˈtrɪgə(r)]",m:"n. 扳机 vt. 引发；触发",c:"trigger circuit：触发电路；trigger pulse：触发脉冲"},
+    {w:"negotiate",p:"[nɪˈgəʊʃieɪt]",m:"vi. 谈判；协商；交涉",c:"negotiate about：协商；谈判"},
+    {w:"ban",p:"[bæn]",m:"v.&n. 禁止",c:"ban ki-moon：潘基文；ban from：禁止"},
+    {w:"cater",p:"[ˈkeɪtə(r)]",m:"v. 提供饮食及服务；迎合",c:"cater for：迎合；供应伙食；为…提供所需"},
+    {w:"clash",p:"[klæʃ]",m:"v.&n. 冲突；争论",c:"clash with：与…冲突，不调和"},
+    {w:"curb",p:"[kɜ:b]",m:"n. 抑制，控制",c:"curb inflation：抑制通货膨胀；curb market：场外交易市场"},
+    {w:"therapy",p:"[ˈθerəpi]",m:"n. 治疗；疗法",c:"gene therapy：基因治疗；radiation therapy：放射治疗"},
+    {w:"tough",p:"[tʌf]",m:"a. 坚强的；艰苦的",c:"tough guy：硬汉；tough it out：勇敢地承受；坚持到底"},
+    {w:"tackle",p:"[ˈtækl]",m:"vt. 处理；应付",c:"fishing tackle：渔具；block and tackle：滑车组；滑轮组"},
+    {w:"element",p:"[ˈelɪmənt]",m:"n. 元素；要素",c:"finite element：有限元；finite element method：有限元素法"},
+    {w:"mend",p:"[mend]",m:"vt. 修理；修补",c:"on the mend：在好转中；mend one's fences：修补篱笆"},
+    {w:"coincidence",p:"[kəʊˈɪnsɪdəns]",m:"n. 巧合",c:""},
+    {w:"trace",p:"[treɪs]",m:"n. 痕迹 vt. 追踪；追溯",c:"trace element：微量元素；without a trace：无影无踪地"},
+    {w:"issue",p:"[ˈɪʃu:]",m:"n. 争论的问题 v. 公布；发行",c:"issue in：导致；new issue：新发行的证券"},
+    {w:"swallow",p:"[ˈswɒləʊ]",m:"n. 燕子 v. 吞下；咽下",c:"swallow up：淹没；吞下去；耗尽"},
+    {w:"leap",p:"[li:p]",m:"v. 跳；跃 n. 跳跃；激增",c:"by leaps and bounds：飞跃地，突飞猛进地；leap forward：跃进"},
+    {w:"hatred",p:"[ˈheɪtrɪd]",m:"n. 仇恨；憎恨；敌意",c:"racial hatred：种族仇恨"},
+    {w:"evil",p:"[ˈi:vl]",m:"a. 坏的；邪恶的 n. 邪恶；祸害",c:"evil spirit：恶魔；妖精；speak evil of：说坏话；诽谤"},
+    {w:"undermine",p:"[ˌʌndəˈmaɪn]",m:"vt. 逐渐削弱；破坏；暗中损害",c:""},
+    {w:"highlight",p:"[ˈhaɪlaɪt]",m:"vt. 强调；彰显 n. 亮点；最精彩的部分",c:""},
+    {w:"feedback",p:"[ˈfi:dbæk]",m:"n. 反馈",c:"feedback control：反馈控制；negative feedback：负反馈"},
+    {w:"framework",p:"[ˈfreɪmwɜ:k]",m:"n. 框架；结构；体制",c:"basic framework：基本框架；legal framework：法律体制"},
+    {w:"fulfill",p:"[fʊl'fɪl]",m:"vt. 履行；满足；完成；实现",c:"fulfill oneself：完全实现自己的抱负"},
+    {w:"headline",p:"[ˈhedlaɪn]",m:"n. 标题；新闻提要 vt. 给……加标题",c:"headline news：标题新闻"},
+    {w:"farewell",p:"[ˌfeəˈwel]",m:"n. 告别；欢送",c:"farewell party：欢送会；惜别会；farewell dinner：送别宴"},
+    {w:"headquarters",p:"[ˌhedˈkwɔ:təz]",m:"n. 司令部；总部",c:"general headquarters：陆军总司令部"},
+    {w:"copyright",p:"[ˈkɒpiraɪt]",m:"n. 版权；著作权",c:"copyright law：著作权法；版权法；copyright owner：版权拥有人"},
+    {w:"counterpart",p:"[ˈkaʊntəpɑ:t]",m:"n. 职位(或作用)相当的人；对应的事物",c:""},
+    {w:"harness",p:"[ˈhɑ:nɪs]",m:"vt. 利用；控制；给……上挽具",c:"in harness：一起合作；在日常工作中；wiring harness：线束"},
+    {w:"tragedy",p:"[ˈtrædʒədi]",m:"n. 悲剧；惨事；惨案",c:""},
+    {w:"wreck",p:"[rek]",m:"n. 失事；残骸 vt. 破坏；毁坏",c:"train wreck：失事列车；训练残骸"},
+    {w:"equip",p:"[ɪˈkwɪp]",m:"vt. 装备；配备；使有能力",c:"equip with：装备，配备；备有…，以…装备"},
+    {w:"draft",p:"[drɑ:ft]",m:"n. 草稿；草案 vt. 起草；草拟",c:"first draft：初稿；draft at：汇票期限"},
+    {w:"masterpiece",p:"[ˈmɑ:stəpi:s]",m:"n. 杰作；代表作；名著",c:""},
+    {w:"haste",p:"[heɪst]",m:"n. 急速；急忙；草率",c:"in haste：急忙地；草率的；make haste：赶紧"},
+    {w:"mercy",p:"[ˈmɜ:si]",m:"n. 仁慈；慈悲；恩惠",c:"at the mercy of：受…支配；without mercy：残忍地"},
+    {w:"item",p:"[ˈaɪtəm]",m:"n. 条款；一条；项目",c:"menu item：菜单项；item on the agenda：议程项目"},
+    {w:"straightforward",p:"[ˌstreɪtˈfɔ:wəd]",m:"a. 简单的；易懂的；坦率的",c:""},
+    {w:"guideline",p:"[ˈgaɪdlaɪn]",m:"n. 指导方针；指南；准则",c:"design guideline：设计方针；设计准则"},
+    {w:"boast",p:"[bəʊst]",m:"v. 夸耀；吹嘘 n. 自夸；夸耀",c:"boast of：吹牛，自夸；boast about：自夸，吹嘘"},
+    {w:"strike",p:"[straɪk]",m:"vi. 撞击；罢工；突然想到",c:""},
+    {w:"strive",p:"[straɪv]",m:"vi. 努力；奋斗",c:""},
+    {w:"crude",p:"[kru:d]",m:"a. 天然的；粗略的；粗鲁的",c:"crude oil：原油；crude protein：粗蛋白；天然蛋白质"},
+    {w:"rouse",p:"[raʊz]",m:"vt. 激起；使振奋；唤醒",c:"rouse oneself：奋起；振作精神"},
+    {w:"chill",p:"[tʃɪl]",m:"v. (使)变冷；使害怕 n. 寒冷害怕 a. 寒冷的",c:"chill out：冷静，冷静下来；wind chill：风寒"},
+    {w:"rear",p:"[rɪə(r)]",m:"n. 后部；背面；臀部 a. 后面的 vt. 抚养；饲养",c:"front and rear：在前后；rear axle：后桥；后轴"},
+    {w:"worship",p:"[ˈwɜ:ʃɪp]",m:"n. 礼拜；崇拜 vt. 崇拜；爱慕",c:"nature worship：自然崇拜；money worship：拜金主义"},
+    {w:"horizon",p:"[həˈraɪzn]",m:"n. 地平线；眼界；视野",c:"on the horizon：在地平线上；即将来临的；over the horizon：即将来临"},
+    {w:"twist",p:"[twɪst]",m:"vt. 扭曲；扭伤；拧 n. 扭曲；转动",c:"twists and turns：迂回曲折；twist drill：麻花钻；螺旋钻"},
+    {w:"sting",p:"[stɪŋ]",m:"v.&n. 刺；刺痛",c:""},
+    {w:"fade",p:"[feɪd]",m:"v. (使)褪色 vi. 淡出；逐渐消失",c:"fade away：逐渐消失；fade out：淡出；渐弱"},
+    {w:"rival",p:"[ˈraɪvl]",m:"n. 对手；竞争者 vt. 竞争",c:"rival firms：竞争公司；竞争商行"},
+    {w:"fierce",p:"[fɪəs]",m:"a. 凶猛的；猛烈的；激烈的；强烈的",c:"fierce competition：激烈的竞争"},
+    {w:"grasp",p:"[grɑ:sp]",m:"vt. 抓紧；抓住；理解 n. 掌握；理解(力)",c:"grasp at：想抓住；攫取；grasp the overall situation：把握大局"},
+    {w:"dull",p:"[dʌl]",m:"a. 呆滞的；迟钝的；无聊的；暗淡的；阴暗的",c:""},
+    {w:"swell",p:"[swel]",m:"v. 肿胀",c:"swell up：润胀，膨胀；swell with：膨胀；充满"},
+    {w:"weave",p:"[wi:v]",m:"v. 编织",c:"plain weave：平纹梭织；twill weave：斜纹组织；斜纹织"},
+    {w:"mature",p:"[məˈtʃʊə(r)]",m:"a. 成熟的 v. 成熟",c:"mature market：成熟的市场；mature stage：成熟期"},
+    {w:"fatigue",p:"[fəˈti:g]",m:"n. 疲劳；劳累",c:"fatigue life：疲劳寿命；fatigue strength：疲劳强度"},
+    {w:"bold",p:"[bəʊld]",m:"a. 大胆的；英勇的；醒目的；粗体的；冒失的",c:"in bold：粗体地；bold face：黑体字；粗体铅字"},
+    {w:"slide",p:"[slaɪd]",m:"v. 滑动；下滑；衰落 n. 幻灯片；滑动；滑梯",c:"on the slide：在滑板上；日益恶化；slide show：放映幻灯片"},
+    {w:"render",p:"[ˈrendə(r)]",m:"vt. 提供；翻译；表达；回报",c:"account rendered：结欠清单；render services：提供服务"},
+    {w:"earnest",p:"[ˈɜ:nɪst]",m:"a. 认真的；真诚的；诚挚的",c:"in earnest：认真的；诚挚地；in real earnest：认真地"}
+  ],
+
+  Day10: [
+    {w:"ease",p:"[i:z]",m:"n. 容易；安逸 vt. 缓和；减轻",c:"ease oneself：自我安慰，泄愤；at ease：安逸，自由自在"},
+    {w:"scheme",p:"[ski:m]",m:"n. 计划；阴谋 v. 密谋",c:"design scheme：设计方案；scheme design：初步设计"},
+    {w:"somehow",p:"[ˈsʌmhaʊ]",m:"ad. 由于某种原因；不知怎么地",c:"somehow or other：设法，想办法；以某种方法"},
+    {w:"breed",p:"[bri:d]",m:"n. 品种 v. 繁殖；养育；引起",c:"rare breed：凤毛麟角；稀有品种；breed out：在人工繁殖中消除"},
+    {w:"banknote",p:"[ˈbæŋknəʊt]",m:"n. 钞票；纸币",c:""},
+    {w:"thrive",p:"[θraɪv]",m:"vi. 兴旺；繁荣；旺盛",c:"thrive on：以……成长"},
+    {w:"vain",p:"[veɪn]",m:"a. 徒劳的；自负的；无结果的",c:"in vain：徒然；无效；vain glory：虚荣"},
+    {w:"well-off",p:"[wel'ɔ:f]",m:"a. 富裕的",c:""},
+    {w:"spoil",p:"[spɔɪl]",m:"vt. 破坏；溺爱",c:"the spoils of war：战利品"},
+    {w:"idle",p:"[ˈaɪdl]",m:"a. 空闲的；闲散的；懒散的；无用的",c:"idle time：空闲时间；停工时间；idle away：浪费光阴，虚度时间"},
+    {w:"realm",p:"[relm]",m:"n. 领域；范围；王国",c:"in the realm of：在……领域里"},
+    {w:"clue",p:"[klu:]",m:"n. 线索；提示",c:"clue in：向...提供情况；get a clue：得到线索；理解；领会"},
+    {w:"stuff",p:"[stʌf]",m:"n. 东西；材料 vt. 装；填；塞",c:"and stuff：等等；诸如此类；food stuff：粮食"},
+    {w:"swing",p:"[swɪŋ]",m:"v. 摇摆；转向；转动 n. 秋千；摇摆",c:"in full swing：活跃；正在全力进行中；full swing：达到活动的高潮"},
+    {w:"crack",p:"[kræk]",m:"n. 裂缝；缝隙 v. (使)破裂",c:"fatigue crack：疲劳裂纹；crack down：镇压；取缔"},
+    {w:"virtue",p:"[ˈvɜ:tʃu:]",m:"n. 美德；德行；优点",c:"virtue of：借助，由于；by virtue of：由于，凭借"},
+    {w:"gap",p:"[gæp]",m:"n. 缺口；差距；间隔",c:"income gap：收入差距；band gap：带隙"},
+    {w:"brilliant",p:"[ˈbrɪliənt]",m:"a. 明亮的",c:"brilliant blue：鲜蓝；brilliant sunshine：灿烂的阳光"},
+    {w:"gross",p:"[grəʊs]",m:"a. 总的；粗鲁的；严重的；令人恶心的",c:"gross domestic product：国内生产总值"},
+    {w:"crush",p:"[krʌʃ]",m:"v. 压碎；压坏",c:"get a crush on：迷恋；have a crush on：迷恋…"},
+    {w:"forthcoming",p:"[ˌfɔ:θˈkʌmɪŋ]",m:"a. 即将发生的",c:""},
+    {w:"triumph",p:"[ˈtraɪʌmf]",m:"n. 胜利；成功 vi. 战胜",c:"in triumph：胜利地；triumph over：击败；得胜；成功"},
+    {w:"old-fashioned",p:"[ˈəuldˈfæʃənd]",m:"a. 陈旧的；过时的；守旧的",c:""},
+    {w:"durable",p:"[ˈdjʊərəbl]",m:"a. 耐用的；持久的",c:"durable goods：耐用品；durable press：耐久压烫"},
+    {w:"regret",p:"[rɪˈgret]",m:"vt. 后悔；对……感到遗憾 n. 懊悔",c:"regret doing：对做过的事表示遗憾；to express regret：表示遗憾"},
+    {w:"blind",p:"[blaɪnd]",m:"adj. 盲的；瞎的；盲目的；未察觉的",c:"blind date：从未见面的男女经第三者安排所作的约会；blind eye：视而不见"},
+    {w:"relation",p:"[rɪˈleɪʃn]",m:"n. 关系；联系；亲戚",c:"in relation to：关于；涉及；public relation：公共关系"},
+    {w:"burst",p:"[bɜ:st]",m:"v. 爆裂；vi. 猛冲；突然出现 n. 突发；裂口",c:"burst into：闯入；情绪的突然发作；rock burst：岩层突裂"},
+    {w:"scream",p:"[skri:m]",m:"v./n. 尖叫；vt. 高声喊；vi. 呼啸而过",c:"scream for：强烈要求；为…而尖叫；scream out：大叫；尖声喊叫"},
+    {w:"bright",p:"[braɪt]",m:"adj. 明亮的；聪明的；鲜艳的",c:"bright future：光明的未来；bright red：鲜红；亮红色"},
+    {w:"rough",p:"[rʌf]",m:"adj. 粗糙的；粗暴的；恶劣的；艰难的",c:"in rough：作为草稿；在草稿纸上；in the rough：未完成的；未加工的"},
+    {w:"drought",p:"[draʊt]",m:"n. 干旱；旱灾",c:"drought resistance：耐旱性，抗旱性；drought relief：干旱救灾"},
+    {w:"secretary",p:"[ˈsekrətri]",m:"n. 秘书；干事；大臣",c:"secretary of state：国务卿；secretary general：秘书长"},
+    {w:"edge",p:"[edʒ]",m:"n. 边缘；优势",c:"on the edge of：几乎；濒于；在…边缘；edge detection：边缘检测"},
+    {w:"bench",p:"[bentʃ]",m:"n. 长凳；条凳；工作台",c:"on the bench：坐板凳；当法官；test bench：试验台；测试台"},
+    {w:"wine",p:"[waɪn]",m:"n. 酒；葡萄酒",c:""},
+    {w:"basin",p:"[ˈbeɪsn]",m:"n. 盆；洗脸盆；盆地；流域",c:"river basin：流域；tarim basin：塔里木盆地"},
+    {w:"wheel",p:"[wi:l]",m:"n. 轮；车轮",c:"grinding wheel：磨轮，砂轮；steering wheel：方向盘"},
+    {w:"wound",p:"[wu:nd]",m:"n. (身体或心灵上的)伤；伤口",c:"wound healing：创伤修复，愈合；wound up：紧张的；兴奋的"},
+    {w:"valley",p:"[ˈvæli]",m:"n. 流域；山谷；溪谷",c:""},
+    {w:"sink",p:"[sɪŋk]",m:"v. (使)下沉 n. 水池；水槽",c:""},
+    {w:"area",p:"[ˈeəriə]",m:"n. 区域；地区；范围；面积",c:"in the area：在这个地区；在该领域；in the area of：在…领域"},
+    {w:"type",p:"[taɪp]",m:"n. 类型；典型 v. 打字",c:"type of：类型；new type：新型"},
+    {w:"soil",p:"[sɔɪl]",m:"n. 土壤；土地",c:"soil erosion：水土流失；soft soil：软土，软泥地"},
+    {w:"southern",p:"[ˈsʌðən]",m:"adj. 南的；南方的 n. 南；南方 adv. 在南方",c:""},
+    {w:"prisoner",p:"[ˈprɪznə(r)]",m:"n. 囚犯",c:"prisoner of war：战俘"},
+    {w:"wedding",p:"[ˈwedɪŋ]",m:"n. 婚礼",c:"wedding ceremony：结婚典礼；wedding dress：结婚礼服"},
+    {w:"tip",p:"[tɪp]",m:"n. 尖端；末端；建议；小费",c:"crack tip：裂纹尖端，裂纹端；root tip：根尖"},
+    {w:"ordinary",p:"[ˈɔ:dnri]",m:"adj. 平常的；平凡的",c:"in ordinary：常任的；ordinary people：普通人，一般人"},
+    {w:"coal",p:"[kəʊl]",m:"n. 煤；煤块",c:"coal mine：煤矿，煤矿坑；coal mining：煤矿开采"},
+    {w:"period",p:"[ˈpɪəriəd]",m:"n. 阶段；时期；经期",c:"period of time：一段时间；时段；long period：长期的；长周期"},
+    {w:"wheat",p:"[wi:t]",m:"n. 小麦",c:"wheat flour：小麦粉；winter wheat：冬小麦"},
+    {w:"century",p:"[ˈsentʃəri]",m:"n. 世纪；百年",c:"the twentieth century：20世纪；turn of the century：世纪之交"},
+    {w:"dawn",p:"[dɔ:n]",m:"n. 黎明；拂晓；开端",c:"at dawn：拂晓；天一亮；before dawn：凌晨；黎明前"},
+    {w:"republic",p:"[rɪˈpʌblɪk]",m:"n. 共和国；共和政体",c:"republic of china：中华民国；people's republic：人民共和国"},
+    {w:"bias",p:"[ˈbaɪəs]",m:"n. 偏见；偏爱 vt. 使有偏见；使偏向",c:""},
+    {w:"dove",p:"[dʌv]",m:"n. 鸽子；温和派人物",c:""},
+    {w:"gas",p:"[gæs]",m:"n. 煤气；气体；汽油；天然气",c:"natural gas：天然气；oil and gas：油和天然气"},
+    {w:"dust",p:"[dʌst]",m:"n. 灰尘；尘土；粉末",c:"in the dust：死了；入土；dust removal：除尘，除尘设备"},
+    {w:"block",p:"[blɒk]",m:"n. 大块；街区；大楼；障碍物 vt. 堵住；拦截",c:"in block：块装；整批；block in：草拟，画草图"},
+    {w:"crop",p:"[krɒp]",m:"n. 庄稼；作物；收成 vt. 剪裁；剪短",c:"in crop：种着庄稼；crop yield：粮食产量，作物产量"},
+    {w:"downstairs",p:"[ˌdaʊnˈsteəz]",m:"adv. 在楼下；往楼下 n. 楼下",c:"go downstairs：下楼"},
+    {w:"ahead",p:"[əˈhed]",m:"adv. 在前；向前；预先；领先",c:"ahead of：在…之前；go ahead：前进；进行"},
+    {w:"devil",p:"[devl]",m:"n. 魔鬼；撒旦；淘气鬼",c:"like the devil：猛烈地；a devil of a：讨厌…的；极麻烦的"},
+    {w:"gossip",p:"[ˈgɒsɪp]",m:"n. 流言蜚语；闲聊 vi. 说三道四",c:""},
+    {w:"forest",p:"[ˈfɒrɪst]",m:"n. 森林；森林地带",c:"forest resources：森林资源；forest park：森林公园"},
+    {w:"among",p:"[əˈmʌŋ]",m:"prep. 在……中间；……之一",c:"from among：从…中间；among others：其中；尤其"},
+    {w:"fork",p:"[fɔ:k]",m:"n. 餐叉；叉；岔口",c:"knife and fork：刀叉；tuning fork：音叉"},
+    {w:"cave",p:"[keɪv]",m:"n. 山洞；洞穴；窑洞",c:"cave in：塌落；认输；karst cave：岩溶洞"},
+    {w:"chimney",p:"[ˈtʃɪmni]",m:"n. 烟囱；裂缝",c:"glass chimney：玻璃灯罩；chimney stack：总合烟囱"},
+    {w:"northern",p:"[ˈnɔ:ðən]",m:"adj. 北方的；北部的",c:"northern ireland：北爱尔兰自治区；northern hemisphere：北半球"},
+    {w:"honest",p:"[ˈɒnɪst]",m:"adj. 诚实的；正直的；坦率的",c:"honest man：诚实的人；be honest with：坦诚；对…诚实"},
+    {w:"equipment",p:"[ɪˈkwɪpmənt]",m:"n. 装备；设备；配备",c:"production equipment：生产设备；medical equipment：医疗设备"},
+    {w:"scold",p:"[skəʊld]",m:"vt. 训斥；责骂",c:""},
+    {w:"geography",p:"[dʒiˈɒgrəfi]",m:"n. 地理；地理学；地形",c:"economic geography：经济地理学；physical geography：自然地理学"},
+    {w:"further",p:"[ˈfɜ:ðə(r)]",m:"adv. 更远地；此外 adj. 更多的",c:"further development：进一步的发展；further study：深造；进修"},
+    {w:"remove",p:"[rɪˈmu:v]",m:"vt. 移开；搬走；脱掉",c:"remove oneself：挪动挪动；走开；remove all：删除所有；全部移除"},
+    {w:"mouse",p:"[maʊs]",m:"n. 老鼠；耗子",c:"mouse button：鼠标按钮；mickey mouse：米老鼠"},
+    {w:"pale",p:"[peɪl]",m:"adj. 苍白的；浅色的；微弱的；暗淡的",c:""},
+    {w:"native",p:"[ˈneɪtɪv]",m:"adj. 本地的；土著的 n. 本地人",c:"native place：籍贯；native american：印第安人；美洲原住民"},
+    {w:"cage",p:"[keɪdʒ]",m:"n. 笼；鸟笼",c:"squirrel cage：鼠笼式的；bird cage：鸟笼"},
+    {w:"peasant",p:"[ˈpeznt]",m:"n. 农民",c:"peasant household：庄户，农户"},
+    {w:"theory",p:"[ˈθɪəri]",m:"n. 理论；原理",c:"in theory：理论上；basic theory：基本理论"},
+    {w:"medal",p:"[ˈmedl]",m:"n. 奖章；勋章",c:"gold medal：金牌；silver medal：银质奖章；银牌奖"},
+    {w:"tin",p:"[tɪn]",m:"n. 锡；罐；罐头",c:"tin oxide：二氧化锡；tin ore：锡矿（石）；锡矿砂"},
+    {w:"shore",p:"[ʃɔ:(r)]",m:"n. 岸；滨",c:"shore up：支持，支撑；加固；off shore：离开岸边；在近海处"},
+    {w:"anyhow",p:"[ˈenihaʊ]",m:"adv. 尽管如此；随便地",c:""},
+    {w:"strength",p:"[streŋθ]",m:"n. 力量；毅力实力；长处",c:""},
+    {w:"wise",p:"[waɪz]",m:"adj. 明智的；充满智慧的；英明的",c:"wise choice：明智的选择；wise guy：自作聪明的人"},
+    {w:"peer",p:"[pɪə(r)]",m:"n. 同龄人 vi. 盯着看；端详",c:"peer review：同业互查；peer to peer：对等的；端对端"},
+    {w:"enemy",p:"[ˈenəmi]",m:"n. 敌人；仇敌",c:"natural enemy：天敌；behind enemy lines：深入敌后"},
+    {w:"below",p:"[bɪˈləʊ]",m:"prep. 在……下面；低于",c:"far below：远低于；down below：在底下"},
+    {w:"collar",p:"[ˈkɒlə(r)]",m:"n. 衣领；项圈 vt. 抓住",c:"white collar：白领阶层；blue collar：蓝领"},
+    {w:"political",p:"[pəˈlɪtɪkl]",m:"adj. 政治的；党派的",c:"political party：政党；political system：政治制度；政治体系"},
+    {w:"cow",p:"[kaʊ]",m:"n. 母牛；奶牛 v. 恐吓；胁迫",c:"milk cow：奶牛；dairy cow：奶牛；乳牛"},
+    {w:"gather",p:"[ˈgæðə(r)]",m:"v. 聚集；集合；vt. 收集",c:"gather together：集合在一起，聚合；gather in：收集"},
+    {w:"quarrel",p:"[ˈkwɒrəl]",m:"n./v. 争吵",c:"quarrel with：抱怨；跟…吵架；quarrel about：争论；为…争吵"},
+    {w:"cheque",p:"[tʃek]",m:"n. 支票",c:"crossed cheque：划线支票；cheque book：支票簿"},
+    {w:"goose",p:"[gu:s]",m:"n. 鹅",c:"wild goose：野鹅，雁；goose liver：鹅肝"},
+    {w:"ham",p:"[hæm]",m:"n. 火腿",c:""},
+    {w:"natural",p:"[ˈnætʃrəl]",m:"adj. 自然界的；天然的；天生的；正常的",c:"natural gas：天然气；natural environment：自然环境"},
+    {w:"pan",p:"[pæn]",m:"n. 平底锅；秤盘",c:"pots and pans：坛坛罐罐；flash in the pan：昙花一现"},
+    {w:"scent",p:"[sent]",m:"n. 香味；气息；察觉 vt. 嗅出；觉察出",c:""},
+    {w:"noble",p:"[ˈnəʊbl]",m:"adj. 贵族的；高尚的；宏伟的",c:"noble metal：贵金属；noble gas：惰性气体"},
+    {w:"ought",p:"[ɔ:t]",m:"aux./v. 应当；应该",c:"ought to do sth：应该做某事；ought to know better：应该懂得多一些"},
+    {w:"sheet",p:"[ʃi:t]",m:"n. 被单；纸张；薄板；一张；一大片",c:"sheet metal：金属薄片；balance sheet：资产负债表"},
+    {w:"neat",p:"[ni:t]",m:"adj. 整洁的；简洁的；纯的",c:"neat cement：净水泥，净水泥浆"}
+  ],
+  Day11: [
+    {w:"pure",p:"[pjʊə(r)]",m:"adj. 纯粹的；纯的",c:"pure water：纯水，净水；pure white：纯白"},
+    {w:"melon",p:"[ˈmelən]",m:"n. 瓜；甜瓜",c:"melon seeds：瓜子；bitter melon：苦瓜"},
+    {w:"heaven",p:"[ˈhevn]",m:"n. 天堂；极乐世界；天空",c:"in heaven：究竟；已死；heaven and earth：天地，宇宙万物"},
+    {w:"tailor",p:"[ˈteɪlə(r)]",m:"n. 裁缝 vt. 订做",c:""},
+    {w:"silver",p:"[ˈsɪlvə(r)]",m:"n. 银；银币；银器；银色 adj. 银色的",c:""},
+    {w:"tobacco",p:"[təˈbækəʊ]",m:"n. 烟草；烟叶；烟草制品",c:""},
+    {w:"spirit",p:"[ˈspɪrɪt]",m:"n. 精神；心灵；灵魂；志气",c:""},
+    {w:"indeed",p:"[ɪnˈdi:d]",m:"adv. 真正地；确实其实；实际上",c:""},
+    {w:"shrink",p:"[ʃrɪŋk]",m:"v. (使)缩小；(使)收缩；vi. 缩水；退缩",c:"shrink from：退避；在…前面畏缩；shrink into oneself：缩成一团"},
+    {w:"land",p:"[lænd]",m:"n. 陆地；土地；地区 v. 使降落；使着陆",c:"land use：土地利用；on land：在陆地上"},
+    {w:"willing",p:"[ˈwɪlɪŋ]",m:"adj. 乐意的；自愿的；心甘情愿的",c:"be willing to do：乐意做某事；god willing：如果情况允许的话"},
+    {w:"steel",p:"[sti:l]",m:"n. 钢铁 vt. 准备应对",c:"stainless steel：不锈钢；iron and steel：钢铁"},
+    {w:"pile",p:"[paɪl]",m:"n. 堆 vt. 堆叠",c:"pile foundation：打桩基础；a pile of：一堆；很多"},
+    {w:"thick",p:"[θɪk]",m:"adj. 厚的；粗的；浓密的；黏稠的",c:"thick with：充满着；through thick and thin：不畏艰险"},
+    {w:"mode",p:"[məʊd]",m:"n. 方式；模式；状态",c:"operation mode：操作方式；control mode：控制方式；调节状态"},
+    {w:"pork",p:"[pɔ:k]",m:"n. 猪肉",c:"pork chop：猪排；roast pork：烤猪肉，叉烧"},
+    {w:"cruel",p:"[kru:əl]",m:"adj. 残忍的；残酷的",c:"extremely cruel：极其残忍；惨绝人寰"},
+    {w:"root",p:"[ru:t]",m:"n. 根；根源；根基 vt. 生根",c:""},
+    {w:"escape",p:"[ɪˈskeɪp]",m:"v./n. 逃跑；漏出",c:"escape from：逃脱；escape route：脱险通道；疏散路线"},
+    {w:"fare",p:"[feə(r)]",m:"n. 车费；船费 vi. 进展",c:"bus fare：公共汽车票钱；air fare：飞机票价；航空票价"},
+    {w:"forge",p:"[fɔ:dʒ]",m:"v. 伪造；锻造；vi. 稳步前进",c:"forge ahead：继续进行，取得进展；forge piece：锻件"},
+    {w:"cheese",p:"[tʃi:z]",m:"n. 乳酪；干酪",c:"cream cheese：奶油干酪；cheese cake：干酪饼"},
+    {w:"percent",p:"[pə'sent]",m:"n. 百分之……",c:"one hundred percent：百分之百；不折不扣；percent of pass：合格率"},
+    {w:"cotton",p:"[ˈkɒtn]",m:"n. 棉；棉线；棉布",c:"cotton fabric：棉布；cotton yarn：棉纱；棉纱线"},
+    {w:"depth",p:"[depθ]",m:"n. 深；深度",c:"in depth：深入地；全面地；in the depth of：在……里面"},
+    {w:"fault",p:"[fɔ:lt]",m:"n. 缺点；过失；故障",c:"fault diagnosis：故障诊断；fault tree：故障树；失效树"},
+    {w:"pity",p:"[ˈpɪti]",m:"n. 同情；怜悯；遗憾 vt. 同情",c:"what a pity：多可惜啊；pity for：怜悯某人"},
+    {w:"communism",p:"[ˈkɒmjunɪzəm]",m:"n. 共产主义",c:""},
+    {w:"advance",p:"[ədˈvɑ:ns]",m:"n./v. 前进；(使)进展 adj. 事先的",c:"in advance：预先，提前；in advance of：超过；在…前面"},
+    {w:"mad",p:"[mæd]",m:"adj. 疯的；气愤的；极愚蠢的；痴迷的",c:"mad at：生气；恼火；mad dog：疯狗"},
+    {w:"freeze",p:"[fri:z]",m:"v. (使)冻结；冷藏；(使)结冰",c:"freeze drying：冷冻干燥；deep freeze：冷藏箱；冰箱"},
+    {w:"brush",p:"[brʌʃ]",m:"n. 刷子；毛刷；画笔；灌木丛 v. 刷；涂",c:"brush plating：刷镀；brush up：复习；提高；擦光"},
+    {w:"fridge",p:"[frɪdʒ]",m:"n. 电冰箱",c:""},
+    {w:"quarter",p:"[ˈkwɔ:tə(r)]",m:"n. 四分之一；一刻钟；季度",c:"first quarter：第一个季度；上弦月；fourth quarter：第四季度"},
+    {w:"fellow",p:"[ˈfeləʊ]",m:"n. 男人；家伙；伙伴；同事",c:"research fellow：研究员；young fellow：小伙子"},
+    {w:"exhibition",p:"[ˌeksɪˈbɪʃn]",m:"n. 展览；表现；展览会",c:"exhibition hall：展览厅；art exhibition：艺术展览；美术展览"},
+    {w:"headache",p:"[ˈhedeɪk]",m:"n. 头痛；令人头痛的事",c:"have a headache：头痛，头疼；migraine headache：偏头痛"},
+    {w:"row",p:"[rəʊ]",m:"n. 排；吵架；纠纷；大的噪音 v. 吵架",c:"in a row：连续；成一长行；front row：前排，头一排"},
+    {w:"scarce",p:"[skeəs]",m:"adj. 缺乏的；稀少的 adv. 几乎不；简直不",c:"scarce resources：稀有资源"},
+    {w:"harvest",p:"[ˈhɑ:vɪst]",m:"n 收获；收成 v. 收割；捕猎",c:"bumper harvest：丰收；good harvest：丰收；好收成"},
+    {w:"greeting",p:"[ˈgri:tɪŋ]",m:"n. 问候；招呼；致敬；迎接",c:"greeting card：贺卡；season's greeting：新年祝福"},
+    {w:"labour",p:"[leɪbə(r)]",m:"n. 劳动；工作；劳工",c:"labour force：劳动力；surplus labour：剩余劳动"},
+    {w:"mirror",p:"[ˈmɪrə(r)]",m:"n. 镜子；写照 vi. 反映",c:"mirror image：镜像；mirror surface：镜面；镜像曲面"},
+    {w:"modern",p:"[ˈmɒdn]",m:"adj. 现代的；近代的；新式的",c:"modern society：现代社会；modern chinese：现代汉语"},
+    {w:"nut",p:"[nʌt]",m:"n. 坚果；螺母",c:"nuts and bolts：具体细节，基本要素；for nuts：根本"},
+    {w:"elegant",p:"[ˈelɪgənt]",m:"adj. 优雅的；文雅的",c:"elegant appearance：美观大方；elegant demeanour：风采"},
+    {w:"square",p:"[skweə(r)]",m:"n. 平方；广场；正方形 adj. 平方的；正方形的",c:"square oneself：摆好架势；道歉；least square：最小二乘方"},
+    {w:"operate",p:"[ˈɒpəreɪt]",m:"v. 操作；运营；vi. 运转；动手术",c:"easy to operate：易操作的；operate on：对…动手术"},
+    {w:"machine",p:"[məˈʃi:n]",m:"n. 机器；机械装置",c:"machine tool：机床；cutting machine：切削机"},
+    {w:"shallow",p:"[ˈʃæləʊ]",m:"adj. 浅的；肤浅的；弱的",c:"shallow water：浅水；浅海；shallow sea：浅海"},
+    {w:"twin",p:"[twɪn]",m:"n. 双胞胎中一人 adj. 双胞胎的；成双的",c:"twin screw：双螺旋桨；twin sister：双胞胎姐妹之一"},
+    {w:"ladder",p:"[ˈlædə(r)]",m:"n. 梯子；阶梯",c:"ladder diagram：梯形图；career ladder：职业阶梯"},
+    {w:"whereas",p:"[ˌweərˈæz]",m:"conj. 然而；但是；尽管",c:""},
+    {w:"international",p:"[ˌɪntəˈnæʃnəl]",m:"adj. 国际的",c:"international trade：国际贸易；international market：国际市场"},
+    {w:"penny",p:"[ˈpeni]",m:"n. (英)便士；(美)分",c:"not a penny：不名一文；spend a penny：上公共厕所"},
+    {w:"scene",p:"[si:n]",m:"n. 情景；景象；场面；片段",c:""},
+    {w:"increase",p:"[ɪnˈkri:s]",m:"v. 增加；(使)增加；(使)增长",c:"increase in：在…增加；increase production：增产"},
+    {w:"hole",p:"[həʊl]",m:"n. 洞；孔；眼；巢穴；漏洞",c:"hole in：躲藏，暂住；过夜；in the hole：负债，亏空"},
+    {w:"garage",p:"[ˈgærɑ:ʒ]",m:"n. 车库；汽车修理厂",c:"underground garage：地下车库；garage door：汽车库门"},
+    {w:"fond",p:"[fɒnd]",m:"adj. 喜爱的；温情的",c:"fond of：喜欢；爱好；fond dream：南柯一梦；黄粱美梦"},
+    {w:"destroy",p:"[dɪˈstrɔɪ]",m:"vt. 破坏；毁坏",c:""},
+    {w:"energy",p:"[ˈenədʒi]",m:"n. 活力；精力；能源；能量",c:"energy consumption：能量损耗；energy saving：节能，能源节省"},
+    {w:"bother",p:"[ˈbɒðə(r)]",m:"v. 麻烦；打扰 n. 麻烦；困难",c:"don't bother：不用麻烦了；bother about：烦恼"},
+    {w:"above",p:"[əˈbʌv]",m:"prep. 在…上面；超过 adv. 在…上面 adj. 上述的",c:"above oneself：自高自大；above all：首先；尤其是"},
+    {w:"honour",p:"[ɒnə(r)]",m:"n. 荣幸；尊敬；敬意 vt. 尊敬",c:"in honour of：为纪念；为庆祝；have the honour：有幸，荣幸"},
+    {w:"seek",p:"[si:k]",m:"v. 寻找；谋求；试图",c:"seek for：寻找；追求；探索；seek out：找出；搜出"},
+    {w:"medical",p:"[ˈmedɪkl]",m:"adj. 医学的；医疗的",c:"medical treatment：治疗，医疗；medical equipment：医疗设备"},
+    {w:"wipe",p:"[waɪp]",m:"v. 擦；拭；抹；消除",c:""},
+    {w:"midday",p:"[ˌmɪdˈdeɪ]",m:"n. 中午；正午",c:"at midday：在正午"},
+    {w:"roof",p:"[ru:f]",m:"n. 屋顶；顶部",c:""},
+    {w:"quantity",p:"[ˈkwɒntəti]",m:"n. 数量；大量",c:"quantity of：数量；流量；large quantity：大量；大数量"},
+    {w:"exist",p:"[ɪgˈzɪst]",m:"vi. 存在；生存",c:"exist in：存在于；exist as：以…形式存在"},
+    {w:"generation",p:"[ˌdʒenəˈreɪʃn]",m:"n. 一代；一代人；产生",c:"new generation：新世代，新一代；power generation：发电，发电量"},
+    {w:"refer",p:"[rɪˈfɜ:(r)]",m:"v. 谈及；查阅；参考；提交",c:"refer to as：把…称作…；refer a friend：介绍朋友；引见朋友"},
+    {w:"dialogue",p:"[daɪəlɒɡ]",m:"n. 对话；对白",c:""},
+    {w:"cream",p:"[kri:m]",m:"n. 奶油；乳脂；奶油色",c:"ice cream：冰淇淋；whipped cream：生奶油"},
+    {w:"bone",p:"[bəʊn]",m:"n. 骨；骨质",c:"bone marrow：骨髓；to the bone：到极点；彻骨地"},
+    {w:"deed",p:"[di:d]",m:"n. 行为；行动；契约；证书",c:"good deed：善事，好事；in deed：真正；实际上"},
+    {w:"bury",p:"[ˈberi]",m:"vt. 埋葬；葬；n. 埋藏",c:""},
+    {w:"cent",p:"[sent]",m:"n. 分；分币",c:"red cent：一便士，一分钱"},
+    {w:"coast",p:"[kəʊst]",m:"n. 海岸；海滨",c:"east coast：东海岸；west coast：美国西海岸"},
+    {w:"inch",p:"[ɪntʃ]",m:"n. 英寸；少量；短距离",c:"every inch：彻底；inch by：逐渐地；一步一步地"},
+    {w:"envelope",p:"[ˈenvələʊp]",m:"n. 信封",c:"flight envelope：飞行包线；nuclear envelope：核膜；核被膜"},
+    {w:"handkerchief",p:"[ˈhæŋkətʃɪf]",m:"n. 手帕；纸巾",c:""},
+    {w:"regular",p:"[ˈregjələ(r)]",m:"adj. 定期的；经常的 n. 常客",c:"on a regular basis：定期地；经常地；regular pattern：正常模式"},
+    {w:"model",p:"[ˈmɒdl]",m:"n. 模型；模范；模特儿 v. 做模型 adj. 模范的",c:"mathematical model：数学模型；utility model：实用新型"},
+    {w:"pleasure",p:"[ˈpleʒə(r)]",m:"n. 愉快；快乐；乐事；满足；娱乐",c:"with pleasure：愉快地；乐意地；for pleasure：为了消遣"},
+    {w:"pot",p:"[pɒt]",m:"n. 锅；壶；罐",c:"hot pot：火锅；pots and pans：坛坛罐罐；炊事用具"},
+    {w:"length",p:"[leŋθ]",m:"n. 长；长度；一段；篇幅",c:"in length：长度；at length：最后，终于；详细地"},
+    {w:"plain",p:"[pleɪn]",m:"adj. 清楚的；朴素的；平凡的；坦诚的 n. 平原",c:"plain text：纯文本；in plain sight：显而易见；一览无遗"},
+    {w:"nail",p:"[neɪl]",m:"n. 指甲；趾甲；钉 vt. 钉",c:"nail polish：指甲油；nail down：确定，明确；用钉钉住"},
+    {w:"sweater",p:"[ˈswetə(r)]",m:"n. 毛线衣；针织衫",c:""},
+    {w:"patent",p:"[ˈpætnt]",m:"n. 专利 adj. 明显的；有专利的 vt. 获得专利权",c:""},
+    {w:"treasure",p:"[ˈtreʒə(r)]",m:"n. 珠宝；财富；宝物 vt. 珍视；珍藏",c:"treasure house：宝库；宝藏室；priceless treasure：无价之宝"},
+    {w:"shade",p:"[ʃeɪd]",m:"n. 阴凉处；遮光物；阴暗的 v. 为……遮阳",c:"shades of：令人想起…的；in the shade：在荫凉处"},
+    {w:"tale",p:"[teɪl]",m:"n. 故事；传说",c:"fairy tale：神话故事，童话；folk tale：民间故事"},
+    {w:"branch",p:"[brɑ:ntʃ]",m:"n. 树枝；分支；支路 v. 分开；分岔",c:"party branch：党支部；branch office：分支机构；分局"},
+    {w:"bush",p:"[bʊʃ]",m:"n. 灌木；灌木丛；荒野",c:"george bush：乔治·布什；around the bush：拐弯抹角"},
+    {w:"laboratory",p:"[ləˈbɒrətri]",m:"n. 实验室；研究所",c:"laboratory test：实验试验；laboratory equipment：实验室设备"},
+    {w:"shelf",p:"[ʃelf]",m:"n. 架子；搁板；大陆架",c:"on the shelf：在书架上；束之高阁；shelf life：保存限期"},
+    {w:"internet",p:"[ˈɪntənet]",m:"n. 因特网",c:""},
+    {w:"within",p:"[wɪˈðɪn]",m:"prep. 在…之内 adv. 在内部",c:""},
+    {w:"temper",p:"[ˈtempə(r)]",m:"n. 脾气；怒气；情绪 v. 使缓和；使温和",c:"bad temper：坏脾气；暴躁；temper mill：平整机"},
+    {w:"soldier",p:"[ˈsəʊldʒə(r)]",m:"n. 军人；士兵；战士",c:""},
+    {w:"prison",p:"[ˈprɪzn]",m:"n. 监狱；监禁",c:"in prison：坐牢；escape from prison：越狱"},
+    {w:"medicine",p:"[ˈmedsn]",m:"n. 药；医学",c:"chinese medicine：中医；traditional medicine：传统医学"},
+    {w:"sort",p:"[sɔ:t]",m:"n. 种类；分类 v. 整理；妥善处理",c:"sort of：有几分地；到某种程度；some sort of：某种的"}
+  ],
+
+  Day12: [
+    {w:"throughout",p:"[θru:ˈaʊt]",m:"prep./adv. 贯穿；遍及；到处",c:""},
+    {w:"sweep",p:"[swi:p]",m:"v. 扫；打扫；扫过",c:"sweep the floor：扫地；sweep away：清除；一扫而空"},
+    {w:"seize",p:"[si:z]",m:"v. 抓住；逮捕；夺取",c:"seize the opportunity：抓住机遇；seize opportunities：抓住机遇"},
+    {w:"otherwise",p:"[ˈʌðəwaɪz]",m:"adv. 否则；要不然；另外",c:"or otherwise：或相反；或其反面；and otherwise：等等"},
+    {w:"pleasant",p:"[ˈpleznt]",m:"adj. 令人愉快的；友好的；可喜的",c:"pleasant to hear：好听；入耳；pleasant sensation：快感"},
+    {w:"needle",p:"[ˈni:dl]",m:"n. 针；编织针；指针；松针；针头",c:"pins and needles：如坐针毡；needle valve：针阀"},
+    {w:"proper",p:"[ˈprɒpə(r)]",m:"adj. 正确的；恰当的；合乎体统的",c:"proper time：适当的时候；city proper：城市市区部分"},
+    {w:"mouth",p:"[maʊθ]",m:"n. 嘴；口；出入口",c:"mouth on someone：告发某人；river mouth：河口"},
+    {w:"sail",p:"[seɪl]",m:"n. 帆；船 v. 航行",c:"set sail：启航；张帆；sail for：船开向…；乘船往…"},
+    {w:"hatch",p:"[hætʃ]",m:"v. 孵出；孵化；策划 n. 舱口；舱门",c:"hatch out：孵出；策划；hatch cover：舱口盖"},
+    {w:"flow",p:"[fləʊ]",m:"v. 流动；流通 n. 流动；流畅",c:"flow in：流入；flow field：流场"},
+    {w:"peach",p:"[pi:tʃ]",m:"n. 桃子；桃红色 adj. 桃红色的",c:"peach blossom：桃花；peach tree：桃树"},
+    {w:"fist",p:"[fɪst]",m:"n. 拳头",c:"hand over fist：平稳快捷地；不费力地；clenched fist：紧握拳"},
+    {w:"lip",p:"[lɪp]",m:"n. 嘴唇；边沿",c:"cleft lip：唇裂；兔唇；upper lip：上嘴唇"},
+    {w:"seed",p:"[si:d]",m:"n. 种子；籽；萌芽；起源",c:"in seed：撒过种的；sesame seed：芝麻籽，芝麻种子"},
+    {w:"particular",p:"[pəˈtɪkjələ(r)]",m:"adj. 特殊的；特定的；挑剔的",c:"in particular：尤其，特别；particular case：特例；特定情况"},
+    {w:"mailbox",p:"[ˈmeɪlbɒks]",m:"n. 邮筒；信箱；电子邮箱",c:""},
+    {w:"code",p:"[kəʊd]",m:"n. 密码；道德准则；法典 vi. 为……编码",c:"source code：源代码；源程序；bar code：条形码"},
+    {w:"boil",p:"[bɔɪl]",m:"v. (使)沸腾；煮沸；烧开",c:"boil down：归结；煮浓；boil over：沸溢；发怒"},
+    {w:"district",p:"[ˈdɪstrɪkt]",m:"n. 区；地区；区域",c:"business district：商务区；urban district：市区"},
+    {w:"cottage",p:"[ˈkɒtɪdʒ]",m:"n. 村舍；小屋",c:"cottage cheese：白软干酪；cottage industry：家庭手工业"},
+    {w:"hereby",p:"[ˌhɪəˈbaɪ]",m:"adv. 特此；以此",c:""},
+    {w:"jail",p:"[dʒeɪl]",m:"n. 监狱 vt. 监禁",c:"in jail：在监狱；go to jail：入狱"},
+    {w:"sketch",p:"[sketʃ]",m:"v. 画素描；概述 n. 素描；小品；概述",c:"sketch map：示意图，草图；design sketch：设计图"},
+    {w:"thought",p:"[θɔ:t]",m:"n. 思想；思考；想法；关心",c:""},
+    {w:"stair",p:"[steə(r)]",m:"n. 楼梯",c:"below stairs：在地下室；stair railing：楼梯栏杆"},
+    {w:"iron",p:"[ˈaɪən]",m:"n. 铁；熨斗 v. 熨；烫平 adj. 坚强的",c:"iron and steel：钢铁；cast iron：铸铁，生铁"},
+    {w:"tap",p:"[tæp]",m:"n. 水龙头 v. 轻敲；轻拍；轻叩；开发",c:"tap water：自来水；非蒸馏水；tap into：挖掘；接进"},
+    {w:"upward",p:"[ˈʌpwəd]",m:"adj. 向上的；上升的 adv. 向上",c:"upward pressure：上压力；upward tendency：上涨的趋势"},
+    {w:"tight",p:"[taɪt]",m:"adj. 紧的；牢固的；绷紧的；严厉的",c:""},
+    {w:"surface",p:"[ˈsɜ:fɪs]",m:"n. 表面；表层；外观",c:""},
+    {w:"physics",p:"[ˈfɪzɪks]",m:"n. 物理学",c:"college physics：大学物理；nuclear physics：核子物理"},
+    {w:"sight",p:"[saɪt]",m:"n. 视力；视觉；情景；景点",c:""},
+    {w:"path",p:"[pɑ:θ]",m:"n. 路；小道；道路",c:"shortest path：最短路径；new path：新路"},
+    {w:"narrow",p:"[ˈnærəʊ]",m:"adj. 狭窄的；勉强的；狭隘的",c:"narrow sense：狭义；narrow band：窄带；狭小汇率幅度"},
+    {w:"ceiling",p:"[ˈsi:lɪŋ]",m:"n. 天花板；顶棚；上限",c:"glass ceiling：玻璃天花板；ceiling lamp：吊灯；顶灯"},
+    {w:"accept",p:"[əkˈsept]",m:"v. 接受；忍受；同意",c:"accept of：承兑"},
+    {w:"diet",p:"[ˈdaɪət]",m:"n. 饮食 v. 节食",c:""},
+    {w:"pledge",p:"[pledʒ]",m:"v. 正式承诺；使保证 n. 保证；誓言",c:"pledge oneself：宣誓；保证；pledge of allegiance：效忠誓言"},
+    {w:"servant",p:"[ˈsɜ:vənt]",m:"n. 仆人；佣人；职员",c:""},
+    {w:"metal",p:"[ˈmetl]",m:"n. 金属",c:"heavy metal：重金属摇滚乐；sheet metal：金属薄片"},
+    {w:"phrase",p:"[freɪz]",m:"n. 短语；词组；成语；惯用语",c:"key phrase：关键短语；set phrase：成语；固定词组"},
+    {w:"telegram",p:"[ˈtelɪgræm]",m:"n. 电报",c:"to send a telegram：发电报；urgent telegram：急电"},
+    {w:"steak",p:"[steɪk]",m:"n. 牛排；肉排；鱼排",c:""},
+    {w:"ski",p:"[ski:]",m:"v. 滑雪",c:""},
+    {w:"technical",p:"[ˈteknɪkl]",m:"adj. 技术的；工艺的；专业的",c:"technical support：技术支持；技术援助；technical personnel：技术人员"},
+    {w:"puzzle",p:"[ˈpʌzl]",m:"n. 谜；智力游戏；难题 v. 使迷惑",c:"jigsaw puzzle：七巧板；智力拼图玩具；crossword puzzle：纵横字谜游戏"},
+    {w:"spoon",p:"[spu:n]",m:"n. 匙；勺子；一匙的量",c:""},
+    {w:"pearl",p:"[pɜ:l]",m:"n. 珍珠",c:""},
+    {w:"upstairs",p:"[ˌʌpˈsteəz]",m:"adv. 在楼上；往楼上 adj. 楼上的 n. 楼上",c:""},
+    {w:"thief",p:"[θi:f]",m:"n. 小偷；贼",c:""},
+    {w:"pipe",p:"[paɪp]",m:"n. 管子；管道；烟斗；管乐",c:"steel pipe：钢管；heat pipe：热管；热导管"},
+    {w:"broad",p:"[brɔ:d]",m:"adj. 宽阔的；广泛的；概括的；辽阔的",c:"broad market：广阔的市场；broad spectrum：广谱"},
+    {w:"port",p:"[pɔ:t]",m:"n. 港；港口；港口城市",c:"at the port：作持枪的姿势；in port：在港内"},
+    {w:"opposite",p:"[ˈɒpəzɪt]",m:"adj. 对面的 n. 对立的人(物) prep. 在…对面",c:"opposite direction：相反方向；opposite sex：异性"},
+    {w:"heat",p:"[hi:t]",m:"n. 热；温度 v. 变热；加热",c:"heat transfer：热传递，传热；heat treatment：热处理"},
+    {w:"pupil",p:"[ˈpju:pl]",m:"n. 学生；小学生；门徒；瞳孔",c:"exit pupil：出射光瞳；pupil dilation：瞳孔扩张；瞳孔放大"},
+    {w:"saw",p:"[sɔ:]",m:"n./v. 锯",c:"saw blade：锯片；锯条；circular saw：圆锯"},
+    {w:"fair",p:"[feə(r)]",m:"adj. 适当的；公正的；漂亮的 n. 集市",c:"fair play：公平竞争；fair competition：公平竞争"},
+    {w:"click",p:"[klɪk]",m:"v. 点击；(使发出)咔嗒声",c:"click here：点击这里；double click：双击；双击鼠标"},
+    {w:"goat",p:"[gəʊt]",m:"n. 山羊",c:"goat skin：山羊皮；old goat：老色鬼；讨厌的老家伙"},
+    {w:"dozen",p:"[ˈdʌzn]",m:"n. 十二个；一打；许多",c:"dozens of：几十；许多；by the dozen：成打地；按打计算"},
+    {w:"castle",p:"[ˈkɑ:sl]",m:"n. 城堡",c:"windsor castle：温莎城堡；castle in the air：空中楼阁；白日梦"},
+    {w:"camp",p:"[kæmp]",m:"n. 营地；兵营 v. 宿营",c:"training camp：集训营；summer camp：夏令营"},
+    {w:"equal",p:"[ˈi:kwəl]",m:"adj. 相等的；平等的；能胜任的",c:"is equal to：等于；equal opportunity：机会均等"},
+    {w:"cock",p:"[kɒk]",m:"n. 公鸡；雄禽",c:"test cock：试验旋塞；fighting cock：斗鸡"},
+    {w:"blame",p:"[bleɪm]",m:"vt. 责怪；把……归咎于 n. 责任",c:"blame for：责备；因……责备；take the blame：承担过错"},
+    {w:"dial",p:"[ˈdaɪəl]",m:"v. 拨(电话号码) n. 表盘；刻度盘",c:"dial the number：拨电话号码；dial telephone：转盘电话机"},
+    {w:"chaos",p:"[ˈkeɪɒs]",m:"n. 混乱；杂乱；紊乱",c:"in chaos：混乱；纷乱；chaos theory：混沌理论"},
+    {w:"hack",p:"[hæk]",m:"v. 砍；非法侵入 n. 侵入",c:""},
+    {w:"slave",p:"[sleɪv]",m:"n. 奴隶 vi. 苦干",c:""},
+    {w:"tongue",p:"[tʌŋ]",m:"n. 舌头；语言；说话方式",c:""},
+    {w:"tire",p:"[ˈtaɪə(r)]",m:"vt. (使)感到累 n. 轮胎",c:"tire of：厌倦；厌烦；radial tire：辐射轮胎"},
+    {w:"bitter",p:"[ˈbɪtə(r)]",m:"adj. 苦的；痛苦的；怨恨的；严寒的",c:""},
+    {w:"button",p:"[ˈbʌtn]",m:"n. 纽扣；按钮；徽章 v. 扣上",c:"on the button：准确，确切；mouse button：鼠标按钮"},
+    {w:"hall",p:"[hɔ:l]",m:"n. 门厅；过道；礼堂",c:"exhibition hall：展览厅；in the hall：在大厅里；在饭厅"},
+    {w:"drown",p:"[draʊn]",m:"v. 溺死；淹没",c:"drown out：淹没，压过"},
+    {w:"cell",p:"[sel]",m:"n. 细胞；小房间；牢房",c:"cell phone：手机；stem cell：干细胞，骨髓干细胞"},
+    {w:"party",p:"[ˈpɑ:ti]",m:"n. 聚会；党；党派",c:"third party：第三方；communist party：共产党"},
+    {w:"wage",p:"[weɪdʒ]",m:"n. 工资；工钱",c:"minimum wage：最低工资；the wages of sin：罪恶的报应，死"},
+    {w:"flight",p:"[flaɪt]",m:"n. 航班；飞行；逃跑",c:"in flight：在飞行中；flight control：飞行控制；飞行指挥"},
+    {w:"fence",p:"[fens]",m:"n. 栅栏；障碍物",c:"over the fence：越过场端；on the fence：保持中立"},
+    {w:"affair",p:"[əˈfeə(r)]",m:"n. 事情；事件；暧昧关系",c:"state of affairs：事态；情势；love affair：风流韵事"},
+    {w:"chalk",p:"[tʃɔ:k]",m:"n. 粉笔",c:"chalk it up：记帐；宣布；french chalk：滑石粉"},
+    {w:"bend",p:"[bend]",m:"v. (使)倾斜；弯曲；弯腰",c:"bend in：把…往里弯；bend over：俯身；折转"},
+    {w:"cough",p:"[kɒf]",m:"n./v. 咳嗽",c:"chronic cough：慢性咳嗽；cough up：咳出；勉强说出"},
+    {w:"chain",p:"[tʃeɪn]",m:"n. 链；链条；一连串 vt. 用锁链拴",c:"supply chain：供应链；supply chain management：供应连锁管理"},
+    {w:"operation",p:"[ˌɒpəˈreɪʃn]",m:"n. 操作；手术；运算；行动；运转",c:"and operation：与操作；in operation：生效；运转着"},
+    {w:"throw",p:"[θrəʊ]",m:"v. 投；抛；掷；扔",c:""},
+    {w:"slip",p:"[slɪp]",m:"v. 滑倒；脱落；下降；溜走；陷入",c:"let slip：错过；无意中吐露；放走；slip away：逃走；悄悄溜走"},
+    {w:"disk",p:"[dɪsk]",m:"n. 磁盘",c:"hard disk：硬盘；disk space：磁盘空间"},
+    {w:"league",p:"[li:g]",m:"n. 同盟；联盟；联合会；级别；水平",c:"premier league：超级联赛；youth league：青年团"},
+    {w:"corn",p:"[kɔ:n]",m:"n. (英)谷物；(美)玉米",c:"corn starch：玉米淀粉，玉米粉；sweet corn：甜玉米，嫩玉米"},
+    {w:"fetch",p:"[fetʃ]",m:"v. 拿来；请来；接来；卖得",c:"fetch in：引进，招来；fetch up：引起；到达；最终成为"},
+    {w:"haul",p:"[hɔ:l]",m:"v. 拖；拉；用力缓慢挪动到 n. 大批赃物",c:""},
+    {w:"situation",p:"[ˌsɪtʃuˈeɪʃn]",m:"n. 形势；情况；位置",c:"current situation：现状，目前形势；present situation：现状"},
+    {w:"Olympic",p:"[əˈlɪmpɪk]",m:"adj. 奥林匹克运动会的",c:""},
+    {w:"poll",p:"[pəʊl]",m:"n. 民意测验；计票；投票数 v. 获得(票数)",c:"opinion poll：民意测验；go to the polls：去投票处投票"},
+    {w:"haunt",p:"[hɔ:nt]",m:"v. 出没；难以忘却 n. 常去的场所",c:""},
+    {w:"church",p:"[tʃɜ:tʃ]",m:"n. 教堂；礼拜堂；礼拜；教派",c:"catholic church：天主教；in church：在教堂"},
+    {w:"dare",p:"[deə(r)]",m:"v./aux. 敢；敢于 n. 挑战；激将",c:"how dare you：你敢；胆子真大啊；dare to be：敢于做"},
+    {w:"broadcast",p:"[ˈbrɔ:dkɑ:st]",m:"n. 广播 v. 播送；散布",c:"live broadcast：直接广播；news broadcast：新闻广播"},
+    {w:"solid",p:"[ˈsɒlɪd]",m:"adj. 固体的；结实的；可靠的固体",c:"solid foundation：基础雄厚；solid waste：固体废物"},
+    {w:"altogether",p:"[ˌɔ:ltəˈgeðə(r)]",m:"adv. 全部地；完全地；总共；总而言之",c:""},
+    {w:"bite",p:"[baɪt]",m:"v. 咬；叮；咬铒；上钩",c:"bite and sup：饮食；bite the bullet：忍痛，咬紧牙关"},
+    {w:"obey",p:"[əˈbeɪ]",m:"v. 服从；遵守",c:"obey the order：听从命令"},
+    {w:"plough",p:"[plaʊ]",m:"n. 犁 v. 犁；耕",c:"disc plough：圆盘犁"}
+  ],
+
+  Day13: [
+    {w:"edit",p:"[ˈedɪt]",m:"vt. 编辑；校订；剪辑；主编",c:""},
+    {w:"quality",p:"[ˈkwɒləti]",m:"n. 质量；品质；特性",c:"high quality：高品质；product quality：产品质量"},
+    {w:"fever",p:"[ˈfi:və(r)]",m:"n. 发烧；发热；激动不安",c:"high fever：发高烧；have a fever：发烧"},
+    {w:"presently",p:"[ˈprezntli]",m:"adj. 不久；目前",c:""},
+    {w:"plantation",p:"[plɑ:nˈteɪʃn]",m:"n. 种植园；人造林",c:"tea plantation：茶园；茶叶种植场"},
+    {w:"attic",p:"[ˈætɪk]",m:"n. 阁楼；顶楼",c:""},
+    {w:"bulletin",p:"[ˈbʊlətɪn]",m:"n. 新闻简报；公告",c:""},
+    {w:"discrimination",p:"[dɪskrɪmɪˈneɪʃn]",m:"n. 歧视；偏相；区别；识别",c:"racial discrimination：种族歧视；sex discrimination：性别歧视"},
+    {w:"marsh",p:"[mɑ:ʃ]",m:"n. 沼泽；湿地",c:""},
+    {w:"pine",p:"[paɪn]",m:"n. 松树；松木 v. 悲伤；难过",c:"pine tree：松树；korean pine：红松；海松"},
+    {w:"breadth",p:"[bredθ]",m:"n. 宽度；阔度；广泛",c:"breadth of mind：心胸；breadth of view：见识的广阔，眼光的远大"},
+    {w:"route",p:"[ru:t]",m:"n. 路线；途径",c:"en route：在途中；route selection：公路选线；路线选择"},
+    {w:"marathon",p:"[ˈmærəθən]",m:"n. 马拉松赛跑；马拉松式的活动",c:""},
+    {w:"ash",p:"[æʃ]",m:"n. 灰；灰烬；骨灰",c:"fly ash：粉煤灰；飞灰；coal ash：煤灰"},
+    {w:"brandy",p:"[ˈbrændi]",m:"n. 白兰地(酒)",c:""},
+    {w:"lid",p:"[lɪd]",m:"n. 盖子",c:"put a lid on：取缔；禁止；限制；put the lid on：把盖子盖上"},
+    {w:"brag",p:"[bræg]",m:"v. 吹噓；夸耀",c:""},
+    {w:"column",p:"[ˈkɒləm]",m:"n. 柱；支柱；圆柱；栏；专栏",c:"column chromatography：柱层析法；毛细管柱"},
+    {w:"boom",p:"[bu:m]",m:"n. 繁荣；激增 v. 繁荣昌盛；轰鸣",c:"economic boom：经济繁荣；baby boom：婴儿潮；生育高峰"},
+    {w:"rumour",p:"[ˈru:mə(r)]",m:"n. 谣言",c:""},
+    {w:"tube",p:"[tuːb]",m:"n. 管，管子；管状物",c:"steel tube：钢管；seamless steel tube：无缝钢管"},
+    {w:"colony",p:"[ˈkɒləni]",m:"n. 殖民地；群；群体",c:"bacterial colony：菌落；colony formation：群体形成"},
+    {w:"blur",p:"[blɜ:(r)]",m:"v. (使)模糊不清 n. 模糊形状",c:""},
+    {w:"physicist",p:"[ˈfɪzɪsɪst]",m:"n. 物理学家",c:"nuclear physicist：核物理学家"},
+    {w:"arrow",p:"[ˈærəʊ]",m:"n. 箭；箭头",c:"bow and arrow：弓和箭；down arrow：下箭头键"},
+    {w:"terror",p:"[ˈterə(r)]",m:"n. 恐怖；惊骇；小捣蛋",c:"in terror：恐惧地；white terror：白色恐怖"},
+    {w:"approval",p:"[əˈpru:vl]",m:"n. 赞成；同意；批准",c:"approval of：批准；同意；examination and approval：审查准许"},
+    {w:"portable",p:"[ˈpɔ:təbl]",m:"adj. 轻便的；手提的；便携式的",c:"portable computer：便携式计算机；portable equipment：便携设备"},
+    {w:"trunk",p:"[trʌŋk]",m:"n. 树干；大衣箱；象鼻；躯干",c:"trunk road：干道；trunk line：干线；中继线"},
+    {w:"ancestor",p:"[ˈænsestə(r)]",m:"n. 祖宗；祖先",c:"ancestor worship：祖先崇拜；祭祖"},
+    {w:"horizontal",p:"[ˌhɒrɪˈzɒntl]",m:"adj. 水平的；横的 n. 水平位置；水平线",c:"horizontal displacement：水平位移；horizontal direction：水平方向"},
+    {w:"thunder",p:"[ˈθʌndə(r)]",m:"n. 雷(声) v. 打雷；怒吼",c:"thunder and lightning：雷电；spring thunder：春雷"},
+    {w:"imperial",p:"[ɪmˈpɪəriəl]",m:"adj. 帝国的；(度量衡)英制的",c:""},
+    {w:"jewel",p:"[ˈdʒu:əl]",m:"n. 宝石；珠宝首饰；宝贝",c:"jewel box：珠宝盒；crown jewel：皇冠上的宝石"},
+    {w:"insect",p:"[ˈɪnsekt]",m:"n. 昆虫",c:"insect pest：害虫；insect resistance：昆虫抗药性"},
+    {w:"knit",p:"[nɪt]",m:"v. 编织；(使)紧凑",c:"knit fabric：织物，针织布；knit up：结束；织补"},
+    {w:"incidence",p:"[ˈɪnsɪdəns]",m:"n. 发生率；发生范围",c:"incidence rate：发生率，发病率；incidence angle：入射角"},
+    {w:"Christ",p:"[kraɪst]",m:"n. 基督；耶稣基督",c:"jesus christ：耶稣基督；body of christ：基督的身体"},
+    {w:"Christian",p:"[ˈkrɪstʃən]",m:"n. 基督教徒 adj. 基督教的",c:"christian religion：基督教；christian era：公元；基督纪元"},
+    {w:"infant",p:"[ˈɪnfənt]",m:"n. 婴儿；幼儿 adj. 供婴幼儿用的；初期的",c:"infant formula：婴儿配方；infant mortality：婴儿死亡率"},
+    {w:"troublesome",p:"[ˈtrʌblsəm]",m:"adj. 令人烦恼的；引起麻烦的",c:""},
+    {w:"indication",p:"[ˌɪndɪˈkeɪʃn]",m:"n. 迹象；表示；表明",c:"give clear indication of：注明；visual indication：目测"},
+    {w:"pillar",p:"[ˈpɪlə(r)]",m:"n. 柱子；核心；支柱",c:"pillar industry：支柱产业；from pillar to post：东奔西跑"},
+    {w:"industrialize",p:"[ɪnˈdʌstriəlaɪz]",m:"v. (使)工业化",c:""},
+    {w:"indirect",p:"[ˌɪndəˈrekt]",m:"adj. 间接的；迂回的",c:"indirect method：间接法；indirect speech：间接引语"},
+    {w:"gang",p:"[gæŋ]",m:"n. 帮；一伙；一群",c:"gang of four：四人帮；criminal gang：犯罪集团"},
+    {w:"thumb",p:"[θʌm]",m:"n. 拇指 v. 示意要求搭车",c:"rule of thumb：经验法则；thumbs down：拇指向下；责备"},
+    {w:"decoration",p:"[ˌdekəˈreɪʃn]",m:"n. 装饰；装饰品",c:""},
+    {w:"fuss",p:"[fʌs]",m:"n. 大惊小怪；大发牢骚 v. 过分关心；瞎忙活",c:"fuss about：大惊小怪；忙乱；make a fuss：大惊小怪"},
+    {w:"deck",p:"[dek]",m:"n. 甲板；舱面；层面 v. 装饰",c:"double deck：楼中楼；双层甲板；bridge deck：桥面板"},
+    {w:"portrait",p:"[ˈpɔ:treɪt]",m:"n. 肖像；描绘",c:"head portrait：头像；phase portrait：相位图；相图"},
+    {w:"funeral",p:"[ˈfju:nərəl]",m:"n. 葬礼；丧礼",c:"funeral home：殡仪馆；funeral service：丧礼仪式"},
+    {w:"theoretical",p:"[ˌθɪəˈretɪkl]",m:"adj. 理论(上)的",c:"theoretical basis：理论基础；theoretical foundation：理论基础"},
+    {w:"customs",p:"[ˈkʌstəmz]",m:"n. 海关；关税",c:""},
+    {w:"operational",p:"[ˌɒpəˈreɪʃənl]",m:"adj. 操作上的；可使用的",c:"operational efficiency：经营效率；operational risk：操作风险"},
+    {w:"frost",p:"[frɒst]",m:"n. 霜；严寒天气；冰冻(期) v. (使)结霜",c:""},
+    {w:"database",p:"[ˈdeɪtəbeɪs]",m:"n. 资料库；数据库",c:""},
+    {w:"rope",p:"[rəʊp]",m:"n. 粗绳；绳索 vt. 用绳捆",c:"wire rope：钢丝索；钢缆，钢索；steel wire rope：钢丝绳"},
+    {w:"trim",p:"[trɪm]",m:"adj. 整齐的；苗条的 vt./n. 修剪；装饰(物)",c:"interior trim：内部装饰；out of trim：未准备好"},
+    {w:"freight",p:"[freɪt]",m:"n. 货运；货物 vt. 货运",c:"freight forwarding：货运代理；air freight：航空运费"},
+    {w:"crown",p:"[kraʊn]",m:"n. 王冠；冕；花冠；桂冠；冠军",c:"crown prince：皇太子；皇储；crown ether：冠醚"},
+    {w:"ministry",p:"[ˈmɪnɪstri]",m:"n. (政府的)部；神职；牧师职位",c:"ministry of education：教育部；ministry of finance：财政部"},
+    {w:"clay",p:"[kleɪ]",m:"n. 粘土；泥土",c:"soft clay：软粘土；clay mineral：粘土矿物"},
+    {w:"fortunately",p:"[ˈfɔ:tʃənətli]",m:"adv. 幸运地",c:""},
+    {w:"thrust",p:"[θrʌst]",m:"v. 插；刺；猛推 n. 插；戳；推力；要点",c:"thrust bearing：推力轴承；thrust force：推力"},
+    {w:"claw",p:"[klɔ:]",m:"n. 爪；脚爪；蝥",c:"claw back：弥补性收入；claw hammer：羊角锤；木工锤"},
+    {w:"flock",p:"[flɒk]",m:"n. 群；一大群 vi. 群集；聚集；蜂拥",c:"a flock of：一群；flocks and herds：牛羊"},
+    {w:"basically",p:"[ˈbeɪsɪkli]",m:"adv. 基本上；从根本上说",c:""},
+    {w:"merchant",p:"[ˈmɜ:tʃənt]",m:"n. 商人；批发商",c:"merchant ship：商船；merchant marine：商船队"},
+    {w:"banquet",p:"[ˈbæŋkwɪt]",m:"n. 宴会",c:""},
+    {w:"classification",p:"[ˌklæsɪfɪˈkeɪʃn]",m:"n. 分类；分级；类别；等级分类法",c:"classification method：分类方法；classification system：分类系统"},
+    {w:"zone",p:"[zəʊn]",m:"n. 地区；区域",c:"development zone：开发区；economic zone：经济特区"},
+    {w:"explosive",p:"[ɪkˈspləʊsɪv]",m:"adj. 易爆炸的；猛增的；暴躁的 n. 炸药",c:"explosive welding：爆炸焊接；emulsion explosive：乳胶炸药"},
+    {w:"beard",p:"[bɪəd]",m:"n. 胡须；络腮胡子",c:"full beard：大胡子"},
+    {w:"pad",p:"[pæd]",m:"n. 垫；爪垫；便笺本 v. 填充；轻步行",c:"brake pad：刹车片；pad printing：移印"},
+    {w:"experimental",p:"[ɪkˌsperɪˈmentl]",m:"adj. 实验性的；试验性的",c:"experimental result：实验结果；experimental data：实验数据"},
+    {w:"belly",p:"[ˈbeli]",m:"n. 腹部；肚子 v. 隆起；鼓起",c:""},
+    {w:"trifle",p:"[ˈtraɪfl]",m:"n. 琐事；有点儿；稍微",c:""},
+    {w:"mainland",p:"[ˈmeɪnlænd]",m:"n. 大陆",c:"mainland china：中国大陆；中国内地；chinese mainland：中国大陆"},
+    {w:"aside",p:"[əˈsaɪd]",m:"adv. 在旁边；撇开 n. 旁白",c:"set aside：留出；驳回，撤销；aside from：除…以外"},
+    {w:"marshal",p:"[ˈmɑ:ʃl]",m:"n. 元帅；司仪；执行官 vt. 安排",c:""},
+    {w:"chop",p:"[tʃɒp]",m:"v. 砍；劈；切碎；削减；降低",c:""},
+    {w:"revolutionary",p:"[ˌrevəˈlu:ʃənəri]",m:"adj. 革命的 n. 革命者",c:"revolutionary war：美国之革命战争；revolutionary committee：革命委员会"},
+    {w:"exceedingly",p:"[ɪkˈsi:dɪŋli]",m:"adv. 非常；极其",c:""},
+    {w:"Bible",p:"[ˈbaɪbl]",m:"n. 基督教的《圣经》",c:"holy bible：圣经；bible society：圣经公会"},
+    {w:"naturally",p:"[ˈnætʃrəli]",m:"adv. 自然地；天然地；大方地",c:""},
+    {w:"loyalty",p:"[ˈlɔɪəlti]",m:"n. 忠诚；忠实",c:"customer loyalty：客户忠诚度；brand loyalty：品牌忠诚度"},
+    {w:"altitude",p:"[ˈæltɪtju:d]",m:"n. 海拔；高度；高处",c:"high altitude：高海拔；in one's altitude：飘飘然；自高自大"},
+    {w:"emperor",p:"[ˈempərə(r)]",m:"n. 皇帝",c:"emperor penguin：皇企鹅"},
+    {w:"mystery",p:"[ˈmɪstri]",m:"n. 神秘(性)；神秘的事物；悬疑(故事)",c:"murder mystery：谋杀之谜"},
+    {w:"ridiculous",p:"[rɪˈdɪkjələs]",m:"adj. 荒谬的；可笑的",c:""},
+    {w:"lord",p:"[lɔ:d]",m:"n. 贵族；上帝；(尊称)大人；阁下",c:"lord of hosts：耶和华；万军之主；law of the lord：神律"},
+    {w:"alley",p:"[ˈæli]",m:"n. 小街；小巷；胡同",c:""},
+    {w:"parcel",p:"[ˈpɑ:sl]",m:"n. 包裹；邮包；一块地",c:"part and parcel：必要部分；part and parcel of：不可缺少的一部分"},
+    {w:"philosopher",p:"[fəˈlɒsəfə(r)]",m:"n. 哲学家",c:""},
+    {w:"elbow",p:"[ˈelbəʊ]",m:"n. 肘；肘部 v. 用肘推",c:"elbow joint：肘关节；tennis elbow：肘部发炎；网球运动员常见的肘伤"},
+    {w:"psychological",p:"[ˌsaɪkəˈlɒdʒɪkl]",m:"adj. 心理的；心理学上的",c:"psychological quality：心理素质；psychological characteristics：心理特点"},
+    {w:"mushroom",p:"[ˈmʌʃrʊm]",m:"n. 蘑菇 vi. 迅速发展；快速增长",c:"straw mushroom：草菇；mushroom soup：蘑菇汤"},
+    {w:"loop",p:"[lu:p]",m:"n. 圈；环；循环；环线",c:"closed loop：闭环，闭合环路；loop control：循环控制"},
+    {w:"alert",p:"[əˈlɜ:t]",m:"adj. 警惕的；机敏的 n. 警戒 vt. 使警觉",c:"alert someone to sth：使...警觉；on the alert：提防；警戒著"},
+    {w:"yawn",p:"[jɔ:n]",m:"vi. 打哈欠 n. 哈欠",c:""},
+    {w:"dusk",p:"[dʌsk]",m:"n. 傍晚；黄昏",c:"at dusk：傍晚；黄昏时刻"},
+    {w:"muscle",p:"[ˈmʌsl]",m:"n. 肌肉；体力；影响力",c:"smooth muscle：平滑肌；skeletal muscle：骨骼肌"},
+    {w:"lobby",p:"[ˈlɒbi]",m:"n. 大厅；游说(团体) v. 游说",c:"hotel lobby：饭店大堂；lobby lounge：大堂酒廊；大堂酒吧"},
+    {w:"drawer",p:"[drɔ:(r)]",m:"n. 抽屉；开票人；出票人",c:"top drawer：社会最上层；最高级的；bottom drawer：嫁衣"},
+    {w:"multiple",p:"[ˈmʌltɪpl]",m:"adj. 多个的；多种的",c:"multiple access：多路存取；多路访问；multiple regression：多次回归"},
+    {w:"treaty",p:"[ˈtri:ti]",m:"n. 条约；协议；协定",c:"peace treaty：和平条约；international treaty：国际条约"}
+  ],
+
+  Day14: [
+    {w:"liquor",p:"[ˈlɪkə(r)]",m:"n. 烈酒",c:"black liquor：黑液；纸浆黑液；in liquor：带有醉意，喝醉"},
+    {w:"quotation",p:"[kwəʊˈteɪʃn]",m:"n. 报价；引用；引文",c:"quotation sheet：报价单；报价量；price quotation：报价"},
+    {w:"donkey",p:"[ˈdɒŋki]",m:"n. 驴；笨蛋",c:""},
+    {w:"mop",p:"[mɒp]",m:"n. 拖把；墩布 v. 用布擦掉；用拖把擦干净",c:""},
+    {w:"likewise",p:"[ˈlaɪkwaɪz]",m:"adv. 同样地；也",c:""},
+    {w:"dirt",p:"[dɜ:t]",m:"n. 尘士；污物；污垢",c:"dirt road：泥土路；eat dirt：含垢忍辱"},
+    {w:"resume",p:"[rɪ'zju:m]",m:"v. 重新开始",c:"personal resume：个人简历"},
+    {w:"lick",p:"[lɪk]",m:"vt. 舔 n. 少量",c:"lick up：舔光；吞噬"},
+    {w:"noticeable",p:"[ˈnəʊtɪsəbl]",m:"adj. 显而易见的；显著的",c:""},
+    {w:"dialect",p:"[ˈdaɪəlekt]",m:"n. 方言；土语；地方话",c:"chinese dialect：中国方言；local dialect：地区方言"},
+    {w:"restless",p:"[ˈrestləs]",m:"adj. 坐立不安的；不耐烦的",c:""},
+    {w:"leisure",p:"[ˈleʒə(r)]",m:"n. 空闲；闲暇 adj. 空闲的；闲暇的",c:"leisure time：业余时间；at leisure：从容地；闲着地"},
+    {w:"normally",p:"[ˈnɔ:məli]",m:"adv. 通常地；正常地；平常地",c:"normally open：常开的；normally closed：常闭的；正常闭合的"},
+    {w:"wrist",p:"[rɪst]",m:"n. 手腕；腕关节",c:"wrist watch：手表；wrist strap：防静电手环，腕带"},
+    {w:"costly",p:"[ˈkɒstli]",m:"adj. 昂贵的；价钱高的；代价高的；损失大的",c:""},
+    {w:"religious",p:"[rɪˈlɪdʒəs]",m:"adj. 宗教的；虚诚的",c:"religious belief：宗教信仰；religious culture：宗教文化"},
+    {w:"lease",p:"[li:s]",m:"n. 租约 vt. 出租；租用",c:"lease contract：租契；租赁契约；lease term：租赁期"},
+    {w:"nonsense",p:"[ˈnɒnsns]",m:"n. 胡说；废话；愚蠢的行为",c:"talk nonsense：胡说八道；sheer nonsense：一派胡言"},
+    {w:"cop",p:"[kɒp]",m:"n. 警察 vt. 遭受；抓住",c:"no cop：没价值，不值钱；traffic cop：交通警察"},
+    {w:"lane",p:"[leɪn]",m:"n. (乡间)小路；跑道；泳道；车道；小巷",c:"fast lane：快车道；park lane：柏宁酒店；花园弄"},
+    {w:"nightmare",p:"[ˈnaɪtmeə(r)]",m:"n. 噩梦；可怕的事物",c:""},
+    {w:"commander",p:"[kəˈmɑ:ndə(r)]",m:"n. 司令官；指挥官",c:"commander in chief：统帅，总司令；company commander：连长"},
+    {w:"proportional",p:"[prəˈpɔ:ʃənl]",m:"adj. 成比例的；相称的",c:"directly proportional：直接比例的；inversely proportional：反比的"},
+    {w:"landlord",p:"[ˈlændlɔ:d]",m:"n. 地主；房东；店主；业主",c:""},
+    {w:"undergraduate",p:"[ˌʌndəˈgrædʒuət]",m:"n. 大学本科生",c:"undergraduate course：本科课程；undergraduate education：大学本科教育"},
+    {w:"chew",p:"[tʃu:]",m:"v. 咀嚼；嚼碎",c:"chew the fat：闲谈；聊天；chew on：考虑"},
+    {w:"visa",p:"[ˈvi:zə]",m:"n. 签证",c:""},
+    {w:"parliament",p:"[ˈpɑ:ləmənt]",m:"n. 议会；国会",c:"european parliament：欧洲议会；member of parliament：国会议员"},
+    {w:"knot",p:"[nɒt]",m:"n. 绳结；痉挛 v. 把……打成结",c:"tie the knot：结婚；chinese knot：中国结"},
+    {w:"underneath",p:"[ˌʌndəˈni:θ]",m:"prep. 在……下面；在……底下",c:""},
+    {w:"champagne",p:"[ʃæmˈpeɪn]",m:"n. 香槟酒",c:""},
+    {w:"vitamin",p:"[ˈvɪtəmɪn]",m:"n. 维生素；维他命",c:"vitamin c：维生素C；vitamin e：维生素E；生育酚"},
+    {w:"hence",p:"[hence]",m:"adv. 因此；由此",c:"from hence：从这里；hence with：拿开；带走"},
+    {w:"upper",p:"[ˈʌpə(r)]",m:"adj. 上面的；较高的",c:"upper part：上部；upper limit：上限；最高极限"},
+    {w:"unconscious",p:"[ʌnˈkɒnʃəs]",m:"adj. 不省人事的；无意识的",c:"unconscious of：不知道；未发觉；collective unconscious：集体无意识"},
+    {w:"alcohol",p:"[ˈælkəhɒl]",m:"n. 酒；酒精；乙醇",c:"polyvinyl alcohol：聚乙烯醇；ethyl alcohol：乙醇；酒精"},
+    {w:"bunch",p:"[bʌntʃ]",m:"n. 串；束；扎 v. (使)打褶；(使)变紧",c:"a bunch of：一群；一束；一堆；a bunch of flowers：一束花"},
+    {w:"wicked",p:"[ˈwɪkɪd]",m:"adj. 邪恶的；淘气的",c:""},
+    {w:"hell",p:"[hel]",m:"n. 地狱；苦难的经历；该死",c:"what the hell：究竟，到底；in hell：究竟"},
+    {w:"utmost",p:"[ˈʌtməʊst]",m:"adj. 最大的；极度的 n. 极限",c:"to the utmost：极度；尽力；do one's utmost：尽全力，竭力"},
+    {w:"priest",p:"[pri:st]",m:"n. 牧师；神父；祭司",c:"high priest：大祭司；主教；主要人物；领袖"},
+    {w:"bully",p:"[ˈbʊli]",m:"n. 横行霸道者 v. 恐吓；伤害；胁迫",c:""},
+    {w:"worm",p:"[wɜ:m]",m:"n. 蠕虫；可怜虫",c:"worm gear：蜗轮；螺旋齿；worm wheel：蜗轮；螺旋齿轮"},
+    {w:"pea",p:"[pi:]",m:"n. 豌豆",c:"green pea：嫩豌豆；青豌豆；garden pea：豌豆，青豆"},
+    {w:"hardware",p:"[ˈhɑ:dweə(r)]",m:"n. 硬件；设备；工具",c:"hardware design：硬件设计；computer hardware：计算机硬件"},
+    {w:"viewpoint",p:"[ˈvju:pɔɪnt]",m:"n. 观点；意见；角度",c:""},
+    {w:"bullet",p:"[ˈbʊlɪt]",m:"n. 枪弹；子弹；弹丸",c:"bite the bullet：忍痛，咬紧牙关；silver bullet：银子弹；良方"},
+    {w:"troop",p:"[tru:p]",m:"n. 一群士兵；群 v. 成群地走",c:"troop withdrawal：撤军"},
+    {w:"platform",p:"[ˈplætfɔ:m]",m:"n. 平台；站台；讲台；纲领",c:"service platform：工作台；操作平台；offshore platform：海上平台"},
+    {w:"hardship",p:"[ˈhɑ:dʃɪp]",m:"n. 艰难；困苦",c:"economic hardship：经济困难"},
+    {w:"mechanical",p:"[məˈkænɪkl]",m:"adj. 机械(驱动)的；机械般的",c:"mechanical property：机械性能；mechanical equipment：机械设备"},
+    {w:"paste",p:"[paste]",m:"n. 酱；糨糊；面团 vt. 粘贴",c:"cement paste：水泥浆；tomato paste：蕃茄酱，西红柿酱"},
+    {w:"budget",p:"[ˈbʌdʒɪt]",m:"n. 预算 v. 把……编入预算 adj. 价格低廉的",c:"budget deficit：预算赤字；budget for：为…作预算"},
+    {w:"oval",p:"[ˈəʊvl]",m:"adj. 卵形的；椭圆的 n. 椭圆形；卵形",c:"oval office：美国总统办公室；oval window：卵圆窗"},
+    {w:"gulf",p:"[gʌlf]",m:"n. 鸿沟；分歧；隔阂",c:"gulf of mexico：墨西哥湾；persian gulf：波斯湾"},
+    {w:"measurement",p:"[ˈmeʒəmənt]",m:"n. 测量；尺寸",c:"measurement system：测量系统；temperature measurement：温度测量"},
+    {w:"buddy",p:"[ˈbʌdi]",m:"n. 朋友；同伴",c:""},
+    {w:"outer",p:"[ˈaʊtə(r)]",m:"adj. 远离中心的；外面的",c:"outer space：太空；外层空间；outer ring：外环"},
+    {w:"grin",p:"[grɪn]",m:"v./n. 咧着嘴笑",c:""},
+    {w:"maximum",p:"[ˈmæksɪməm]",m:"n. 最大量(值) adj. 最大量(值)的",c:"maximum value：最大值；maximum likelihood：极大似然"},
+    {w:"bubble",p:"[ˈbʌbl]",m:"n. 泡 vi. 冒泡；沸腾；充满",c:"bubble economy：泡沫经济；air bubble：气泡；砂眼"},
+    {w:"ounce",p:"[aʊns]",m:"n. 盎司；一点点",c:"troy ounce：金衡制盎司"},
+    {w:"grief",p:"[gri:f]",m:"n. 悲伤；悲痛心事；忧虑",c:"come to grief：遭难，失败；good grief：哎呀！天哪！"},
+    {w:"mat",p:"[mæt]",m:"n. 小地毯；垫子",c:"on the mat：受责备；受审问；chopped strand mat：短切毡"},
+    {w:"bang",p:"[bæŋ]",m:"n. 巨响；猛击 v. 猛敲；猛摔",c:"big bang：宇宙大爆炸；创世大爆炸；with a bang：成功地"},
+    {w:"organic",p:"[ɔ:ˈgænɪk]",m:"adj. 有机的；器官的；统一的",c:"organic matter：有机质；有机物；organic synthesis：有机合成"},
+    {w:"governor",p:"[ˈgʌvənə(r)]",m:"n. 主管；董事；总裁",c:"speed governor：调速器，限速器；vice governor：副省长"},
+    {w:"Marxist",p:"[mɑ:ksɪst]",m:"n. 马克思主义者 adj. 马克思主义的",c:""},
+    {w:"bandage",p:"[ˈbændɪdʒ]",m:"n. 绷带 vt. 用绷带包扎",c:""},
+    {w:"oral",p:"[ˈɔ:rəl]",m:"adj. 口头的；口腔的 n. 口试",c:"oral english：英语口语；oral cavity：口腔"},
+    {w:"goodness",p:"[ˈgʊdnəs]",m:"int. 天哪 n. 善良；美德；精华",c:"thank goodness：谢天谢地；幸亏；goodness of fit：拟合优度"},
+    {w:"trash",p:"[træʃ]",m:"n. 垃圾；劣质品 vt. 捣毁",c:"trash can：垃圾桶；trash bin：垃圾箱"},
+    {w:"baggage",p:"[ˈbægɪdʒ]",m:"n. 行李",c:"baggage claim：行李认领；excess baggage：超重行李；累赘"},
+    {w:"relativity",p:"[ˌreləˈtɪvəti]",m:"n. 相对论；相对性",c:"theory of relativity：相对论；general relativity：广义相对论"},
+    {w:"ghost",p:"[gəʊst]",m:"n. 鬼；鬼魂；记忆",c:"holy ghost：圣灵；ghost of a：丝毫，微量，一点儿"},
+    {w:"trademark",p:"[ˈtreɪdmɑ:k]",m:"n. 商标；特征；标记",c:""},
+    {w:"badge",p:"[bædʒ]",m:"n. 徽章；标记；象征",c:""},
+    {w:"rat",p:"[ræt]",m:"n. 老鼠；卑鄙小人",c:"smell a rat：感到不妙；rat race：激烈竞争；无意义的竞争"},
+    {w:"germ",p:"[dʒɜ:m]",m:"n. 细菌；微生物；萌芽；胚胎",c:"in germ：处于萌芽阶段；wheat germ：小麦的胚芽，麦芽"},
+    {w:"toss",p:"[tɒs]",m:"v. 扔；抛；投；颠簸",c:""},
+    {w:"auxiliary",p:"[ɔ:gˈzɪliəri]",m:"adj. 辅助的；备用的",c:"auxiliary equipment：辅助设备；auxiliary power：厂用电力"},
+    {w:"ridge",p:"[rɪdʒ]",m:"n. 脊；山脉；垄",c:"mountain ridge：山岭；山脊；alveolar ridge：牙槽嵴"},
+    {w:"railroad",p:"[ˈreɪlrəʊd]",m:"n. 铁路 v. 迫使……做",c:"railroad car：有轨电车；railroad industry：铁路工业"},
+    {w:"generator",p:"[ˈdʒenəreɪtə(r)]",m:"n. 发电机；发生器；电力公司",c:"signal generator：信号发生器；generator set：发电机组"},
+    {w:"tunnel",p:"[ˈtʌnl]",m:"n. 隧道；坑道；地道",c:"wind tunnel：风洞；tunnel construction：隧道建设；隧道建筑"},
+    {w:"torch",p:"[tɔ:tʃ]",m:"n. 火炬；火把；手电筒",c:"torch relay：火炬传递；olympic torch：奥运火炬；奥运圣火"},
+    {w:"authentic",p:"[ɔ:ˈθentɪk]",m:"adj. 真正的；可靠的",c:""},
+    {w:"moreover",p:"[mɔ:rˈəʊvə(r)]",m:"adv. 而且；此外",c:""},
+    {w:"rag",p:"[ræg]",m:"n. 破布；抹布",c:"in rags：穿着破衣，衣衫褴褛；from rags to riches：由穷致富"},
+    {w:"forum",p:"[ˈfɔ:rəm]",m:"n. 论坛；讨论会",c:"world economic forum：世界经济论坛；discussion forum：讨论区"},
+    {w:"paw",p:"[pɔ:]",m:"n. 爪 v. 用爪；抓",c:"cat's paw：傀儡；受人利用者"},
+    {w:"token",p:"[ˈtəʊkən]",m:"n. 代币；象征 adj. 装样子的",c:""},
+    {w:"attorney",p:"[əˈtɜ:ni]",m:"n. 律师",c:"power of attorney：委托书；attorney general：司法部长；首席检察官"},
+    {w:"throat",p:"[θrəʊt]",m:"n. 咽喉；喉咙",c:"sore throat：咽喉痛；have a sore throat：嗓子疼"},
+    {w:"racial",p:"[ˈreɪʃl]",m:"adj. 种族的；人种的",c:"racial discrimination：种族歧视；racial prejudice：种族偏见"},
+    {w:"oven",p:"[ˈʌvn]",m:"n. 烤箱",c:"coke oven：炼焦炉；microwave oven：微波炉"},
+    {w:"microphone",p:"[ˈmaɪkrəfəʊn]",m:"n. 话筒；麦克风；传声器",c:"wireless microphone：无线话筒；condenser microphone：电容式传声器"},
+    {w:"operator",p:"[ˈɒpəreɪtə(r)]",m:"n. 操作人员；接线员；经营者",c:"telephone operator：话务员；network operator：网络运营者"},
+    {w:"Christian",p:"[ˈkrɪstʃən]",m:"n. 基督教徒 adj. 基督教的；基督教徒的",c:"christian religion：基督教；christian era：公元；基督纪元"},
+    {w:"alleged",p:"[ə'ledʒd]",m:"a. 声称的；被断言的；涉嫌的",c:""},
+    {w:"resident",p:"[ˈrezɪdənt]",m:"n. 居民 a. 居住的",c:"permanent resident：永久性居民；local resident：当地居民"},
+    {w:"dominant",p:"[ˈdɒmɪnənt]",m:"a. 占优势的；统治的",c:"dominant role：主要角色；dominant effect：显性效应"},
+    {w:"original",p:"[əˈrɪdʒənl]",m:"a. 原来的；首创的",c:"original design：原设计；初始设计；original data：原始资料"},
+    {w:"commercial",p:"[kəˈmɜ:ʃl]",m:"a. 商业的 n. 广告",c:"commercial bank：商业银行；industrial and commercial bank：工商银行"},
+    {w:"comprehension",p:"[ˌkɒmprɪˈhenʃn]",m:"n. 理解",c:"reading comprehension：阅读理解；listening comprehension：听力理解"},
+    {w:"evolution",p:"[ˌi:vəˈlu:ʃn]",m:"n. 演变；进化论；进展",c:"theory of evolution：进化学说，进化论；evolution theory：进化论"},
+    {w:"emergency",p:"[iˈmɜ:dʒənsi]",m:"n. 紧急情况；突发事件 a. 紧急的",c:"in an emergency：在紧急情况下；emergency response：应急响应"}
+  ]
+};
+
+
+/* =====================================================
+   本地存储
+   ===================================================== */
+const DAY_KEYS = ["Day1","Day2","Day3","Day4","Day5","Day6","Day7",
+                  "Day8","Day9","Day10","Day11","Day12","Day13","Day14"];
+const DAY_LABELS = {
+  Day1:"Day1", Day2:"Day2", Day3:"Day3", Day4:"Day4", Day5:"Day5", Day6:"Day6", Day7:"Day7",
+  Day8:"Day8", Day9:"Day9", Day10:"Day10", Day11:"Day11", Day12:"Day12", Day13:"Day13", Day14:"Day14"
+};
+const STORAGE_KEY_CUSTOM = "cet4_custom_words_v1";
+const STORAGE_KEY_FAV    = "cet4_favorites_v1";
+
+/* 自定义单词：{ Day1:[...], Day2:[...] } */
+let customWords = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY_CUSTOM);
+  if (raw) {
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj === "object") {
+      DAY_KEYS.forEach(k => {
+        if (Array.isArray(obj[k])) customWords[k] = obj[k];
+      });
+    }
+  }
+} catch (e) { customWords = {}; }
+
+function saveCustomWords() {
+  try { localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customWords)); } catch (e) {}
+}
+
+/* 当前天数 */
+let currentDay = "Day1";
+/* 当前天的词库（默认 + 自定义） */
+function getDayWords(day) {
+  const base = DEFAULT_WORDS[day] || [];
+  const extra = customWords[day] || [];
+  return base.concat(extra);
+}
+
+/* 收藏：按词形存，跨天共享 */
+let favorites = new Set();
+try {
+  const raw = localStorage.getItem(STORAGE_KEY_FAV);
+  if (raw) {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) favorites = new Set(arr.filter(x => typeof x === "string"));
+  }
+} catch (e) { favorites = new Set(); }
+function saveFavorites() {
+  try { localStorage.setItem(STORAGE_KEY_FAV, JSON.stringify([...favorites])); } catch (e) {}
+}
+
+/* 每天独立状态：已浏览 / 已掌握 */
+const stateByDay = {};
+DAY_KEYS.forEach(k => {
+  stateByDay[k] = { seen: new Set(), mastered: new Set(), current: 0, hasFlipped: false };
+});
+
+/* =====================================================
+   DOM
+   ===================================================== */
+const dayBarEl     = document.getElementById("dayBar");
+const cardEl       = document.getElementById("card");
+const wordEl       = document.getElementById("cardWord");
+const phonEl       = document.getElementById("cardPhonetic");
+const meaningEl    = document.getElementById("cardMeaning");
+const collocEl     = document.getElementById("cardColloc");
+const collocWrap   = document.getElementById("collocWrap");
+const favBtns      = document.querySelectorAll(".fav-btn");
+const speakBtn     = document.getElementById("speakBtn");
+
+const statDayEl    = document.getElementById("statDay");
+const statSeenEl   = document.getElementById("statSeen");
+const statTotalEl  = document.getElementById("statTotal");
+const statMasterEl = document.getElementById("statMastered");
+const statFavEl    = document.getElementById("statFav");
+const favBadgeEl   = document.getElementById("favBadge");
+
+const modalEl      = document.getElementById("modal");
+const favListEl    = document.getElementById("favList");
+const modalCountEl = document.getElementById("modalCount");
+
+const addModalEl   = document.getElementById("addModal");
+const addModalDay  = document.getElementById("addModalDay");
+const addWordInput = document.getElementById("addWord");
+const addPhonInput = document.getElementById("addPhonetic");
+const addMeanInput = document.getElementById("addMeaning");
+const addCollInput = document.getElementById("addColloc");
+
+/* =====================================================
+   渲染 Day 切换条
+   ===================================================== */
+function renderDayBar() {
+  dayBarEl.innerHTML = "";
+  DAY_KEYS.forEach(day => {
+    const words = getDayWords(day);
+    const btn = document.createElement("button");
+    btn.className = "day-btn" + (day === currentDay ? " active" : "");
+    btn.dataset.day = day;
+    btn.innerHTML = `<span>${DAY_LABELS[day]}</span><small>${words.length} 词</small>`;
+    btn.addEventListener("click", () => switchDay(day));
+    dayBarEl.appendChild(btn);
+  });
+}
+
+/* =====================================================
+   渲染卡片
+   ===================================================== */
+function renderColloc(c) {
+  if (!c || !c.trim()) {
+    collocWrap.style.display = "none";
+    collocEl.innerHTML = "";
+    return;
+  }
+  collocWrap.style.display = "block";
+  const parts = c.split("；").map(s => s.trim()).filter(Boolean);
+  collocEl.innerHTML = parts.map(s => {
+    const idx = s.indexOf("：");
+    if (idx > 0) {
+      const en = s.slice(0, idx).trim();
+      const zh = s.slice(idx + 1).trim();
+      return '<div class="colloc-item">' +
+               '<span class="c-en">' + escapeHtml(en) + '</span>' +
+               '<span class="c-zh">' + escapeHtml(zh) + '</span>' +
+             '</div>';
+    }
+    return '<div class="colloc-item"><span class="c-en">' + escapeHtml(s) + '</span></div>';
+  }).join("");
+}
+
+function updateFavUI() {
+  const words = getDayWords(currentDay);
+  const item = words[stateByDay[currentDay].current];
+  if (!item) return;
+  const isFav = favorites.has(item.w);
+  favBtns.forEach(btn => {
+    btn.classList.toggle("active", isFav);
+    btn.setAttribute("aria-pressed", isFav ? "true" : "false");
+  });
+}
+
+function updateStats() {
+  const words = getDayWords(currentDay);
+  const st = stateByDay[currentDay];
+  statDayEl.textContent    = DAY_LABELS[currentDay];
+  statSeenEl.textContent   = st.seen.size;
+  statTotalEl.textContent  = words.length;
+  statMasterEl.textContent = st.mastered.size;
+  statFavEl.textContent    = favorites.size;
+  favBadgeEl.textContent   = favorites.size;
+  modalCountEl.textContent = "(" + favorites.size + ")";
+}
+
+function paintCard(idx) {
+  const words = getDayWords(currentDay);
+  const item = words[idx];
+  if (!item) return;
+  wordEl.textContent    = item.w;
+  phonEl.textContent    = item.p || "";
+  meaningEl.textContent = item.m || "";
+  renderColloc(item.c || "");
+  updateFavUI();
+  updateStats();
+}
+
+function showWord(idx) {
+  const st = stateByDay[currentDay];
+  st.current = idx;
+  st.hasFlipped = false;
+  st.seen.add(idx);
+  if (cardEl.classList.contains("flipped")) {
+    cardEl.classList.add("no-anim");
+    cardEl.classList.remove("flipped");
+    void cardEl.offsetWidth;
+    paintCard(idx);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => cardEl.classList.remove("no-anim"));
+    });
+  } else {
+    paintCard(idx);
+  }
+}
+
+/* =====================================================
+   切换 Day
+   ===================================================== */
+function switchDay(day) {
+  if (day === currentDay) return;
+  // 清空卡片翻转状态
+  cardEl.classList.remove("flipped");
+  currentDay = day;
+  // 更新切换条
+  document.querySelectorAll(".day-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.day === day);
+  });
+  // 选第一个词（如果该天已有 current 就保留）
+  const st = stateByDay[day];
+  const words = getDayWords(day);
+  if (!words.length) {
+    wordEl.textContent = "暂无单词";
+    phonEl.textContent = "";
+    meaningEl.textContent = "点击右上角 + 添加单词";
+    renderColloc("");
+    updateFavUI();
+    updateStats();
+    return;
+  }
+  if (st.current >= words.length) st.current = 0;
+  showWord(st.current);
+  toast("已切换到 " + DAY_LABELS[day] + "（" + words.length + " 词）");
+}
+
+/* =====================================================
+   发音
+   ===================================================== */
+let currentAudio = null;
+function stopAudio() {
+  if (currentAudio) {
+    try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+    currentAudio = null;
+  }
+}
+function playUrl(url, timeout = 5000) {
+  return new Promise((resolve, reject) => {
+    stopAudio();
+    const a = new Audio();
+    a.preload = "auto";
+    a.src = url;
+    currentAudio = a;
+    let settled = false;
+    const finish = (ok, err) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      ok ? resolve() : reject(err || new Error("audio error"));
+    };
+    const timer = setTimeout(() => finish(true), timeout);
+    a.onended = () => finish(true);
+    a.onerror = () => finish(false, new Error("audio error"));
+    const p = a.play();
+    if (p && typeof p.catch === "function") p.catch(err => finish(false, err));
+  });
+}
+function getEnglishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  let voices = [];
+  try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  if (!voices.length) return null;
+  const us = voices.filter(v => /^en[-_]US$/i.test(v.lang));
+  const en = voices.filter(v => /^en/i.test(v.lang));
+  const pref = us.find(v => /samantha|zira|google us english|aria|jenny|michelle|david|mark/i.test(v.name));
+  return pref || us[0] || en[0] || null;
+}
+function speakWeb(word) {
+  return new Promise((resolve, reject) => {
+    if (!("speechSynthesis" in window)) return reject(new Error("no speech synthesis"));
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.85;
+      const v = getEnglishVoice();
+      if (v) u.voice = v;
+      let settled = false;
+      const done = ok => {
+        if (settled) return;
+        settled = true;
+        ok ? resolve() : reject(new Error("tts error"));
+      };
+      u.onend = () => done(true);
+      u.onerror = () => done(false);
+      window.speechSynthesis.speak(u);
+      setTimeout(() => done(true), 8000);
+    } catch (e) { reject(e); }
+  });
+}
+async function speakCurrent() {
+  const words = getDayWords(currentDay);
+  const item = words[stateByDay[currentDay].current];
+  if (!item) return;
+  speakBtn.classList.add("playing");
+  let ok = false;
+  try {
+    const url = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(item.w) + "&type=2";
+    await playUrl(url);
+    ok = true;
+  } catch (e1) {
+    try { await speakWeb(item.w); ok = true; } catch (e2) { ok = false; }
+  }
+  speakBtn.classList.remove("playing");
+  if (!ok) toast("发音失败：请检查网络，或浏览器不支持语音播放");
+}
+if ("speechSynthesis" in window) {
+  try { window.speechSynthesis.getVoices(); } catch (e) {}
+  window.speechSynthesis.onvoiceschanged = () => {
+    try { window.speechSynthesis.getVoices(); } catch (e) {}
+  };
+}
+
+/* =====================================================
+   抽词逻辑（按天独立）
+   ===================================================== */
+function pickNextIndex() {
+  const st = stateByDay[currentDay];
+  const words = getDayWords(currentDay);
+  const total = words.length;
+  if (total < 2) return 0;
+
+  // 构建候选池：只包含“尚未掌握”的单词
+  let pool = [];
+  for (let i = 0; i < total; i++) {
+    if (st.mastered.has(i)) continue; // 已经掌握的单词，永远不再出现
+    pool.push(i);
+  }
+
+  // 如果只剩下当前这一个没掌握的单词（防止死循环）
+  if (pool.length === 1 && pool[0] === st.current) {
+    return pool[0]; 
+  }
+
+  // 如果池子里有多个单词，就排除当前显示的这张，做到随机切换
+  let finalPool = pool;
+  if (pool.length > 1) {
+    finalPool = pool.filter(i => i !== st.current);
+  }
+
+  // 优先抽取本轮“还没浏览过”的未掌握单词
+  const unseen = finalPool.filter(i => !st.seen.has(i));
+  if (unseen.length > 0) {
+    return unseen[Math.floor(Math.random() * unseen.length)];
+  }
+  
+  // 【关键】如果所有未掌握的单词都浏览过了（unseen为0），直接在未掌握的词里随机抽
+  // 注意：这里绝对不要去清空 st.seen，这样浏览数就会一直保持在 107/107
+  return finalPool[Math.floor(Math.random() * finalPool.length)];
+}
+
+/* =====================================================
+   交互
+   ===================================================== */
+function flipCard() {
+  cardEl.classList.toggle("flipped");
+  if (cardEl.classList.contains("flipped")) {
+    stateByDay[currentDay].hasFlipped = true;
+  }
+}
+
+function nextRandom() {
+  const st = stateByDay[currentDay];
+  const words = getDayWords(currentDay);
+  if (!words.length) return;
+
+  // 如果卡片没翻转，直接点下一张 = 已掌握
+  if (!st.hasFlipped) {
+    if (!st.mastered.has(st.current)) {
+      st.mastered.add(st.current);
+      toast("✓ 已掌握：" + words[st.current].w);
+    }
+  }
+
+  // 【核心】只有“已掌握数量”等于“总词数”时，才清空记录，开启第二轮！
+  if (st.mastered.size >= words.length) {
+    st.seen.clear();
+    st.mastered.clear();
+    toast("🎉 " + DAY_LABELS[currentDay] + " 所有单词均已掌握，开启新一轮！");
+    // 从第一张重新开始
+    showWord(0);
+    return;
+  }
+
+  // 只要还没全部掌握，就正常抽下一张（绝对不要在这里加 seen.size >= total 的判断）
+  const idx = pickNextIndex();
+  showWord(idx);
+}
+
+function toggleFav() {
+  const words = getDayWords(currentDay);
+  const item = words[stateByDay[currentDay].current];
+  if (!item) return;
+  const w = item.w;
+  if (favorites.has(w)) {
+    favorites.delete(w);
+    toast("已移出生词本");
+  } else {
+    favorites.add(w);
+    toast("♥ 已加入生词本");
+  }
+  saveFavorites();
+  updateFavUI();
+  updateStats();
+}
+
+cardEl.addEventListener("click", flipCard);
+favBtns.forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    toggleFav();
+  });
+});
+speakBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  speakCurrent();
+});
+document.getElementById("flipBtn").addEventListener("click", flipCard);
+document.getElementById("nextBtn").addEventListener("click", nextRandom);
+
+/* ---- 快捷键 ---- */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (modalEl.classList.contains("open") || addModalEl.classList.contains("open")) {
+    if (e.key === "Escape") {
+      if (modalEl.classList.contains("open")) closeModal();
+      if (addModalEl.classList.contains("open")) closeAddModal();
+    }
+    return;
+  }
+  const k = (e.key || "").toLowerCase();
+  const ae = document.activeElement;
+  const onButton = ae && (ae.tagName === "BUTTON" || ae.tagName === "A");
+  if (e.code === "Space") {
+    if (onButton) return;
+    e.preventDefault();
+    flipCard();
+    return;
+  }
+  if (k === "a" || e.key === "ArrowLeft") { e.preventDefault(); flipCard(); }
+  else if (k === "d" || e.key === "ArrowRight") { e.preventDefault(); nextRandom(); }
+  else if (k === "w" || e.key === "ArrowUp") { e.preventDefault(); speakCurrent(); }
+  else if (k === "f") { e.preventDefault(); toggleFav(); }
+});
+
+/* =====================================================
+   生词本
+   ===================================================== */
+function renderFavList() {
+  favListEl.innerHTML = "";
+  const allWords = [];
+  DAY_KEYS.forEach(day => {
+    getDayWords(day).forEach(it => {
+      if (favorites.has(it.w) && !allWords.some(x => x.w === it.w)) {
+        allWords.push({ ...it, day: day });
+      }
+    });
+  });
+
+  if (allWords.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML = "生词本还是空的～<br>点击卡片右上角的 ♥ 收藏单词吧";
+    favListEl.appendChild(empty);
+    modalCountEl.textContent = "(0)";
+    return;
+  }
+
+  allWords.forEach(it => {
+    const row = document.createElement("div");
+    row.className = "fav-item";
+    row.innerHTML =
+      '<div class="fav-info">' +
+        '<div class="fav-word">' + escapeHtml(it.w) +
+          '<span class="fav-phon">' + escapeHtml(it.p || "") + '</span>' +
+          '<span class="fav-phon" style="color:#E06C86;">· ' + DAY_LABELS[it.day] + '</span>' +
+        '</div>' +
+        '<div class="fav-mean">' + escapeHtml(it.m || "") + '</div>' +
+        (it.c ? '<div class="fav-colloc">' + escapeHtml(it.c) + '</div>' : "") +
+      '</div>' +
+      '<button class="fav-remove" title="移除">✕</button>';
+
+    row.querySelector(".fav-remove").addEventListener("click", () => {
+      favorites.delete(it.w);
+      saveFavorites();
+      renderFavList();
+      updateFavUI();
+      updateStats();
+    });
+    favListEl.appendChild(row);
+  });
+  modalCountEl.textContent = "(" + allWords.length + ")";
+}
+
+function openModal() {
+  renderFavList();
+  modalEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  modalEl.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("openFavBtn").addEventListener("click", openModal);
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
+document.getElementById("clearAllBtn").addEventListener("click", () => {
+  if (favorites.size === 0) return;
+  if (confirm("确定要清空生词本吗？此操作不可撤销。")) {
+    favorites.clear();
+    saveFavorites();
+    renderFavList();
+    updateFavUI();
+    updateStats();
+    toast("生词本已清空");
+  }
+});
+
+/* =====================================================
+   增加单词
+   ===================================================== */
+function openAddModal() {
+  addModalDay.textContent = "(" + DAY_LABELS[currentDay] + ")";
+  addWordInput.value = "";
+  addPhonInput.value = "";
+  addMeanInput.value = "";
+  addCollInput.value = "";
+  addModalEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => addWordInput.focus(), 120);
+}
+function closeAddModal() {
+  addModalEl.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("addBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  openAddModal();
+});
+document.querySelectorAll("[data-add-back]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    openAddModal();
+  });
+});
+document.getElementById("closeAddBtn").addEventListener("click", closeAddModal);
+document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+addModalEl.addEventListener("click", e => { if (e.target === addModalEl) closeAddModal(); });
+
+document.getElementById("saveAddBtn").addEventListener("click", () => {
+  const w = addWordInput.value.trim();
+  const p = addPhonInput.value.trim();
+  const m = addMeanInput.value.trim();
+  const c = addCollInput.value.trim();
+
+  if (!w) { toast("请填写单词"); addWordInput.focus(); return; }
+  if (!m) { toast("请填写释义"); addMeanInput.focus(); return; }
+
+  // 检查当前天是否已存在
+  const exist = getDayWords(currentDay).some(it => it.w.toLowerCase() === w.toLowerCase());
+  if (exist) { toast("该单词已在 " + DAY_LABELS[currentDay] + " 中"); return; }
+
+  if (!customWords[currentDay]) customWords[currentDay] = [];
+  customWords[currentDay].push({ w, p, m, c });
+  saveCustomWords();
+
+  // 刷新
+  renderDayBar();
+  const words = getDayWords(currentDay);
+  // 跳到新词
+  stateByDay[currentDay].current = words.length - 1;
+  showWord(words.length - 1);
+  closeAddModal();
+  toast("✓ 已添加到 " + DAY_LABELS[currentDay] + "：" + w);
+});
+
+/* =====================================================
+   初始化
+   ===================================================== */
+renderDayBar();
+currentDay = "Day1";
+/* =====================================================
+   词库总览功能
+   ===================================================== */
+const overviewModalEl = document.getElementById("overviewModal");
+const overviewListEl  = document.getElementById("overviewList");
+const overviewTitleEl = document.getElementById("overviewTitle");
+
+function renderOverview() {
+  overviewTitleEl.textContent = DAY_LABELS[currentDay] + " 词库总览 (" + getDayWords(currentDay).length + " 词)";
+  overviewListEl.innerHTML = "";
+  const words = getDayWords(currentDay);
+  
+  if (!words.length) {
+    overviewListEl.innerHTML = '<div class="empty">该天暂无单词</div>';
+    return;
+  }
+
+  words.forEach((it, index) => {
+    const row = document.createElement("div");
+    row.className = "overview-item";
+    
+    const isFav = favorites.has(it.w);
+    
+    // 把英文、音标、释义放在一起
+    row.innerHTML = 
+      '<div class="ov-left">' +
+        '<span class="ov-index">' + (index + 1) + '.</span>' +
+        '<span class="ov-word">' + escapeHtml(it.w) + '</span>' +
+        '<span class="ov-phon">' + escapeHtml(it.p || "") + '</span>' +
+        '<span class="ov-mean">' + escapeHtml(it.m || "") + '</span>' +
+      '</div>' +
+      '<div class="ov-right">' +
+        '<button class="ov-btn ov-speak" title="发音">' +
+          '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>' +
+        '</button>' +
+        '<button class="ov-btn ov-fav' + (isFav ? ' active' : '') + '" title="收藏">' +
+          '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
+        '</button>' +
+      '</div>';
+
+    // 点击行直接跳到这张卡片
+    row.addEventListener("click", (e) => {
+      if (e.target.closest('.ov-btn')) return;
+      closeOverview();
+      showWord(index);
+      toast("已跳转到：" + it.w);
+    });
+
+    // 发音按钮
+    row.querySelector(".ov-speak").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      btn.style.color = "#E06C86";
+      const url = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(it.w) + "&type=2";
+      playUrl(url).catch(() => speakWeb(it.w)).finally(() => {
+        setTimeout(() => btn.style.color = "", 500);
+      });
+    });
+
+    // 收藏按钮
+    row.querySelector(".ov-fav").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const w = it.w;
+      if (favorites.has(w)) {
+        favorites.delete(w);
+        toast("已移出生词本");
+      } else {
+        favorites.add(w);
+        toast("♥ 已加入生词本");
+      }
+      saveFavorites();
+      updateFavUI();
+      updateStats();
+      renderOverview();
+    });
+
+    overviewListEl.appendChild(row);
+  });
+}
+
+function openOverview() {
+  renderOverview();
+  overviewModalEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeOverview() {
+  overviewModalEl.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("openOverviewBtn").addEventListener("click", openOverview);
+document.getElementById("closeOverviewBtn").addEventListener("click", closeOverview);
+overviewModalEl.addEventListener("click", e => { if (e.target === overviewModalEl) closeOverview(); });
+
+showWord(0);
+</script>
+</body>
+</html>
